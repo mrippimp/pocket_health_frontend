@@ -8,7 +8,6 @@ import {
   SignIn,
   UserButton,
 } from "@clerk/nextjs";
-import { dark } from "@clerk/themes";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
