@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { Providers } from "./providers";
 import {
   ClerkProvider,
   SignedIn,
@@ -22,6 +23,10 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: "Pocket Health",
   description: "Developed by Pocket Health",
+  icons: {
+    // icon: "/favicon.ico",
+    icon: "/pockethealth_logo.png",
+  },
 };
 
 export default function RootLayout({
@@ -31,22 +36,24 @@ export default function RootLayout({
 }>) {
   return (
     <ClerkProvider>
-      <html lang="en">
+      <html lang="en" className="light">
         <body
           className={`${geistSans.variable} ${geistMono.variable} antialiased`}
         >
-          <SignedIn>
-            <header className="flex items-center justify-between p-4">
-              <h1>Pocket Health</h1>
-              <UserButton showName />
-            </header>
-          </SignedIn>
-          <main>
-            <SignedOut>
-              <SignIn routing="hash" />
-            </SignedOut>
-            <SignedIn>{children}</SignedIn>
-          </main>
+          <Providers>
+            <SignedIn>
+              <header className="flex items-center justify-between p-4">
+                <h1>Pocket Health</h1>
+                <UserButton showName />
+              </header>
+            </SignedIn>
+            <main>
+              <SignedOut>
+                <SignIn routing="hash" />
+              </SignedOut>
+              <SignedIn>{children}</SignedIn>
+            </main>
+          </Providers>
         </body>
       </html>
     </ClerkProvider>
