@@ -12,6 +12,8 @@ import {
 import Image from "next/image";
 import Link from "next/link";
 
+import LoginIcon from "../components/icons/LoginIcon";
+
 const geistSans = Geist({
   variable: "--font-geist-sans",
   subsets: ["latin"],
@@ -42,25 +44,31 @@ export default function RootLayout({
           className={`${geistSans.variable} ${geistMono.variable} antialiased`}
         >
           <Providers>
-            <header className="flex items-center justify-between p-4 mx-10">
+            <header className="flex items-center justify-between p-4 mb-5 mx-14">
               <Link href="/">
                 <Image
                   src="/pockethealth_logo.png"
                   alt="pocket health"
                   width={120}
                   height={120}
+                  style={{ width: "auto", height: "auto" }}
                 />
               </Link>
               <div>
                 <SignedOut>
-                  <SignInButton mode="modal">Login</SignInButton>
+                  <SignInButton mode="modal">
+                    <div className="flex items-center justify-center gap-2 text-sm cursor-pointer">
+                      Login
+                      <LoginIcon />
+                    </div>
+                  </SignInButton>
                 </SignedOut>
                 <SignedIn>
                   <UserButton showName />
                 </SignedIn>
               </div>
             </header>
-            <main className="p-4 mx-10">{children}</main>
+            <main className="main-content">{children}</main>
           </Providers>
         </body>
       </html>

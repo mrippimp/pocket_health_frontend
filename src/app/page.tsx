@@ -1,9 +1,14 @@
-import { Button } from "@heroui/button";
+import { currentUser } from "@clerk/nextjs/server";
 
-export default function Home() {
+const HomePage = async () => {
+  const user = await currentUser();
+  const userEmailAddress = user?.emailAddresses[0]?.emailAddress;
+
   return (
-    <div>
-      <Button>Button</Button>
+    <div className="flex justify-center h-screen mx-16">
+      Welcome {user?.firstName} {user?.lastName}
     </div>
   );
-}
+};
+
+export default HomePage;
