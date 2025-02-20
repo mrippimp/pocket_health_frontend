@@ -1,22 +1,22 @@
 import { currentUser } from "@clerk/nextjs/server";
-import { useQuery } from "@tanstack/react-query";
+import { SignedIn, SignedOut } from "@clerk/nextjs";
+import Dashboard from "./dashboard/page";
+import LandingPage from "./landing-page/page";
 
-const HomePage = () => {
-  const { data: user, isLoading } = useQuery({
-    queryKey: ["currentUser"],
-    queryFn: async () => {
-      const res = await currentUser();
+const HomePage = async () => {
+  const user = await currentUser();
 
-      return res;
-    },
-  });
-  console.log(user);
-  // const userEmailAddress = user?.emailAddresses[0]?.emailAddress;
+  const serializedUser = JSON.parse(JSON.stringify(user));
 
   return (
-    <div className="flex justify-center h-screen mx-16">
-      Welcome {user?.firstName} {user?.lastName}
-    </div>
+    <>
+      <SignedIn>
+        <Dashboard user={serializedUser} />
+      </SignedIn>
+      <SignedOut>
+        <LandingPage />
+      </SignedOut>
+    </>
   );
 };
 
