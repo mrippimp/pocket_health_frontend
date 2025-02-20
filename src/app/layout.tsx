@@ -44,13 +44,13 @@ export default function RootLayout({
           className={`${geistSans.variable} ${geistMono.variable} antialiased`}
         >
           <Providers>
-            <header className="flex items-center justify-between p-4 mb-5 mx-14">
+            <header className="flex items-center justify-between p-4 mx-14">
               <Link href="/">
                 <Image
                   src="/pockethealth_logo.png"
                   alt="pocket health"
-                  width={120}
-                  height={120}
+                  width={70}
+                  height={70}
                   style={{ width: "auto", height: "auto" }}
                 />
               </Link>
