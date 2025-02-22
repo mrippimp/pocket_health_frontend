@@ -27,6 +27,9 @@ interface Verification {
 const Dashboard: FC<DashboardProps> = ({ user }) => {
   const email = user.emailAddresses[0].emailAddress;
   const userType = user.emailAddresses[0].verification.strategy;
+  const encodedEmail = encodeURIComponent(email);
+  const encodedFirstName = encodeURIComponent(user.firstName);
+  const encodedLastName = encodeURIComponent(user.lastName);
 
   const {
     data: currentUser,
@@ -50,7 +53,9 @@ const Dashboard: FC<DashboardProps> = ({ user }) => {
   }
 
   if (isError) {
-    redirect("/kyc");
+    redirect(
+      `/kyc?email=${encodedEmail}&firstName=${encodedFirstName}&lastName=${encodedLastName}`
+    );
   }
 
   return (
