@@ -9,8 +9,6 @@ import {
   SignInButton,
   UserButton,
 } from "@clerk/nextjs";
-import Image from "next/image";
-import Link from "next/link";
 
 import LoginIcon from "../components/icons/LoginIcon";
 
@@ -28,7 +26,7 @@ export const metadata: Metadata = {
   title: "Pocket Health",
   description: "Developed by Pocket Health",
   icons: {
-    icon: "/pockethealth_logo.png",
+    icon: "/logo/pockethealth_logo.png",
   },
 };
 
@@ -44,17 +42,8 @@ export default function RootLayout({
           className={`${geistSans.variable} ${geistMono.variable} antialiased`}
         >
           <Providers>
-            <header className="flex items-center justify-between p-4 mx-14">
-              <Link href="/">
-                <Image
-                  src="/pockethealth_logo.png"
-                  alt="pocket health"
-                  width={70}
-                  height={70}
-                  style={{ width: "auto", height: "auto" }}
-                />
-              </Link>
-              <div>
+            <header className="flex flex-col">
+              <div className="flex justify-end p-4 mr-2">
                 <SignedOut>
                   <SignInButton mode="modal">
                     <div className="flex items-center justify-center gap-2 text-sm cursor-pointer">

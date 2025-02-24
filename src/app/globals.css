@@ -18,7 +18,7 @@ body {
 
 .main-content::before {
   content: "";
-  background-image: url("/home_bg.jpg");
+  /* background-image: url(""); */
   background-size: cover;
   background-position: center;
   opacity: 0.2;

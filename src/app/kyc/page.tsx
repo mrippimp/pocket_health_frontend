@@ -1,6 +1,6 @@
 "use client";
 
-import KYCCard from "@/components/ui/KYCCard";
+import KYCCard from "./components/KYCCard";
 import { useSearchParams } from "next/navigation";
 
 const KYC = () => {
