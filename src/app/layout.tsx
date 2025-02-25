@@ -11,6 +11,7 @@ import {
 } from "@clerk/nextjs";
 
 import LoginIcon from "../components/icons/LoginIcon";
+import NavBar from "./components/NavBar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -43,7 +44,8 @@ export default function RootLayout({
         >
           <Providers>
             <header className="fixed top-0 left-0 z-50 w-full bg-white shadow-md">
-              <div className="flex justify-end p-4 mr-2">
+              <div className="flex items-center justify-end gap-5 p-4 mr-2">
+                <NavBar />
                 <SignedOut>
                   <SignInButton mode="modal">
                     <div className="flex items-center justify-center gap-2 text-sm cursor-pointer">
