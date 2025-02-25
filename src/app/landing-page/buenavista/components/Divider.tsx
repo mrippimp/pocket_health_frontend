@@ -7,9 +7,9 @@ interface DividerProps {
 
 const Divider: FC<DividerProps> = ({ label, className }) => {
   return (
-    <>
-      <div className={className}>{label}</div>
-    </>
+    <div className={`flex justify-center items-center ${className}`}>
+      {label}
+    </div>
   );
 };
 

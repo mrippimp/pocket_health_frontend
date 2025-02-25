@@ -42,13 +42,13 @@ export default function RootLayout({
           className={`${geistSans.variable} ${geistMono.variable} antialiased`}
         >
           <Providers>
-            <header className="flex flex-col">
+            <header className="fixed top-0 left-0 z-50 w-full bg-white shadow-md">
               <div className="flex justify-end p-4 mr-2">
                 <SignedOut>
                   <SignInButton mode="modal">
                     <div className="flex items-center justify-center gap-2 text-sm cursor-pointer">
                       Login
-                      <LoginIcon />
+                      <LoginIcon className="w-6" />
                     </div>
                   </SignInButton>
                 </SignedOut>
