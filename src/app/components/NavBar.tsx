@@ -1,6 +1,8 @@
 "use client";
 
-const NavBar = () => {
+import { FC } from "react";
+
+const NavBar: FC = () => {
   const scrollToSection = (id: string) => {
     const element = document.getElementById(id);
     if (element) {
@@ -36,21 +38,6 @@ const NavBar = () => {
       >
         Quick Links
       </button>
-      {/* <Link href="#message-corner" className="text-sm">
-        Message Corner
-      </Link>
-      <Link href="#featured-video" className="text-sm">
-        Featured Video
-      </Link>
-      <Link href="#featured-content" className="text-sm">
-        Featured Content
-      </Link>
-      <Link href="#faq" className="text-sm">
-        FAQ
-      </Link>
-      <Link href="#quick-links" className="text-sm">
-        Quick Links
-      </Link> */}
     </div>
   );
 };

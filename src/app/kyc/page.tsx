@@ -1,9 +1,10 @@
 "use client";
 
+import { FC } from "react";
 import KYCCard from "./components/KYCCard";
 import { useSearchParams } from "next/navigation";
 
-const KYC = () => {
+const KYC: FC = () => {
   const searchParams = useSearchParams();
   const email = searchParams.get("email");
   const firstName = searchParams.get("firstName");

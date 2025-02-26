@@ -1,9 +1,10 @@
 "use client";
 
+import { FC } from "react";
 import Image from "next/image";
 import { Link } from "@heroui/react";
 
-const MessageCorner = () => {
+const MessageCorner: FC = () => {
   return (
     <div className="flex w-full mt-20 bg-gray-50">
       <div className="flex flex-col items-center justify-center w-6/12 py-16">

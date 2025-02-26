@@ -2,8 +2,9 @@
 
 import Image from "next/image";
 import { Link } from "@heroui/react";
+import { FC } from "react";
 
-const FeaturedContent = () => {
+const FeaturedContent: FC = () => {
   return (
     <div className="flex w-full px-10 my-20">
       <div className="flex flex-col items-center justify-center w-6/12">

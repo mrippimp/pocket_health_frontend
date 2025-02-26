@@ -1,6 +1,7 @@
+import { FC } from "react";
 import Image from "next/image";
 
-const Header = () => {
+const Header: FC = () => {
   return (
     <div className="relative w-full mt-10 h-80">
       <div className="bg-[url(/bg/header_bg.jpg)] bg-cover bg-center opacity-40 absolute inset-0"></div>
