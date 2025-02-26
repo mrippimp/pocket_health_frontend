@@ -2,6 +2,7 @@ import { currentUser } from "@clerk/nextjs/server";
 import { SignedIn, SignedOut } from "@clerk/nextjs";
 import Dashboard from "./dashboard/page";
 import LandingPage from "./landing-page/page";
+import NavBar from "@/app/components/NavBar";
 
 const HomePage = async () => {
   const user = await currentUser();
@@ -10,6 +11,7 @@ const HomePage = async () => {
 
   return (
     <>
+      <NavBar menu={false} />
       <SignedIn>
         <Dashboard user={serializedUser} />
       </SignedIn>

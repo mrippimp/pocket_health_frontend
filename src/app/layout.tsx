@@ -2,16 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import { Providers } from "./providers";
-import {
-  ClerkProvider,
-  SignedIn,
-  SignedOut,
-  SignInButton,
-  UserButton,
-} from "@clerk/nextjs";
-
-import LoginIcon from "../components/icons/LoginIcon";
-import NavBar from "./components/NavBar";
+import { ClerkProvider } from "@clerk/nextjs";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -43,7 +34,7 @@ export default function RootLayout({
           className={`${geistSans.variable} ${geistMono.variable} antialiased`}
         >
           <Providers>
-            <header className="fixed top-0 left-0 z-50 w-full bg-white shadow-md">
+            {/* <header className="fixed top-0 left-0 z-50 w-full bg-white shadow-md">
               <div className="flex items-center justify-end gap-5 p-4 mr-2">
                 <NavBar />
                 <SignedOut>
@@ -58,7 +49,7 @@ export default function RootLayout({
                   <UserButton showName />
                 </SignedIn>
               </div>
-            </header>
+            </header> */}
             <main className="main-content">{children}</main>
           </Providers>
         </body>

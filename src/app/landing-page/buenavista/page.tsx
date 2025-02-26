@@ -1,6 +1,8 @@
 "use client";
 
 import { FC, lazy, Suspense, useRef } from "react";
+import NavBar from "@/app/components/NavBar";
+import { useAuth } from "@clerk/nextjs";
 
 const Divider = lazy(() => import("./components/Divider"));
 const FAQ = lazy(() => import("./components/FAQ"));
@@ -20,9 +22,13 @@ const BuenavistaLandingPage: FC = () => {
 
   const suspenseFallback = <div>Loading...</div>;
 
+  const { isSignedIn } = useAuth();
+  console.log("isSignedIn:", isSignedIn);
+
   return (
     <div className="flex flex-col h-full">
       <Suspense fallback={suspenseFallback}>
+        <NavBar menu={true} />
         <Header />
         <div ref={messageCornerRef} id="message-corner">
           <MessageCorner />

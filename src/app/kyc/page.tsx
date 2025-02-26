@@ -3,6 +3,7 @@
 import { FC } from "react";
 import KYCCard from "./components/KYCCard";
 import { useSearchParams } from "next/navigation";
+import NavBar from "@/app/components/NavBar";
 
 const KYC: FC = () => {
   const searchParams = useSearchParams();
@@ -16,6 +17,7 @@ const KYC: FC = () => {
 
   return (
     <div className="flex justify-center py-10">
+      <NavBar />
       <KYCCard email={email} firstName={firstName} lastName={lastName} />
     </div>
   );
