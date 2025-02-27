@@ -3,7 +3,7 @@ import Image from "next/image";
 
 const Header: FC = () => {
   return (
-    <div className="relative w-full mt-10 h-80">
+    <div className="relative w-full h-80">
       <div className="bg-[url(/bg/header_bg.jpg)] bg-cover bg-center opacity-40 absolute inset-0"></div>
       <div className="relative z-10 flex items-center justify-center h-full gap-80">
         <Image
