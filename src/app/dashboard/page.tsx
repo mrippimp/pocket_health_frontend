@@ -4,6 +4,7 @@ import axiosInstance from "@/config/axiosConfig";
 import { useQuery } from "@tanstack/react-query";
 import { redirect } from "next/navigation";
 import { FC } from "react";
+import KYC from "../kyc/page";
 
 interface DashboardProps {
   user: User;
@@ -27,14 +28,12 @@ interface Verification {
 const Dashboard: FC<DashboardProps> = ({ user }) => {
   const email = user.emailAddresses[0].emailAddress;
   const userType = user.emailAddresses[0].verification.strategy;
-  const encodedEmail = encodeURIComponent(email);
-  const encodedFirstName = encodeURIComponent(user.firstName);
-  const encodedLastName = encodeURIComponent(user.lastName);
+  const { firstName, lastName } = user;
 
   const {
     data: currentUser,
     isLoading,
-    isError,
+    // isError,
   } = useQuery({
     queryKey: ["currentUser"],
     queryFn: async () => {
@@ -43,7 +42,8 @@ const Dashboard: FC<DashboardProps> = ({ user }) => {
       return res.data;
     },
   });
-
+  console.log(currentUser?.exists);
+  console.log("user:", user);
   if (userType === "admin") {
     redirect("/admin");
   }
@@ -52,17 +52,21 @@ const Dashboard: FC<DashboardProps> = ({ user }) => {
     return <div>Loading...</div>;
   }
 
-  if (isError) {
-    redirect(
-      `/kyc?email=${encodedEmail}&firstName=${encodedFirstName}&lastName=${encodedLastName}`
-    );
+  if (!currentUser?.exists) {
+    return <KYC email={email} firstName={firstName} lastName={lastName} />;
   }
+
+  // if (isError) {
+  //   redirect(
+  //     `/kyc?email=${encodedEmail}&firstName=${encodedFirstName}&lastName=${encodedLastName}`
+  //   );
+  // }
 
   return (
     <div className="flex justify-center h-screen mx-16">
       <span className="flex flex-col items-center gap-2">
-        Welcome {currentUser.firstName} {currentUser.lastName}
-        <span className="text-sm">Your Email Address: {email}</span>
+        {/* Welcome {currentUser.firstName} {currentUser.lastName}
+        <span className="text-sm">Your Email Address: {email}</span> */}
       </span>
     </div>
   );

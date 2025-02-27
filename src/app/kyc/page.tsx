@@ -2,22 +2,16 @@
 
 import { FC } from "react";
 import KYCCard from "./components/KYCCard";
-import { useSearchParams } from "next/navigation";
-import NavBar from "@/app/components/NavBar";
 
-const KYC: FC = () => {
-  const searchParams = useSearchParams();
-  const email = searchParams.get("email");
-  const firstName = searchParams.get("firstName");
-  const lastName = searchParams.get("lastName");
+interface KYCProps {
+  email: string;
+  firstName: string;
+  lastName: string;
+}
 
-  if (!email || !firstName || !lastName) {
-    return <div>Invalid URL</div>;
-  }
-
+const KYC: FC<KYCProps> = ({ email, firstName, lastName }) => {
   return (
     <div className="flex justify-center py-10">
-      <NavBar />
       <KYCCard email={email} firstName={firstName} lastName={lastName} />
     </div>
   );

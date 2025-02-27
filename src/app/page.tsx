@@ -11,12 +11,17 @@ const HomePage = async () => {
 
   return (
     <>
-      <NavBar menu={false} />
       <SignedIn>
-        <Dashboard user={serializedUser} />
+        <NavBar menu={false} />
+        <div className="main-content">
+          <Dashboard user={serializedUser} />
+        </div>
       </SignedIn>
       <SignedOut>
-        <LandingPage />
+        <NavBar menu={true} />
+        <div className="main-content">
+          <LandingPage />
+        </div>
       </SignedOut>
     </>
   );
