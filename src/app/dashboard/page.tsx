@@ -42,8 +42,7 @@ const Dashboard: FC<DashboardProps> = ({ user }) => {
       return res.data;
     },
   });
-  console.log(currentUser?.exists);
-  console.log("user:", user);
+
   if (userType === "admin") {
     redirect("/admin");
   }
@@ -52,23 +51,18 @@ const Dashboard: FC<DashboardProps> = ({ user }) => {
     return <div>Loading...</div>;
   }
 
-  if (!currentUser?.exists) {
-    return <KYC email={email} firstName={firstName} lastName={lastName} />;
-  }
-
-  // if (isError) {
-  //   redirect(
-  //     `/kyc?email=${encodedEmail}&firstName=${encodedFirstName}&lastName=${encodedLastName}`
-  //   );
-  // }
-
   return (
-    <div className="flex justify-center h-screen mx-16">
-      <span className="flex flex-col items-center gap-2">
-        {/* Welcome {currentUser.firstName} {currentUser.lastName}
+    <>
+      {!currentUser?.exists && (
+        <KYC email={email} firstName={firstName} lastName={lastName} />
+      )}
+      <div className="flex justify-center h-screen mx-16">
+        <span className="flex flex-col items-center gap-2">
+          {/* Welcome {currentUser.firstName} {currentUser.lastName}
         <span className="text-sm">Your Email Address: {email}</span> */}
-      </span>
-    </div>
+        </span>
+      </div>
+    </>
   );
 };
 

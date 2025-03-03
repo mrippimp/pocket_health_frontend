@@ -2,7 +2,7 @@ import { currentUser } from "@clerk/nextjs/server";
 import { SignedIn, SignedOut } from "@clerk/nextjs";
 import Dashboard from "./dashboard/page";
 import LandingPage from "./landing-page/page";
-import NavBar from "@/app/components/NavBar";
+import NavBar from "@/app/components/layouts/NavBar";
 
 const HomePage = async () => {
   const user = await currentUser();
