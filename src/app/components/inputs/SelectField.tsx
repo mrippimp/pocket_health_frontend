@@ -14,7 +14,6 @@ interface SelectFieldProps {
 
 interface Field {
   name: string;
-  // handleChange: (value: string) => void;
   handleChange: (updater: Updater<string>) => void;
   state: State;
 }
@@ -38,7 +37,7 @@ const SelectField: FC<SelectFieldProps> = ({
   isDisabled,
 }) => {
   return (
-    <div className="w-full mt-4 form-control">
+    <div className="w-full form-control">
       <Select
         className={`w-full select select-bordered select-${size}`}
         label={label}

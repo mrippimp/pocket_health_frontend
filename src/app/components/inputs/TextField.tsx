@@ -32,7 +32,7 @@ const TextField: FC<TextFieldProps> = ({
   isDisabled,
 }) => {
   return (
-    <div className="w-full mt-4 form-control">
+    <div className="w-full form-control">
       <Input
         type="text"
         label={label}

@@ -35,7 +35,7 @@ const DateField: FC<DateFieldProps> = ({
   isDisabled,
 }) => {
   return (
-    <div className="w-full mt-4 form-control">
+    <div className="w-full form-control">
       <DateInput
         label={label}
         // value={field.state.value}
