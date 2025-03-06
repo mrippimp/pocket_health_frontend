@@ -1,0 +1,167 @@
+"use client";
+
+import { FC, FormEvent } from "react";
+import { Card, CardHeader, CardBody, CardFooter, Divider } from "@heroui/react";
+import Image from "next/image";
+import { useForm } from "@tanstack/react-form";
+import { useMutation, useQueryClient } from "@tanstack/react-query";
+import toast from "react-hot-toast";
+
+import SubmitButton from "@/app/components/buttons/SubmitButton";
+import PersonalInfo from "./PersonalInfo";
+import AddressSection from "./AddressSection";
+import EmployerSection from "./EmployerSection";
+import BeneficiarySection from "./BeneficiarySection";
+import axiosInstance from "@/config/axiosConfig";
+
+interface KYCCardProps {
+  email: string;
+  firstName: string;
+  lastName: string;
+}
+
+const KYCCard: FC<KYCCardProps> = ({ email, firstName, lastName }) => {
+  const queryClient = useQueryClient();
+
+  const { handleSubmit, Field, getFieldValue, setFieldValue } = useForm({
+    defaultValues: {
+      firstName: firstName,
+      middleName: "",
+      lastName: lastName,
+      dateOfBirth: "",
+      gender: "",
+      email: email,
+      sameAddress: false,
+      presentAddress: {
+        houseNumber: "",
+        street: "",
+        village: "",
+        barangay: "",
+        cityOrTown: "",
+        province: "",
+        zipCode: "",
+        country: "",
+      },
+      permanentAddress: {
+        houseNumber: "",
+        street: "",
+        village: "",
+        barangay: "",
+        cityOrTown: "",
+        province: "",
+        zipCode: "",
+        country: "",
+      },
+      contactNumber: "",
+      occupation: "",
+      title: "",
+      employer: "",
+      employerAddress: {
+        unitOrBldg: "",
+        street: "",
+        barangay: "",
+        cityOrTown: "",
+        province: "",
+        zipCode: "",
+        country: "",
+      },
+      dependentBeneficiary1: {
+        fullName: "",
+        dateOfBirth: "",
+        relationship: "",
+        designation: "",
+      },
+      dependentBeneficiary2: {
+        fullName: "",
+        dateOfBirth: "",
+        relationship: "",
+        designation: "",
+      },
+    },
+    onSubmit: async ({ value }) => {
+      try {
+        await toast.promise(
+          addUserMutation(value),
+          {
+            loading: "Submitting form...",
+            success: (data) =>
+              data.message || "Request processed successfully!",
+            error: (error) =>
+              error.response?.data?.error ||
+              "Something went wrong. Please try again later.",
+          },
+          { duration: 3000 }
+        );
+      } catch (error) {
+        console.error(error);
+      }
+    },
+  });
+
+  const { mutateAsync: addUserMutation, isPending } = useMutation({
+    mutationFn: async (formData: object) => {
+      try {
+        const res = await axiosInstance.post("/user/create", formData);
+
+        return res.data;
+      } catch (error) {
+        throw error;
+      }
+    },
+    onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: ["currentUser"] });
+    },
+  });
+
+  const submitHandler = (e: FormEvent) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    handleSubmit();
+  };
+  return (
+    <Card className="w-7/12">
+      <form onSubmit={submitHandler}>
+        <CardHeader className="flex flex-col">
+          <p className="font-bold text-xl">KYC Form</p>
+          <Image
+            src="/logo/inlife_logo.png"
+            alt="inlife"
+            width={100}
+            height={50}
+          />
+        </CardHeader>
+        <Divider />
+        <CardBody className="p-7">
+          <div className="flex flex-col gap-6">
+            {/* Personal Section */}
+            <PersonalInfo Field={Field} />
+
+            {/* Address Section */}
+            <AddressSection
+              Field={Field}
+              getFieldValue={getFieldValue}
+              setFieldValue={setFieldValue}
+            />
+
+            {/* Employer Section */}
+            <EmployerSection Field={Field} />
+
+            {/* Dependent Beneficiary */}
+            <BeneficiarySection Field={Field} />
+          </div>
+        </CardBody>
+
+        <CardFooter className="flex justify-center items-center mb-5 px-5">
+          <SubmitButton
+            className="w-full"
+            label="Submit"
+            isPending={isPending}
+          />
+        </CardFooter>
+      </form>
+    </Card>
+  );
+};
+
+export default KYCCard;

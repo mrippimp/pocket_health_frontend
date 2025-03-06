@@ -1,5 +1,6 @@
 import { FC } from "react";
 import NavBar from "@/app/components/layouts/NavBar";
+import AdminRoute from "@/app/HOC/AdminRoute";
 
 const AdminPage: FC = () => {
   return (
@@ -11,4 +12,12 @@ const AdminPage: FC = () => {
   );
 };
 
-export default AdminPage;
+const ProtectedAdminPage: FC = () => {
+  return (
+    <AdminRoute>
+      <AdminPage />
+    </AdminRoute>
+  );
+};
+
+export default ProtectedAdminPage;
