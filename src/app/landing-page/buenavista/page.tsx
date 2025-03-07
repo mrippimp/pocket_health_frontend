@@ -1,5 +1,6 @@
 "use client";
 
+import Loading from "@/app/components/loadings/Loading";
 import { FC, lazy, Suspense, useRef } from "react";
 
 const Divider = lazy(() => import("./components/Divider"));
@@ -18,7 +19,11 @@ const BuenavistaLandingPage: FC = () => {
   const faqRef = useRef<HTMLDivElement>(null);
   const quickLinksRef = useRef<HTMLDivElement>(null);
 
-  const suspenseFallback = <div>Loading...</div>;
+  const suspenseFallback = (
+    <div>
+      <Loading />
+    </div>
+  );
 
   return (
     <div className="flex flex-col h-full">

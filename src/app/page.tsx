@@ -1,24 +1,64 @@
-import { currentUser } from "@clerk/nextjs/server";
-import { SignedIn, SignedOut } from "@clerk/nextjs";
-import Dashboard from "./dashboard/page";
+"use client";
+
+import { useQuery } from "@tanstack/react-query";
+import { SignedIn, SignedOut, useUser } from "@clerk/nextjs";
+
+import DashboardPage from "./dashboard/DashboardPage";
 import LandingPage from "./landing-page/page";
-import NavBar from "@/app/components/layouts/NavBar";
+import NavBar from "./components/layouts/NavBar";
+import Loading from "./components/loadings/Loading";
+import KYCPage from "./kyc/KYCPage";
+import axiosInstance from "@/config/axiosConfig";
+import { redirect } from "next/navigation";
 
-const HomePage = async () => {
-  const user = await currentUser();
+const HomePage = () => {
+  const { user, isLoaded } = useUser();
+  const userType = user?.emailAddresses[0]?.verification?.strategy;
+  const email = user?.emailAddresses[0]?.emailAddress || "";
+  const firstName = user?.firstName || "";
+  const lastName = user?.lastName || "";
 
-  const serializedUser = JSON.parse(JSON.stringify(user));
+  const { data: currentUser, isLoading } = useQuery({
+    queryKey: ["currentUser", email],
+    queryFn: async () => {
+      const res = await axiosInstance.post("/user/isKYCVerified", { email });
+
+      return res.data;
+    },
+  });
+
+  if (isLoading) {
+    return <Loading />;
+  }
+
+  if (userType === "admin") {
+    redirect("/admin");
+  }
 
   return (
     <>
-      <SignedIn>
-        <NavBar menu={false} />
-        <Dashboard user={serializedUser} />
-      </SignedIn>
-      <SignedOut>
-        <NavBar menu={true} />
-        <LandingPage />
-      </SignedOut>
+      {!isLoaded ? (
+        <Loading />
+      ) : (
+        <>
+          <SignedIn>
+            <NavBar menu={false} />
+            {currentUser?.exists ? (
+              <DashboardPage />
+            ) : (
+              <KYCPage
+                email={email}
+                firstName={firstName}
+                lastName={lastName}
+              />
+            )}
+          </SignedIn>
+          <SignedOut>
+            <NavBar menu={true} />
+            <LandingPage />
+          </SignedOut>
+        </>
+      )}
     </>
   );
 };

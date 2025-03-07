@@ -122,13 +122,13 @@ const KYCCard: FC<KYCCardProps> = ({ email, firstName, lastName }) => {
   return (
     <Card className="w-7/12">
       <form onSubmit={submitHandler}>
-        <CardHeader className="flex flex-col">
-          <p className="font-bold text-xl">KYC Form</p>
+        <CardHeader className="flex flex-col gap-5">
+          <p className="text-3xl font-bold">KYC Form</p>
           <Image
             src="/logo/inlife_logo.png"
             alt="inlife"
-            width={100}
-            height={50}
+            width={200}
+            height={200}
           />
         </CardHeader>
         <Divider />
@@ -152,7 +152,7 @@ const KYCCard: FC<KYCCardProps> = ({ email, firstName, lastName }) => {
           </div>
         </CardBody>
 
-        <CardFooter className="flex justify-center items-center mb-5 px-5">
+        <CardFooter className="flex items-center justify-center px-5 mb-5">
           <SubmitButton
             className="w-full"
             label="Submit"

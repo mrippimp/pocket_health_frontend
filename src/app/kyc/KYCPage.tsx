@@ -1,7 +1,9 @@
+"use client";
+
 import { FC } from "react";
 
 import KYCCard from "./components/KYCCard";
-import KYCRoute from "@/app/HOC/KYCRoute";
+import UserRoute from "../HOC/UserRoute";
 
 interface KYCProps {
   email: string;
@@ -29,9 +31,9 @@ const ProtectedKYCPage: FC<ProtectedKYCProps> = ({
   lastName,
 }) => {
   return (
-    <KYCRoute>
+    <UserRoute>
       <KYC email={email} firstName={firstName} lastName={lastName} />
-    </KYCRoute>
+    </UserRoute>
   );
 };
 
