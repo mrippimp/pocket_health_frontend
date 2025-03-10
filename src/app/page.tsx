@@ -18,14 +18,23 @@ const HomePage = () => {
   const firstName = user?.firstName || "";
   const lastName = user?.lastName || "";
 
-  const { data: currentUser, isLoading } = useQuery({
+  const {
+    data: currentUser,
+    isLoading,
+    isError,
+  } = useQuery({
     queryKey: ["currentUser", email],
     queryFn: async () => {
       const res = await axiosInstance.post("/user/isKYCVerified", { email });
 
       return res.data;
     },
+    retry: false,
   });
+
+  if (isError) {
+    return <div>unauthorized!</div>;
+  }
 
   if (isLoading) {
     return <Loading />;
@@ -34,6 +43,17 @@ const HomePage = () => {
   if (userType === "admin") {
     redirect("/admin");
   }
+
+  // const fetchToken = async () => {
+  //   const token = await getToken();
+  //   console.log("JWT Token:", token);
+
+  //   console.log("userId:", userId);
+  // };
+
+  // if (isLoaded) {
+  //   fetchToken();
+  // }
 
   return (
     <>
