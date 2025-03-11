@@ -13,6 +13,7 @@ import AddressSection from "./AddressSection";
 import EmployerSection from "./EmployerSection";
 import BeneficiarySection from "./BeneficiarySection";
 import axiosInstance from "@/config/axiosConfig";
+import { useAuth } from "@clerk/nextjs";
 
 interface KYCCardProps {
   email: string;
@@ -22,6 +23,7 @@ interface KYCCardProps {
 
 const KYCCard: FC<KYCCardProps> = ({ email, firstName, lastName }) => {
   const queryClient = useQueryClient();
+  const { getToken } = useAuth();
 
   const { handleSubmit, Field, getFieldValue, setFieldValue } = useForm({
     defaultValues: {
@@ -100,8 +102,14 @@ const KYCCard: FC<KYCCardProps> = ({ email, firstName, lastName }) => {
 
   const { mutateAsync: addUserMutation, isPending } = useMutation({
     mutationFn: async (formData: object) => {
+      const token = await getToken();
       try {
-        const res = await axiosInstance.post("/user/create", formData);
+        const res = await axiosInstance.post("/user/create", formData, {
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+        });
 
         return res.data;
       } catch (error) {

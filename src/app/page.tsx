@@ -1,7 +1,8 @@
 "use client";
 
 import { useQuery } from "@tanstack/react-query";
-import { SignedIn, SignedOut, useUser } from "@clerk/nextjs";
+import { SignedIn, SignedOut, useAuth, useUser } from "@clerk/nextjs";
+import { redirect } from "next/navigation";
 
 import DashboardPage from "./dashboard/DashboardPage";
 import LandingPage from "./landing-page/page";
@@ -9,32 +10,34 @@ import NavBar from "./components/layouts/NavBar";
 import Loading from "./components/loadings/Loading";
 import KYCPage from "./kyc/KYCPage";
 import axiosInstance from "@/config/axiosConfig";
-import { redirect } from "next/navigation";
 
 const HomePage = () => {
   const { user, isLoaded } = useUser();
+  const { getToken } = useAuth();
   const userType = user?.emailAddresses[0]?.verification?.strategy;
   const email = user?.emailAddresses[0]?.emailAddress || "";
   const firstName = user?.firstName || "";
   const lastName = user?.lastName || "";
 
-  const {
-    data: currentUser,
-    isLoading,
-    isError,
-  } = useQuery({
+  const { data: currentUser, isLoading } = useQuery({
     queryKey: ["currentUser", email],
     queryFn: async () => {
-      const res = await axiosInstance.post("/user/isKYCVerified", { email });
+      const token = await getToken();
+      const res = await axiosInstance.post(
+        "/user/isKYCVerified",
+        { email },
+        {
+          headers: {
+            "Content-Type": "application/json",
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
 
       return res.data;
     },
     retry: false,
   });
-
-  if (isError) {
-    return <div>unauthorized!</div>;
-  }
 
   if (isLoading) {
     return <Loading />;
