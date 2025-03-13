@@ -27,7 +27,7 @@ const LandingPage: FC = () => {
 
   return (
     <>
-      {subdomain === "localhost" && (
+      {subdomain === "pocketlabs" && (
         <div className="flex items-center justify-center h-screen mx-16">
           Admin Landing Page
         </div>
