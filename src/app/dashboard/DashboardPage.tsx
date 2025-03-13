@@ -51,7 +51,7 @@ const DashboardPage: FC = () => {
               src="/logo/novahealth_logo.png"
               radius="none"
               onClick={() =>
-                openModalHandler("Novahealth", "https://novahealth.ph/")
+                openModalHandler("Novahealth", "https://hidoc.ph/app/")
               }
             />
           </Card>
