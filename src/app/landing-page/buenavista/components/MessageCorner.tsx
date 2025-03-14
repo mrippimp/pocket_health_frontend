@@ -12,7 +12,7 @@ const MessageCorner: FC = () => {
         <div>
           <Image
             alt="community health news"
-            src="/img/news/dengue.jpg"
+            src="/img/news/doh.png"
             width={600}
             height={700}
             style={{
