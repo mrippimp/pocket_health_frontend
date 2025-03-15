@@ -2,7 +2,7 @@
 
 import { FC, useState } from "react";
 
-import TextField from "@/app/components/inputs/TextField";
+import TextField from "@/components/ui/inputs/TextField";
 import { Checkbox } from "@heroui/react";
 
 interface AddressSectionProps {

@@ -1,6 +1,6 @@
 "use client";
 
-import Loading from "@/app/components/loadings/Loading";
+import Loading from "@/components/loadings/Loading";
 import { FC, lazy, Suspense, useRef } from "react";
 
 const Divider = lazy(() => import("./components/Divider"));

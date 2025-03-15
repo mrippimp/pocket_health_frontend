@@ -7,7 +7,7 @@ import { useForm } from "@tanstack/react-form";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 
-import SubmitButton from "@/app/components/buttons/SubmitButton";
+import SubmitButton from "@/components/ui/buttons/SubmitButton";
 import PersonalInfo from "./PersonalInfo";
 import AddressSection from "./AddressSection";
 import EmployerSection from "./EmployerSection";

@@ -6,8 +6,8 @@ import { redirect } from "next/navigation";
 
 import DashboardPage from "./dashboard/DashboardPage";
 import LandingPage from "./landing-page/page";
-import NavBar from "./components/layouts/NavBar";
-import Loading from "./components/loadings/Loading";
+import NavBar from "../components/layouts/NavBar";
+import Loading from "../components/loadings/Loading";
 import KYCPage from "./kyc/KYCPage";
 import axiosInstance from "@/config/axiosConfig";
 

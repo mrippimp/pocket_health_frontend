@@ -3,7 +3,7 @@
 import { useUser } from "@clerk/nextjs";
 import { redirect } from "next/navigation";
 import { FC, ReactNode } from "react";
-import Loading from "@/app/components/loadings/Loading";
+import Loading from "@/components/loadings/Loading";
 
 interface AdminRouteProps {
   children: ReactNode;

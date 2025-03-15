@@ -1,5 +1,5 @@
 import { FC } from "react";
-import NavBar from "@/app/components/layouts/NavBar";
+import NavBar from "@/components/layouts/NavBar";
 import AdminRoute from "@/app/HOC/AdminRoute";
 
 const AdminPage: FC = () => {

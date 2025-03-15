@@ -1,8 +1,8 @@
 import { FC } from "react";
 
-import TextField from "@/app/components/inputs/TextField";
-import DateField from "@/app/components/inputs/DateField";
-import SelectField from "@/app/components/inputs/SelectField";
+import TextField from "@/components/ui/inputs/TextField";
+import DateField from "@/components/ui/inputs/DateField";
+import SelectField from "@/components/ui/inputs/SelectField";
 
 interface BeneficiarySectionProps {
   Field: any;
