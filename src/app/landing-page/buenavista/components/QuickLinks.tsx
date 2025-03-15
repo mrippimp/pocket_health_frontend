@@ -45,7 +45,7 @@ const quickLinkDatas = [
 
 const QuickLinks: FC = () => {
   return (
-    <div className="flex items-center justify-center h-56 text-sm font-bold text-white bg-sky-800 gap-96">
+    <div className="flex flex-col lg:flex-row lg:items-center justify-center text-sm font-bold text-white bg-sky-800 gap-10 lg:gap-40 py-10 pl-5">
       <QuickLink quickLinkDatas={quickLinkDatas} />
     </div>
   );
