@@ -6,8 +6,8 @@ import { Link } from "@heroui/react";
 
 const MessageCorner: FC = () => {
   return (
-    <div className="flex w-full mt-20 bg-gray-50">
-      <div className="flex flex-col items-center justify-center w-6/12 py-16">
+    <div className="flex flex-col lg:flex-row w-full mt-20 bg-gray-50">
+      <div className="flex flex-col items-center justify-center lg:w-6/12 py-16 px-5">
         <p className="mb-10 text-2xl">Community Health News</p>
         <div>
           <Image
@@ -32,7 +32,7 @@ const MessageCorner: FC = () => {
           </Link>
         </span>
       </div>
-      <div className="flex flex-col items-center justify-center w-6/12 py-16">
+      <div className="flex flex-col items-center justify-center lg:w-6/12 py-16 px-5">
         <p className="mb-10 text-2xl">Message Corner</p>
         <div>
           <Image
