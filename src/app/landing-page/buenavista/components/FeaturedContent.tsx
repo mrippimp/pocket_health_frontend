@@ -6,8 +6,8 @@ import { FC } from "react";
 
 const FeaturedContent: FC = () => {
   return (
-    <div className="flex w-full px-10 my-20">
-      <div className="flex flex-col items-center justify-center w-6/12">
+    <div className="flex flex-col lg:flex-row w-full">
+      <div className="flex flex-col items-center justify-center lg:w-6/12 px-5 py-16">
         <p className="mb-10 text-2xl">Health Tips</p>
         <div>
           <Image
@@ -28,7 +28,7 @@ const FeaturedContent: FC = () => {
           </Link>
         </span>
       </div>
-      <div className="flex flex-col items-center justify-center w-6/12">
+      <div className="flex flex-col items-center justify-center lg:w-6/12 px-5  py-16">
         <p className="mb-10 text-2xl">Featured Content</p>
         <div>
           <Image
