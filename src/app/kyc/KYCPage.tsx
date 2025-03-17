@@ -13,7 +13,7 @@ interface KYCProps {
 
 const KYC: FC<KYCProps> = ({ email, firstName, lastName }) => {
   return (
-    <div className="flex justify-center py-16">
+    <div className="flex justify-center py-16 px-2">
       <KYCCard email={email} firstName={firstName} lastName={lastName} />
     </div>
   );

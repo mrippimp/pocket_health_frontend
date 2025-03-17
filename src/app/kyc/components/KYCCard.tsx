@@ -128,7 +128,7 @@ const KYCCard: FC<KYCCardProps> = ({ email, firstName, lastName }) => {
     handleSubmit();
   };
   return (
-    <Card className="w-7/12">
+    <Card className="lg:w-7/12">
       <form onSubmit={submitHandler}>
         <CardHeader className="flex flex-col gap-5">
           <p className="text-3xl font-bold">KYC Form</p>
@@ -140,7 +140,7 @@ const KYCCard: FC<KYCCardProps> = ({ email, firstName, lastName }) => {
           />
         </CardHeader>
         <Divider />
-        <CardBody className="p-7">
+        <CardBody className="p-4">
           <div className="flex flex-col gap-6">
             {/* Personal Section */}
             <PersonalInfo Field={Field} />

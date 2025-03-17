@@ -47,17 +47,6 @@ const HomePage = () => {
     redirect("/admin");
   }
 
-  // const fetchToken = async () => {
-  //   const token = await getToken();
-  //   console.log("JWT Token:", token);
-
-  //   console.log("userId:", userId);
-  // };
-
-  // if (isLoaded) {
-  //   fetchToken();
-  // }
-
   return (
     <>
       {!isLoaded ? (

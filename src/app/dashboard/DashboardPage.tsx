@@ -6,7 +6,7 @@ import { Card, Image, useDisclosure } from "@heroui/react";
 import DisclaimerModal from "./components/DisclaimerModal";
 import UserRoute from "../HOC/UserRoute";
 
-// nested interfaces
+// NESTED INTERFACE
 // interface ProtectedDashboardProps {
 //   user?: User;
 // }
