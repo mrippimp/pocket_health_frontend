@@ -2,6 +2,7 @@
 
 import { FC, useEffect, useState } from "react";
 import BuenavistaLandingPage from "./buenavista/page";
+import GuinayanganLandingPage from "./guinayangan/page";
 
 const LandingPage: FC = () => {
   const [subdomain, setSubdomain] = useState<string>("");
@@ -21,6 +22,8 @@ const LandingPage: FC = () => {
   switch (subdomain) {
     case "buenavista":
       return <BuenavistaLandingPage />;
+    case "guinayangan":
+      return <GuinayanganLandingPage />;
     default:
       break;
   }
