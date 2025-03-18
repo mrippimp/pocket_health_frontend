@@ -6,13 +6,13 @@ const ReactPlayer = dynamic(() => import("react-player/youtube"), {
 
 const ClientOnlyReactPlayer = ({ url }: { url: string }) => {
   return (
-    <div className="pt-5 relative">
+    <div className="pt-[56.25%] relative">
       <ReactPlayer
         url={url}
         controls={true}
-        height="100%"
         width="100%"
-        className="top-0 left-0"
+        height="100%"
+        className="top-0 left-0 absolute"
       />
     </div>
   );

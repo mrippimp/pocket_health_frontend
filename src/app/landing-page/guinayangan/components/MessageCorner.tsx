@@ -9,16 +9,12 @@ const MessageCorner: FC = () => {
     <div className="flex flex-col lg:flex-row w-full mt-20 bg-gray-50">
       <div className="flex flex-col items-center justify-center lg:w-6/12 py-16 px-5">
         <p className="mb-10 text-2xl">Community Health News</p>
-        <div>
+        <div className="">
           <Image
             alt="community health news"
             src="/img/news/doh.png"
-            width={600}
-            height={700}
-            style={{
-              width: "auto",
-              height: "auto",
-            }}
+            width={300}
+            height={300}
           />
         </div>
         <p className="mt-5">DOH warns of heat illness</p>
@@ -38,12 +34,8 @@ const MessageCorner: FC = () => {
           <Image
             alt="community health news"
             src="/img/mayors/mayor_isaac.png"
-            width={400}
-            height={400}
-            style={{
-              width: "auto",
-              height: "auto",
-            }}
+            width={300}
+            height={300}
           />
         </div>
         <p className="mt-5">Dengue Cases Rising</p>
