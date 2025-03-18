@@ -26,7 +26,7 @@ const Header: FC = () => {
         </div>
         <div className="relative w-full h-full order-2 lg:order-3">
           <Image
-            alt="buenavista"
+            alt="guinayangan"
             src="/logo/guinayangan_logo.png"
             layout="fill"
             objectFit="contain"
