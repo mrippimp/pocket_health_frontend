@@ -46,28 +46,34 @@ const DashboardPage: FC = () => {
       <div className="flex flex-col lg:flex-row items-center justify-center h-screen gap-10">
         <div className="flex flex-col justify-center items-center gap-4">
           <span className="font-medium">My Health Insurance</span>
-          <Card className="p-10" radius="lg">
-            <Image
-              alt="novahealth"
-              src="/logo/inlife_logo.png"
-              radius="none"
-              onClick={() =>
-                openModalHandler("Inlife", "https://www.insularlife.com.ph/")
-              }
-            />
+          <Card className="w-full h-full p-3" radius="lg">
+            <div className="relative">
+              <Image
+                alt="novahealth"
+                src="/logo/inlife_logo.png"
+                radius="none"
+                className="object-contain h-24 lg:h-32"
+                onClick={() =>
+                  openModalHandler("Inlife", "https://www.insularlife.com.ph/")
+                }
+              />
+            </div>
           </Card>
         </div>
         <div className="flex flex-col justify-center items-center gap-4">
           <span className="font-medium">Call My Doctor</span>
-          <Card className="p-10 bg-lime-600" radius="lg">
-            <Image
-              alt="novahealth"
-              src="/logo/novahealth_logo.png"
-              radius="none"
-              onClick={() =>
-                openModalHandler("Novahealth", "https://hidoc.ph/app/")
-              }
-            />
+          <Card className="w-full h-full p-3" radius="lg">
+            <div className="relative">
+              <Image
+                alt="novahealth"
+                src="/logo/hi_doc.png"
+                radius="none"
+                className="object-contain h-32 lg:h-32"
+                onClick={() =>
+                  openModalHandler("Novahealth", "https://hidoc.ph/app/")
+                }
+              />
+            </div>
           </Card>
         </div>
       </div>

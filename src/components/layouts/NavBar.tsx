@@ -2,7 +2,7 @@
 
 import { FC } from "react";
 import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/nextjs";
-import { Drawer, DrawerContent, useDisclosure } from "@heroui/react";
+import { Drawer, DrawerContent, Image, useDisclosure } from "@heroui/react";
 
 import LoginIcon from "@/components/icons/LoginIcon";
 import MenuButton from "@/components/ui/buttons/MenuButton";
@@ -19,31 +19,49 @@ const NavBar: FC<NavBarProps> = ({ menu }) => {
     <>
       <div className="sticky top-0 z-50 w-full bg-white shadow-md">
         <div
-          className="flex items-center p-2 ml-2 text-sm font-medium cursor-pointer lg:hidden"
+          className="flex items-center justify-between p-2 ml-2 text-sm font-medium cursor-pointer lg:hidden"
           onClick={onOpen}
         >
           <Bar3Icon className="w-6" />
+          <div className="relative">
+            <Image
+              alt="novahealth"
+              src="/logo/hi_doc_hub.png"
+              radius="none"
+              className="object-contain h-7"
+            />
+          </div>
         </div>
-        <div className="items-center justify-end hidden p-4 mr-10 lg:flex">
-          {menu && (
-            <>
-              <MenuButton label="Message Corner" sectionId="message-corner" />
-              <MenuButton label="Featured Video" sectionId="featured-video" />
-              <MenuButton label="FAQ" sectionId="faq" />
-              <MenuButton label="Quick Links" sectionId="quick-links" />
-            </>
-          )}
-          <SignedOut>
-            <SignInButton mode="modal">
-              <div className="flex items-center justify-center gap-2 ml-2 text-sm font-medium cursor-pointer">
-                Login
-                <LoginIcon className="w-6 bg-transparent" />
-              </div>
-            </SignInButton>
-          </SignedOut>
-          <SignedIn>
-            <UserButton showName />
-          </SignedIn>
+        <div className="items-center justify-between hidden p-4 mx-5 lg:flex">
+          <div className="relative">
+            <Image
+              alt="novahealth"
+              src="/logo/hi_doc_hub.png"
+              radius="none"
+              className="object-contain h-7"
+            />
+          </div>
+          <div className="flex">
+            {menu && (
+              <>
+                <MenuButton label="Message Corner" sectionId="message-corner" />
+                <MenuButton label="Featured Video" sectionId="featured-video" />
+                <MenuButton label="FAQ" sectionId="faq" />
+                <MenuButton label="Quick Links" sectionId="quick-links" />
+              </>
+            )}
+            <SignedOut>
+              <SignInButton mode="modal">
+                <div className="flex items-center justify-center gap-2 ml-2 text-sm font-medium cursor-pointer">
+                  Login
+                  <LoginIcon className="w-6 bg-transparent" />
+                </div>
+              </SignInButton>
+            </SignedOut>
+            <SignedIn>
+              <UserButton showName />
+            </SignedIn>
+          </div>
         </div>
       </div>
       <Drawer

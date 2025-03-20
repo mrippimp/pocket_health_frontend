@@ -1,7 +1,11 @@
 import { FC } from "react";
 import Image from "next/image";
 
-const Header: FC = () => {
+interface HeaderProps {
+  subdomain: string;
+}
+
+const Header: FC<HeaderProps> = ({ subdomain }) => {
   return (
     <div className="relative w-full lg:h-80 h-[500px]">
       <div className="bg-[url(/bg/header_bg.jpg)] bg-cover bg-center opacity-40 absolute inset-0"></div>
@@ -17,8 +21,8 @@ const Header: FC = () => {
         </div>
         <div className="relative w-full h-full order-3 lg:order-2 col-span-2">
           <Image
-            alt="health plus"
-            src="/logo/health+logo.png"
+            alt="hi doc hub"
+            src="/logo/hi_doc_hub.png"
             layout="fill"
             objectFit="contain"
             className="opacity-100 p-10 lg:p-0"
@@ -26,8 +30,8 @@ const Header: FC = () => {
         </div>
         <div className="relative w-full h-full order-2 lg:order-3">
           <Image
-            alt="buenavista"
-            src="/logo/buenavista_logo.png"
+            alt={subdomain}
+            src={`/logo/${subdomain}_logo.png`}
             layout="fill"
             objectFit="contain"
             className="opacity-100 p-10 lg:p-0"
