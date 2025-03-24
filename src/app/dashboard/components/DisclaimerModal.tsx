@@ -7,7 +7,7 @@ import {
   ModalFooter,
   Button,
 } from "@heroui/react";
-import Link from "next/link";
+// import Link from "next/link";
 
 interface ModalProps {
   isOpen: boolean;
