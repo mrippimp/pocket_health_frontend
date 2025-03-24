@@ -3,6 +3,6 @@ export const FeaturedVideoData = {
     youtubeLink: "https://www.youtube.com/watch?v=rU96_3h0CuI",
   },
   guinayangan: {
-    youtubeLink: "https://www.youtube.com/watch?v=rU96_3h0CuI",
+    youtubeLink: "https://youtube.com/watch?v=rGJcUjtUstg&si=Q_HEg4iooksjBlm_",
   },
 };
