@@ -33,7 +33,7 @@ const DisclaimerModal: FC<ModalProps> = ({
         {(onClose) => (
           <>
             <ModalHeader className="flex flex-col gap-1">
-              Pocket Plus Disclaimer
+              Hi Doc Disclaimer
             </ModalHeader>
             <ModalBody>
               <p>
@@ -42,11 +42,15 @@ const DisclaimerModal: FC<ModalProps> = ({
               </p>
             </ModalBody>
             <ModalFooter>
-              <Link href={href} target="_blank">
-                <Button color="primary" onPress={onClose}>
-                  Okay
-                </Button>
-              </Link>
+              <Button
+                color="primary"
+                onPress={() => {
+                  window.open(href, "_blank");
+                  onClose();
+                }}
+              >
+                Okay
+              </Button>
             </ModalFooter>
           </>
         )}
