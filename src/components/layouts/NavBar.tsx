@@ -1,12 +1,20 @@
 "use client";
 
 import { FC } from "react";
-import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/nextjs";
+import {
+  SignedIn,
+  SignedOut,
+  SignInButton,
+  SignOutButton,
+  UserButton,
+} from "@clerk/nextjs";
 import { Drawer, DrawerContent, Image, useDisclosure } from "@heroui/react";
 
 import LoginIcon from "@/components/icons/LoginIcon";
 import MenuButton from "@/components/ui/buttons/MenuButton";
 import Bar3Icon from "@/components/icons/Bar3Icon";
+import Link from "next/link";
+import QuickLinks from "@/app/landing-page/components/QuickLinks";
 
 interface NavBarProps {
   menu: boolean;
@@ -74,45 +82,58 @@ const NavBar: FC<NavBarProps> = ({ menu }) => {
         <DrawerContent>
           {(onClose) => (
             <div
-              className={`lg:hidden flex flex-col items-center justify-end p-4 mr-10 gap-7 text-white ${
+              className={`lg:hidden flex flex-col items-center justify-end p-4 mr-10 gap-7 text-black ${
                 menu ? "my-auto" : ""
               }`}
             >
               <SignedOut>
                 <SignInButton mode="modal">
-                  <div className="flex items-center justify-center gap-2 ml-2 text-sm font-medium cursor-pointer">
+                  <button
+                    className="flex items-center justify-center gap-2 ml-2 text-sm font-medium cursor-pointer"
+                    onClick={onClose}
+                  >
                     Login
                     <LoginIcon className="w-6 bg-transparent" />
-                  </div>
+                  </button>
                 </SignInButton>
               </SignedOut>
               <SignedIn>
                 <UserButton showName />
+                <div className="flex flex-col justify-end items-start gap-5 font-medium mt-4">
+                  <Link href="https://www.insularlife.com.ph/" target="_blank">
+                    My Insurance
+                  </Link>
+                  <Link href="https://hidoc.ph/app/" target="_blank">
+                    Telemedicine
+                  </Link>
+                  <SignOutButton>Logout</SignOutButton>
+                  <QuickLinks />
+                </div>
               </SignedIn>
               {menu && (
                 <>
                   <MenuButton
                     label="Message Corner"
                     sectionId="message-corner"
-                    className="text-white"
+                    className="text-black"
                     onClose={onClose}
                   />
                   <MenuButton
                     label="Featured Video"
                     sectionId="featured-video"
-                    className="text-white"
+                    className="text-black"
                     onClose={onClose}
                   />
                   <MenuButton
                     label="FAQ"
                     sectionId="faq"
-                    className="text-white"
+                    className="text-black"
                     onClose={onClose}
                   />
                   <MenuButton
                     label="Quick Links"
                     sectionId="quick-links"
-                    className="text-white"
+                    className="text-black"
                     onClose={onClose}
                   />
                 </>

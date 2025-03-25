@@ -1,5 +1,6 @@
 import { FC } from "react";
 import QuickLink from "./QuickLink";
+import { SignedIn, SignedOut } from "@clerk/nextjs";
 
 const quickLinkDatas = [
   {
@@ -45,9 +46,18 @@ const quickLinkDatas = [
 
 const QuickLinks: FC = () => {
   return (
-    <div className="flex flex-col lg:flex-row lg:items-center justify-center text-sm font-bold text-white bg-sky-800 gap-10 lg:gap-40 py-10 pl-5">
-      <QuickLink quickLinkDatas={quickLinkDatas} />
-    </div>
+    <>
+      <SignedIn>
+        <div className="flex flex-col text-sm text-black mt-20 gap-4">
+          <QuickLink quickLinkDatas={quickLinkDatas} />
+        </div>
+      </SignedIn>
+      <SignedOut>
+        <div className="flex flex-col lg:flex-row lg:items-center justify-center text-sm font-bold text-white bg-sky-800 gap-10 lg:gap-40 py-10 pl-5">
+          <QuickLink quickLinkDatas={quickLinkDatas} />
+        </div>
+      </SignedOut>
+    </>
   );
 };
 
