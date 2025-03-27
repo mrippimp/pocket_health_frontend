@@ -1,26 +1,30 @@
-import { FC } from "react";
+import { FC, ReactNode } from "react";
 import NavBar from "@/components/layouts/NavBar";
 import AdminRoute from "@/app/HOC/AdminRoute";
 import Sidebar from "./components/Sidebar";
 
-const AdminPage: FC = () => {
+interface AdminLayoutProps {
+  children: ReactNode;
+}
+
+const AdminLayout: FC<AdminLayoutProps> = ({ children }) => {
   return (
     <div className="flex flex-col h-screen">
       <NavBar menu={false} />
       <div className="flex flex-1">
         <Sidebar />
-        <div className="flex-1 p-4">Content</div>
+        <div className="flex-1 p-4">{children}</div>
       </div>
     </div>
   );
 };
 
-const ProtectedAdminPage: FC = () => {
+const ProtectedAdminLayout: FC<AdminLayoutProps> = ({ children }) => {
   return (
     <AdminRoute>
-      <AdminPage />
+      <AdminLayout>{children}</AdminLayout>
     </AdminRoute>
   );
 };
 
-export default ProtectedAdminPage;
+export default ProtectedAdminLayout;

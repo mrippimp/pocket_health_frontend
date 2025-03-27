@@ -10,8 +10,9 @@ import NavBar from "../components/layouts/NavBar";
 import Loading from "../components/loadings/Loading";
 import KYCPage from "./kyc/KYCPage";
 import axiosInstance from "@/config/axiosConfig";
+import { FC } from "react";
 
-const HomePage = () => {
+const HomePage: FC = () => {
   const { user, isLoaded } = useUser();
   const { getToken } = useAuth();
   const userType = user?.emailAddresses[0]?.verification?.strategy;
@@ -23,6 +24,7 @@ const HomePage = () => {
     queryKey: ["currentUser", email],
     queryFn: async () => {
       const token = await getToken();
+
       const res = await axiosInstance.post(
         "/user/isKYCVerified",
         { email },
@@ -44,7 +46,7 @@ const HomePage = () => {
   }
 
   if (userType === "admin") {
-    redirect("/admin");
+    redirect("/admin/dashboard");
   }
 
   return (
