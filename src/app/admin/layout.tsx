@@ -13,7 +13,7 @@ const AdminLayout: FC<AdminLayoutProps> = ({ children }) => {
       <NavBar menu={false} />
       <div className="flex flex-1">
         <Sidebar />
-        <div className="flex-1 p-4">{children}</div>
+        <div className="flex-1 p-6">{children}</div>
       </div>
     </div>
   );

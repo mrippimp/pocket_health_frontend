@@ -29,9 +29,6 @@ const Sidebar: FC = () => {
           if (item.submenu) {
             return (
               <li key={item.name}>
-                {/* <span className="block px-3 py-2 font-semibold">
-                  {item.name}
-                </span> */}
                 <Accordion>
                   <AccordionItem
                     key={item.name}
