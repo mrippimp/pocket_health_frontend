@@ -1,5 +1,5 @@
-import { Button, CircularProgress } from "@heroui/react";
 import { FC } from "react";
+import { Button, CircularProgress } from "@heroui/react";
 
 interface SubmitButtonProps {
   className?: string;

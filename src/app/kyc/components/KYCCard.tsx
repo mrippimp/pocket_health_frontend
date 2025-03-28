@@ -6,6 +6,7 @@ import Image from "next/image";
 import { useForm } from "@tanstack/react-form";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
+import { useAuth } from "@clerk/nextjs";
 
 import SubmitButton from "@/components/ui/buttons/SubmitButton";
 import PersonalInfo from "./PersonalInfo";
@@ -13,7 +14,6 @@ import AddressSection from "./AddressSection";
 import EmployerSection from "./EmployerSection";
 import BeneficiarySection from "./BeneficiarySection";
 import axiosInstance from "@/config/axiosConfig";
-import { useAuth } from "@clerk/nextjs";
 
 interface KYCCardProps {
   email: string;
@@ -127,6 +127,7 @@ const KYCCard: FC<KYCCardProps> = ({ email, firstName, lastName }) => {
 
     handleSubmit();
   };
+
   return (
     <Card className="lg:w-7/12">
       <form onSubmit={submitHandler}>
