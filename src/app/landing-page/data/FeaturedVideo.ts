@@ -5,4 +5,7 @@ export const FeaturedVideoData = {
   guinayangan: {
     youtubeLink: "https://youtube.com/watch?v=rGJcUjtUstg&si=Q_HEg4iooksjBlm_",
   },
+  dpwhcoop: {
+    youtubeLink: "https://youtube.com/watch?v=rGJcUjtUstg&si=Q_HEg4iooksjBlm_",
+  },
 };
