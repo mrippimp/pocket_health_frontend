@@ -12,7 +12,7 @@ interface FeaturedContentProps {
 const FeaturedContent: FC<FeaturedContentProps> = ({ subdomain }) => {
   const data =
     FeaturedContentData[subdomain as keyof typeof FeaturedContentData];
-  console.log(data);
+
   return (
     <div className="flex flex-col lg:flex-row w-full">
       <div className="flex flex-col items-center justify-center lg:w-6/12 px-5 py-16">
