@@ -5,12 +5,14 @@ interface SubmitButtonProps {
   className?: string;
   label: string;
   isPending?: boolean;
+  size?: "sm" | "md" | "lg";
 }
 
 const SubmitButton: FC<SubmitButtonProps> = ({
   className,
   label,
   isPending,
+  size = "md",
 }) => {
   return (
     <Button
@@ -18,6 +20,7 @@ const SubmitButton: FC<SubmitButtonProps> = ({
       color="primary"
       className={className}
       isDisabled={isPending}
+      size={size}
     >
       <span>
         {isPending && <CircularProgress aria-label="Loading..." size="sm" />}

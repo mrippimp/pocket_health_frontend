@@ -9,7 +9,11 @@ import axiosInstance from "@/config/axiosConfig";
 import TextField from "@/components/ui/inputs/TextField";
 import SubmitButton from "@/components/ui/buttons/SubmitButton";
 
-const AddDomainForm: FC = () => {
+interface AddDomainFormProps {
+  addDomainHandler: () => void;
+}
+
+const AddDomainForm: FC<AddDomainFormProps> = ({ addDomainHandler }) => {
   const queryClient = useQueryClient();
   const { getToken } = useAuth();
 
@@ -55,6 +59,8 @@ const AddDomainForm: FC = () => {
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["domain"] });
+
+      addDomainHandler();
     },
   });
 

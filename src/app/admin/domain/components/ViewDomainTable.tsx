@@ -19,10 +19,10 @@ interface DomainPageProps {
 
 const ViewDomainTable: FC<ViewDomainTableProps> = ({ domains }) => {
   return (
-    <Table isStriped isCompact aria-label="Domain Table">
+    <Table aria-label="Domain Table">
       <TableHeader>
-        <TableColumn>Domain Name</TableColumn>
-        <TableColumn>Action</TableColumn>
+        <TableColumn className="w-3/4">Domain Name</TableColumn>
+        <TableColumn className="w-1/4">Action</TableColumn>
       </TableHeader>
       {domains?.length === 0 ? (
         <TableBody emptyContent={"No rows to display."}>{[]}</TableBody>

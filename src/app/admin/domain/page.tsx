@@ -7,8 +7,9 @@ import { useAuth } from "@clerk/nextjs";
 
 import Loading from "@/components/loadings/Loading";
 import axiosInstance from "@/config/axiosConfig";
-import ViewDomainTable from "./components/ViewDomainTable";
 import AddDomainForm from "./components/AddDomainForm";
+import DefaultTable from "@/components/ui/tables/DefaultTable";
+import PlusIcon from "@/components/icons/PlusIcon";
 
 const DomainPage: FC = () => {
   const [addDomainForm, setAddDomainForm] = useState(false);
@@ -47,13 +48,22 @@ const DomainPage: FC = () => {
           color="primary"
           className="ml-auto mb-5"
           onPress={addDomainHandler}
+          size="sm"
+          endContent={addDomainForm ? null : <PlusIcon className="w-4 h-4" />}
         >
           {addDomainForm ? "Back to Table" : "Add Domain"}
         </Button>
         {addDomainForm ? (
-          <AddDomainForm />
+          <AddDomainForm addDomainHandler={addDomainHandler} />
         ) : (
-          <ViewDomainTable domains={domains} />
+          <DefaultTable
+            datas={domains}
+            totalLabel="Domains"
+            headerColumns={[
+              { id: "name", name: "Name", sortable: true },
+              { id: "actions", name: "Actions" },
+            ]}
+          />
         )}
       </div>
     </div>
