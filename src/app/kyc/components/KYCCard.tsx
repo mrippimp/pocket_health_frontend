@@ -14,6 +14,7 @@ import AddressSection from "./AddressSection";
 import EmployerSection from "./EmployerSection";
 import BeneficiarySection from "./BeneficiarySection";
 import axiosInstance from "@/config/axiosConfig";
+import TermsAndConditions from "./TermsAndConditions";
 
 interface KYCCardProps {
   email: string;
@@ -158,6 +159,11 @@ const KYCCard: FC<KYCCardProps> = ({ email, firstName, lastName }) => {
 
             {/* Dependent Beneficiary */}
             <BeneficiarySection Field={Field} />
+
+            {/* Terms and Conditions */}
+            <div className="flex gap-1">
+              <TermsAndConditions />
+            </div>
           </div>
         </CardBody>
 
