@@ -1,6 +1,8 @@
 import { FC } from "react";
 import Image from "next/image";
 
+import hiDocHubLogo from "../../../../public/logo/hi_doc_hub.png";
+
 interface HeaderProps {
   subdomain: string;
 }
@@ -22,7 +24,7 @@ const Header: FC<HeaderProps> = ({ subdomain }) => {
         <div className="relative w-full h-full order-3 lg:order-2 col-span-2">
           <Image
             alt="hi doc hub"
-            src="/logo/hi_doc_hub.png"
+            src={hiDocHubLogo}
             layout="fill"
             objectFit="contain"
             className="opacity-100 p-10 lg:p-0"
