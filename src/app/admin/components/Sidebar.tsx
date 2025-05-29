@@ -49,9 +49,17 @@ const Sidebar: FC = () => {
   };
 
   const renderSubmenuItem = (item: SubmenuNavItem) => {
+    const isAnySubItemActive = item.submenu.some(
+      (subItem) => pathName === subItem.path
+    );
+
     return (
       <li key={item.name}>
-        <Accordion>
+        <Accordion
+          defaultSelectedKeys={
+            isAnySubItemActive ? new Set([item.name]) : new Set([])
+          }
+        >
           <AccordionItem
             key={item.name}
             title={<span className="px-1 text-sm">{item.name}</span>}
