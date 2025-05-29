@@ -5,10 +5,22 @@ import { usePathname } from "next/navigation";
 import { FC } from "react";
 import { Accordion, AccordionItem } from "@heroui/react";
 
+type RegularNavItem = {
+  name: string;
+  path: string;
+};
+
+type SubmenuNavItem = {
+  name: string;
+  submenu: RegularNavItem[];
+};
+
+type NavItem = RegularNavItem | SubmenuNavItem;
+
 const Sidebar: FC = () => {
   const pathName = usePathname();
 
-  const navItems = [
+  const navItems: NavItem[] = [
     { name: "Dashboard", path: "/admin/dashboard" },
     {
       name: "Setting",
@@ -19,60 +31,64 @@ const Sidebar: FC = () => {
     },
   ];
 
+  const renderRegularItem = (item: RegularNavItem) => {
+    const isActive = pathName === item.path;
+
+    return (
+      <li key={item.name}>
+        <Link
+          href={item.path}
+          className={`block px-3 py-2 rounded-md text-sm ${
+            isActive ? "bg-blue-500 text-white" : "hover:bg-gray-200"
+          }`}
+        >
+          {item.name}
+        </Link>
+      </li>
+    );
+  };
+
+  const renderSubmenuItem = (item: SubmenuNavItem) => {
+    return (
+      <li key={item.name}>
+        <Accordion>
+          <AccordionItem
+            key={item.name}
+            title={<span className="px-1 text-sm">{item.name}</span>}
+            textValue="text"
+          >
+            <ul className="ml-2 -mt-2 space-y-1">
+              {item.submenu.map((subItem) => {
+                const isSubActive = pathName === subItem.path;
+                return (
+                  <li key={subItem.name}>
+                    <Link
+                      href={subItem.path}
+                      className={`block px-3 py-2 rounded-md text-sm ${
+                        isSubActive
+                          ? "bg-blue-500 text-white"
+                          : "hover:bg-gray-200"
+                      }`}
+                    >
+                      {subItem.name}
+                    </Link>
+                  </li>
+                );
+              })}
+            </ul>
+          </AccordionItem>
+        </Accordion>
+      </li>
+    );
+  };
+
   return (
     <div className="w-2/12 p-4 shadow-md bg-slate-100">
       <h3 className="text-md font-semibold mb-4">Admin Panel</h3>
       <ul className="">
-        {navItems.map((item) => {
-          const isActive = pathName === item.path;
-
-          if (item.submenu) {
-            return (
-              <li key={item.name}>
-                <Accordion>
-                  <AccordionItem
-                    key={item.name}
-                    title={<span className="px-1 text-sm">{item.name}</span>}
-                    textValue="text"
-                  >
-                    <ul className="ml-2 -mt-2 space-y-1">
-                      {item.submenu.map((subItem) => {
-                        const isSubActive = pathName === subItem.path;
-                        return (
-                          <li key={subItem.name}>
-                            <Link
-                              href={subItem.path}
-                              className={`block px-3 py-2 rounded-md text-sm ${
-                                isSubActive
-                                  ? "bg-blue-500 text-white"
-                                  : "hover:bg-gray-200"
-                              }`}
-                            >
-                              {subItem.name}
-                            </Link>
-                          </li>
-                        );
-                      })}
-                    </ul>
-                  </AccordionItem>
-                </Accordion>
-              </li>
-            );
-          }
-
-          return (
-            <li key={item.name}>
-              <Link
-                href={item.path}
-                className={`block px-3 py-2 rounded-md text-sm ${
-                  isActive ? "bg-blue-500 text-white" : "hover:bg-gray-200"
-                }`}
-              >
-                {item.name}
-              </Link>
-            </li>
-          );
-        })}
+        {navItems.map((item) =>
+          "submenu" in item ? renderSubmenuItem(item) : renderRegularItem(item)
+        )}
       </ul>
     </div>
   );
