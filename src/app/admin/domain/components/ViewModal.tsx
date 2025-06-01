@@ -36,7 +36,7 @@ const ViewModal: FC<ViewModalProps> = ({ isOpen, onOpenChange, domainId }) => {
 
       return res.data.domain;
     },
-    enabled: !!domainId,
+    enabled: !!domainId && isOpen,
   });
 
   return (

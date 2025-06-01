@@ -1,10 +1,14 @@
 import { CircularProgress } from "@heroui/react";
 import { FC } from "react";
 
-const Loading: FC = () => {
+interface ModalLoadingProps {
+  size?: "sm" | "md" | "lg";
+}
+
+const Loading: FC<ModalLoadingProps> = ({ size }) => {
   return (
-    <div className="flex justify-center items-center">
-      <CircularProgress aria-label="Loading..." size="sm" />
+    <div className="flex items-center justify-center">
+      <CircularProgress aria-label="Loading..." size={size} />
     </div>
   );
 };

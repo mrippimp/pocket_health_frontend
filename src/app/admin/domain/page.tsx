@@ -12,13 +12,19 @@ import DefaultTable from "@/components/ui/tables/DefaultTable";
 import PlusIcon from "@/components/icons/PlusIcon";
 import LeftArrowIcon from "@/components/icons/LeftArrowIcon";
 import ViewModal from "./components/ViewModal";
+import DeletionModal from "./components/DeletionModal";
+import UpdateModal from "./components/UpdateModal";
 
 type DomainId = string;
 
 const DomainPage: FC = () => {
   const [addDomainForm, setAddDomainForm] = useState(false);
   const [domainId, setDomainId] = useState<DomainId | null>(null);
-  const { isOpen, onOpen, onOpenChange } = useDisclosure();
+
+  // Modal disclosures
+  const viewModalDisclosure = useDisclosure();
+  const deleteModalDisclosure = useDisclosure();
+  const updateModalDisclosure = useDisclosure();
   const { getToken } = useAuth();
 
   const { data: domains, isLoading } = useQuery({
@@ -48,31 +54,45 @@ const DomainPage: FC = () => {
   const onViewHandler = (id: DomainId) => {
     setDomainId(id);
 
-    onOpen();
+    viewModalDisclosure.onOpen();
   };
 
   const onEditHandler = (id: DomainId) => {
-    console.log("Edit: ", id);
+    setDomainId(id);
+
+    updateModalDisclosure.onOpen();
   };
 
   const onDeleteHandler = (id: DomainId) => {
-    console.log("Delete: ", id);
+    setDomainId(id);
+
+    deleteModalDisclosure.onOpen();
   };
 
   return (
     <>
       <ViewModal
-        isOpen={isOpen}
-        onOpenChange={onOpenChange}
+        isOpen={viewModalDisclosure.isOpen}
+        onOpenChange={viewModalDisclosure.onOpenChange}
+        domainId={domainId}
+      />
+      <DeletionModal
+        isOpen={deleteModalDisclosure.isOpen}
+        onOpenChange={deleteModalDisclosure.onOpenChange}
+        domainId={domainId}
+      />
+      <UpdateModal
+        isOpen={updateModalDisclosure.isOpen}
+        onOpenChange={updateModalDisclosure.onOpenChange}
         domainId={domainId}
       />
       <div className="flex flex-col">
-        <h1 className="text-2xl font-bold mb-6">Domain</h1>
+        <h1 className="mb-6 text-2xl font-bold">Domain</h1>
 
         <div className="flex flex-col w-10/12 mx-auto">
           <Button
             color="primary"
-            className="ml-auto mb-5"
+            className="mb-5 ml-auto"
             onPress={addDomainHandler}
             size="sm"
             endContent={addDomainForm ? null : <PlusIcon className="w-4 h-4" />}
