@@ -1,4 +1,4 @@
-import { FC, Key, SVGProps, useCallback, useMemo, useState } from "react";
+import { FC, Key, useCallback, useMemo, useState } from "react";
 import {
   Table,
   TableHeader,
@@ -22,20 +22,18 @@ interface DefaultTableProps {
   datas: any | undefined;
   totalLabel: string;
   headerColumns: any;
-}
-
-export type IconSvgProps = SVGProps<SVGSVGElement> & {
-  size?: number;
-};
-
-export function capitalize(s: string): string {
-  return s ? s.charAt(0).toUpperCase() + s.slice(1).toLowerCase() : "";
+  onViewHandler: (id: string) => void;
+  onEditHandler: (id: string) => void;
+  onDeleteHandler: (id: string) => void;
 }
 
 const DefaultTable: FC<DefaultTableProps> = ({
   datas,
   totalLabel,
   headerColumns,
+  onViewHandler,
+  onEditHandler,
+  onDeleteHandler,
 }) => {
   const [filterValue, setFilterValue] = useState("");
   const [sortDescriptor, setSortDescriptor] = useState<SortDescriptor>({
@@ -78,8 +76,6 @@ const DefaultTable: FC<DefaultTableProps> = ({
   }, [sortDescriptor, items]);
 
   const renderCell = useCallback((data: any, columnKey: Key) => {
-    console.log("data:", data);
-    console.log("columnKey:", columnKey);
     const cellValue = data[String(columnKey)];
 
     switch (columnKey) {
@@ -93,9 +89,24 @@ const DefaultTable: FC<DefaultTableProps> = ({
                 </Button>
               </DropdownTrigger>
               <DropdownMenu>
-                <DropdownItem key="view">View</DropdownItem>
-                <DropdownItem key="edit">Edit</DropdownItem>
-                <DropdownItem key="delete">Delete</DropdownItem>
+                <DropdownItem
+                  key="view"
+                  onPress={() => onViewHandler(data._id)}
+                >
+                  View
+                </DropdownItem>
+                <DropdownItem
+                  key="edit"
+                  onPress={() => onEditHandler(data._id)}
+                >
+                  Edit
+                </DropdownItem>
+                <DropdownItem
+                  key="delete"
+                  onPress={() => onDeleteHandler(data._id)}
+                >
+                  Delete
+                </DropdownItem>
               </DropdownMenu>
             </Dropdown>
           </div>

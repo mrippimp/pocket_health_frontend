@@ -58,7 +58,7 @@ const AddDomainForm: FC<AddDomainFormProps> = ({ addDomainHandler }) => {
       }
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["domain"] });
+      queryClient.invalidateQueries({ queryKey: ["domains"] });
 
       addDomainHandler();
     },
@@ -75,7 +75,7 @@ const AddDomainForm: FC<AddDomainFormProps> = ({ addDomainHandler }) => {
     <Card className="w-5/12 mx-auto">
       <form onSubmit={submitHandler}>
         <CardHeader>
-          <span className="text-md font-medium p-1">Add Domain Form</span>
+          <span className="p-1 font-medium text-md">Add Domain Form</span>
         </CardHeader>
         <Divider />
         <CardBody className="px-4 py-6">
