@@ -116,7 +116,6 @@ const UpdateModal: FC<UpdateModalProps> = ({
               <ModalBody>
                 <Field name="domainName">
                   {(field: any) => {
-                    console.log("field:", field.state);
                     return (
                       <TextField
                         label="Domain Name"
