@@ -46,7 +46,7 @@ const UpdateModal: FC<UpdateModalProps> = ({
     enabled: !!domainId && isOpen,
   });
 
-  const { handleSubmit, Field } = useForm({
+  const { handleSubmit, Field, reset } = useForm({
     defaultValues: {
       domainName: domain?.name || "",
     },
@@ -88,6 +88,8 @@ const UpdateModal: FC<UpdateModalProps> = ({
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["domains"] });
+
+      reset();
     },
   });
 
@@ -113,15 +115,18 @@ const UpdateModal: FC<UpdateModalProps> = ({
             <form onSubmit={submitHandler}>
               <ModalBody>
                 <Field name="domainName">
-                  {(field: any) => (
-                    <TextField
-                      label="Domain Name"
-                      size="md"
-                      field={field}
-                      isRequired
-                      isDisabled={isPending}
-                    />
-                  )}
+                  {(field: any) => {
+                    console.log("field:", field.state);
+                    return (
+                      <TextField
+                        label="Domain Name"
+                        size="md"
+                        field={field}
+                        isRequired
+                        isDisabled={isPending}
+                      />
+                    );
+                  }}
                 </Field>
               </ModalBody>
               <ModalFooter>

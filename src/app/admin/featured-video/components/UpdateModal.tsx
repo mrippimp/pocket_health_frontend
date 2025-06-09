@@ -68,7 +68,7 @@ const UpdateModal: FC<UpdateModalProps> = ({
     enabled: !!featuredVideoId && isOpen,
   });
 
-  const { handleSubmit, Field } = useForm({
+  const { handleSubmit, Field, reset } = useForm({
     defaultValues: {
       domain: featuredVideo?.domain?._id,
       link: featuredVideo?.link,
@@ -115,6 +115,8 @@ const UpdateModal: FC<UpdateModalProps> = ({
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: ["featuredVideos"] });
+
+      reset();
     },
   });
 
