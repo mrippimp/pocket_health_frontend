@@ -9,6 +9,7 @@ interface SelectFieldProps {
   isRequired?: boolean;
   isDisabled?: boolean;
   array: string[];
+  selectedKey?: string[];
   field: Field;
 }
 
@@ -33,6 +34,7 @@ const SelectField: FC<SelectFieldProps> = ({
   placeholder,
   size,
   array,
+  selectedKey,
   isRequired,
   isDisabled,
 }) => {
@@ -42,12 +44,13 @@ const SelectField: FC<SelectFieldProps> = ({
         className={`w-full select select-bordered select-${size}`}
         label={label}
         placeholder={placeholder}
+        defaultSelectedKeys={selectedKey}
         onChange={(e) => field.handleChange(e.target.value)}
         isRequired={isRequired}
         isDisabled={isDisabled}
       >
-        {array.map((arr) => (
-          <SelectItem key={arr}>{arr}</SelectItem>
+        {array?.map((arr: any) => (
+          <SelectItem key={arr._id}>{arr.name}</SelectItem>
         ))}
       </Select>
       {field.state.meta.errors && (

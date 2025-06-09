@@ -108,6 +108,7 @@ const DomainPage: FC = () => {
             <DefaultTable
               datas={domains}
               totalLabel="Domains"
+              searchLabel="Search by name..."
               headerColumns={[
                 { id: "name", name: "Name", sortable: true },
                 { id: "actions", name: "Actions" },

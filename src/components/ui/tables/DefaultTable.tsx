@@ -21,7 +21,10 @@ import VerticalDotsIcon from "@/components/icons/VerticalDotsIcon";
 interface DefaultTableProps {
   datas: any | undefined;
   totalLabel: string;
+  searchLabel: string;
+  searchField?: string;
   headerColumns: any;
+  cellRenderer?: (data: any, columnKey: Key) => void;
   onViewHandler: (id: string) => void;
   onEditHandler: (id: string) => void;
   onDeleteHandler: (id: string) => void;
@@ -30,7 +33,10 @@ interface DefaultTableProps {
 const DefaultTable: FC<DefaultTableProps> = ({
   datas,
   totalLabel,
+  searchLabel,
+  searchField,
   headerColumns,
+  cellRenderer,
   onViewHandler,
   onEditHandler,
   onDeleteHandler,
@@ -50,13 +56,33 @@ const DefaultTable: FC<DefaultTableProps> = ({
     let filteredDatas = [...datas];
 
     if (hasSearchFilter) {
-      filteredDatas = filteredDatas.filter((data) =>
-        data.name.toLowerCase().includes(filterValue.toLowerCase())
-      );
+      filteredDatas = filteredDatas.filter((data) => {
+        const fieldToSearch = searchField || "name";
+        const fieldValue = data[fieldToSearch];
+
+        // return data.name.toLowerCase().includes(filterValue.toLowerCase());
+
+        // Handle when the field to search is an object
+        if (
+          fieldValue &&
+          typeof fieldValue === "object" &&
+          "name" in fieldValue
+        ) {
+          return fieldValue.name
+            .toLowerCase()
+            .includes(filterValue.toLowerCase());
+        }
+
+        // Handle regular string fields
+        return (
+          fieldValue &&
+          String(fieldValue).toLowerCase().includes(filterValue.toLowerCase())
+        );
+      });
     }
 
     return filteredDatas;
-  }, [filterValue, hasSearchFilter, datas]);
+  }, [filterValue, hasSearchFilter, datas, searchField]);
 
   const items = useMemo(() => {
     const start = (page - 1) * 10;
@@ -75,46 +101,56 @@ const DefaultTable: FC<DefaultTableProps> = ({
     });
   }, [sortDescriptor, items]);
 
-  const renderCell = useCallback((data: any, columnKey: Key) => {
-    const cellValue = data[String(columnKey)];
+  const renderCell = useCallback(
+    (data: any, columnKey: Key) => {
+      if (cellRenderer) {
+        const customRendered = cellRenderer(data, String(columnKey));
+        if (customRendered !== undefined) {
+          return customRendered;
+        }
+      }
 
-    switch (columnKey) {
-      case "actions":
-        return (
-          <div className="relative flex justify-end items-center gap-2">
-            <Dropdown className="bg-background border-1 border-default-200">
-              <DropdownTrigger>
-                <Button isIconOnly radius="full" size="sm" variant="light">
-                  <VerticalDotsIcon className="w-4" />
-                </Button>
-              </DropdownTrigger>
-              <DropdownMenu>
-                <DropdownItem
-                  key="view"
-                  onPress={() => onViewHandler(data._id)}
-                >
-                  View
-                </DropdownItem>
-                <DropdownItem
-                  key="edit"
-                  onPress={() => onEditHandler(data._id)}
-                >
-                  Edit
-                </DropdownItem>
-                <DropdownItem
-                  key="delete"
-                  onPress={() => onDeleteHandler(data._id)}
-                >
-                  Delete
-                </DropdownItem>
-              </DropdownMenu>
-            </Dropdown>
-          </div>
-        );
-      default:
-        return cellValue;
-    }
-  }, []);
+      const cellValue = data[String(columnKey)];
+
+      switch (columnKey) {
+        case "actions":
+          return (
+            <div className="relative flex items-center justify-end gap-2">
+              <Dropdown className="bg-background border-1 border-default-200">
+                <DropdownTrigger>
+                  <Button isIconOnly radius="full" size="sm" variant="light">
+                    <VerticalDotsIcon className="w-4" />
+                  </Button>
+                </DropdownTrigger>
+                <DropdownMenu>
+                  <DropdownItem
+                    key="view"
+                    onPress={() => onViewHandler(data._id)}
+                  >
+                    View
+                  </DropdownItem>
+                  <DropdownItem
+                    key="edit"
+                    onPress={() => onEditHandler(data._id)}
+                  >
+                    Edit
+                  </DropdownItem>
+                  <DropdownItem
+                    key="delete"
+                    onPress={() => onDeleteHandler(data._id)}
+                  >
+                    Delete
+                  </DropdownItem>
+                </DropdownMenu>
+              </Dropdown>
+            </div>
+          );
+        default:
+          return cellValue;
+      }
+    },
+    [onViewHandler, onEditHandler, onDeleteHandler, cellRenderer]
+  );
 
   const onSearchChange = useCallback((value?: string) => {
     if (value) {
@@ -128,14 +164,14 @@ const DefaultTable: FC<DefaultTableProps> = ({
   const topContent = useMemo(() => {
     return (
       <div className="flex flex-col gap-4">
-        <div className="flex justify-between gap-3 items-end">
+        <div className="flex items-end justify-between gap-3">
           <Input
             isClearable
             classNames={{
               base: "w-full sm:max-w-[44%]",
               inputWrapper: "border-1",
             }}
-            placeholder="Search by name..."
+            placeholder={searchLabel}
             size="sm"
             startContent={<SearchIcon className="w-4" />}
             value={filterValue}
@@ -144,18 +180,18 @@ const DefaultTable: FC<DefaultTableProps> = ({
             onValueChange={onSearchChange}
           />
         </div>
-        <div className="flex justify-between items-center">
+        <div className="flex items-center justify-between">
           <span className="text-default-400 text-small">
             Total {datas.length} {totalLabel}
           </span>
         </div>
       </div>
     );
-  }, [filterValue, onSearchChange, datas.length, totalLabel]);
+  }, [filterValue, onSearchChange, datas.length, totalLabel, searchLabel]);
 
   const bottomContent = useMemo(() => {
     return (
-      <div className="py-2 px-2 flex justify-center items-center">
+      <div className="flex items-center justify-center px-2 py-2">
         <Pagination
           showControls
           classNames={{

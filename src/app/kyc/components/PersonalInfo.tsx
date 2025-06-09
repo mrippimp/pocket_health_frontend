@@ -11,7 +11,7 @@ interface PersonalInfoProps {
 const PersonalInfo: FC<PersonalInfoProps> = ({ Field }) => {
   return (
     <div className="grid grid-cols-2 gap-4">
-      <span className="text-md font-medium col-span-2">
+      <span className="col-span-2 font-medium text-md">
         Personal Information
       </span>
       <Field name="firstName">
