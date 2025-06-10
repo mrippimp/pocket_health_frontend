@@ -50,7 +50,7 @@ const ViewModal: FC<ViewModalProps> = ({ isOpen, onOpenChange, domainId }) => {
         {(onClose) => (
           <>
             <ModalHeader className="flex flex-col gap-1">Domain</ModalHeader>
-            <div className="w-full h-px bg-gray-200"></div>
+            <div className="w-full h-px mb-4 bg-gray-200"></div>
             {isLoading ? (
               <ModalLoading />
             ) : (
