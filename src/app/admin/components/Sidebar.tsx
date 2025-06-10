@@ -22,6 +22,7 @@ const Sidebar: FC = () => {
 
   const navItems: NavItem[] = [
     { name: "Dashboard", path: "/admin/dashboard" },
+    { name: "Employer", path: "/admin/employer" },
     {
       name: "Setting",
       submenu: [
@@ -92,7 +93,7 @@ const Sidebar: FC = () => {
 
   return (
     <div className="w-2/12 p-4 shadow-md bg-slate-100">
-      <h3 className="text-md font-semibold mb-4">Admin Panel</h3>
+      <h3 className="mb-4 font-semibold text-md">Admin Panel</h3>
       <ul className="">
         {navItems.map((item) =>
           "submenu" in item ? renderSubmenuItem(item) : renderRegularItem(item)
