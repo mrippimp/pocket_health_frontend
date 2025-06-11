@@ -8,6 +8,25 @@ interface BeneficiarySectionProps {
   Field: any;
 }
 
+const designations: any = [
+  {
+    _id: "primary",
+    name: "Primary",
+  },
+  {
+    _id: "revocable",
+    name: "Revocable",
+  },
+  {
+    _id: "irrevocable",
+    name: "Irrevocable",
+  },
+  {
+    _id: "contingent",
+    name: "Contigent",
+  },
+];
+
 const BeneficiarySection: FC<BeneficiarySectionProps> = ({ Field }) => {
   return (
     <div className="grid grid-cols-2 gap-4">
@@ -38,7 +57,7 @@ const BeneficiarySection: FC<BeneficiarySectionProps> = ({ Field }) => {
             placeholder="Select a Designation"
             size="md"
             field={field}
-            array={["Primary", "Revocable", "Irrevocable", "Contigent"]}
+            array={designations}
           />
         )}
       </Field>
@@ -66,7 +85,7 @@ const BeneficiarySection: FC<BeneficiarySectionProps> = ({ Field }) => {
             placeholder="Select a Designation"
             size="md"
             field={field}
-            array={["Primary", "Revocable", "Irrevocable", "Contigent"]}
+            array={designations}
           />
         )}
       </Field>

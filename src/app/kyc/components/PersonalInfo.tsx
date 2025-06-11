@@ -8,6 +8,17 @@ interface PersonalInfoProps {
   Field: any;
 }
 
+const gender: any = [
+  {
+    _id: "male",
+    name: "Male",
+  },
+  {
+    _id: "female",
+    name: "Female",
+  },
+];
+
 const PersonalInfo: FC<PersonalInfoProps> = ({ Field }) => {
   return (
     <div className="grid grid-cols-2 gap-4">
@@ -58,7 +69,7 @@ const PersonalInfo: FC<PersonalInfoProps> = ({ Field }) => {
             size="md"
             field={field}
             isRequired
-            array={["Male", "Female"]}
+            array={gender}
           />
         )}
       </Field>
