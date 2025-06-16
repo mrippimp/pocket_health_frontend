@@ -9,10 +9,10 @@ interface EmployerSectionProps {
 const EmployerSection: FC<EmployerSectionProps> = ({ Field }) => {
   return (
     <div className="grid grid-cols-2 gap-4">
-      <span className="text-md font-medium col-span-2">Employer Section</span>
+      <span className="col-span-2 font-medium text-md">Employer Section</span>
 
       {/* Details Section */}
-      <span className="text-md font-light col-span-2">Details</span>
+      <span className="col-span-2 font-light text-md">Details</span>
       <Field name="occupation">
         {(field: any) => (
           <TextField label="Occupation" size="md" field={field} />
@@ -28,7 +28,7 @@ const EmployerSection: FC<EmployerSectionProps> = ({ Field }) => {
       </Field>
 
       {/* Employer Address */}
-      <span className="text-md font-light col-span-2">Employer Address</span>
+      <span className="col-span-2 font-light text-md">Employer Address</span>
       <Field name="employerAddress.unitOrBldg">
         {(field: any) => (
           <TextField label="Unit or Bldg. Name" size="sm" field={field} />

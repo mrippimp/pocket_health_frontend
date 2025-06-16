@@ -55,12 +55,13 @@ const AddressSection: FC<AddressSectionProps> = ({
     );
     setFieldValue("sameAddress", !usePresentAddress);
   };
+
   return (
     <div className="grid grid-cols-2 gap-4">
-      <span className="text-md font-medium col-span-2">Address Section</span>
+      <span className="col-span-2 font-medium text-md">Address Section</span>
       {/* Present Address Section */}
       <div className="flex flex-col gap-2">
-        <span className="text-md font-light row-span-2">Present Address</span>
+        <span className="row-span-2 font-light text-md">Present Address</span>
         <div className="flex flex-col gap-2">
           <div className="opacity-0">
             <Checkbox size="sm" onChange={() => {}}>
@@ -120,7 +121,7 @@ const AddressSection: FC<AddressSectionProps> = ({
 
       {/* Permanent Address Section */}
       <div className="flex flex-col gap-2">
-        <span className="text-md font-light row-span-2">Permanent Address</span>
+        <span className="row-span-2 font-light text-md">Permanent Address</span>
         <div className="flex flex-col gap-2">
           <Field name="sameAddress">
             {() => (

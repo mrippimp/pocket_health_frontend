@@ -13,7 +13,7 @@ const TermsAndConditions = () => {
   return (
     <>
       <TermsAndConditionsModal isOpen={isOpen} onOpenChange={onOpenChange} />
-      <div className="grid grid-cols-2 gap-4">
+      <div className="grid grid-cols-1 gap-4">
         <div className="flex gap-1">
           <TAndCCheckBox label="I agree to the" size="sm" isRequired />
           <Link
