@@ -15,6 +15,7 @@ import EmployerSection from "./EmployerSection";
 import BeneficiarySection from "./BeneficiarySection";
 import axiosInstance from "@/config/axiosConfig";
 import TermsAndConditions from "./TermsAndConditions";
+import ESignature from "./ESignature";
 
 interface KYCCardProps {
   email: string;
@@ -80,6 +81,7 @@ const KYCCard: FC<KYCCardProps> = ({ email, firstName, lastName }) => {
         relationship: "",
         designation: "",
       },
+      eSignature: null,
     },
     onSubmit: async ({ value }) => {
       try {
@@ -102,12 +104,28 @@ const KYCCard: FC<KYCCardProps> = ({ email, firstName, lastName }) => {
   });
 
   const { mutateAsync: addUserMutation, isPending } = useMutation({
-    mutationFn: async (formData: object) => {
+    mutationFn: async (values: any) => {
       const token = await getToken();
+      const formData = new FormData();
+
+      // Using this approach append because we will gonna use local storage of hostinger
+      // Append all fields, including the file (eSignature)
+      Object.entries(values).forEach(([key, value]) => {
+        if (value instanceof File) {
+          formData.append(key, value); // Only the File object!
+        } else if (typeof value === "object" && value !== null) {
+          // Flatten nested objects for FormData if needed
+          Object.entries(value).forEach(([subKey, subValue]) => {
+            formData.append(`${key}[${subKey}]`, subValue ?? "");
+          });
+        } else if (value !== undefined && value !== null) {
+          formData.append(key, String(value));
+        }
+      });
+
       try {
         const res = await axiosInstance.post("/user/create", formData, {
           headers: {
-            "Content-Type": "application/json",
             Authorization: `Bearer ${token}`,
           },
         });
@@ -159,6 +177,9 @@ const KYCCard: FC<KYCCardProps> = ({ email, firstName, lastName }) => {
 
             {/* Dependent Beneficiary */}
             <BeneficiarySection Field={Field} />
+
+            {/* E-Signature */}
+            <ESignature Field={Field} />
 
             {/* Terms and Conditions */}
             <div className="flex gap-1">
