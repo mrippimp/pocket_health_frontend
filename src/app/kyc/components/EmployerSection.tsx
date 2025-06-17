@@ -1,12 +1,39 @@
 import { FC } from "react";
+import { useAuth } from "@clerk/nextjs";
+import axiosInstance from "@/config/axiosConfig";
+import { useQuery } from "@tanstack/react-query";
 
 import TextField from "@/components/ui/inputs/TextField";
+import Loading from "@/components/loadings/Loading";
+import SelectField from "@/components/ui/inputs/SelectField";
 
 interface EmployerSectionProps {
   Field: any;
 }
 
 const EmployerSection: FC<EmployerSectionProps> = ({ Field }) => {
+  const { getToken } = useAuth();
+
+  const { data: employers, isLoading } = useQuery({
+    queryKey: ["employers"],
+    queryFn: async () => {
+      const token = await getToken();
+
+      const res = await axiosInstance.get("/employer", {
+        headers: {
+          "Content-Type": "application/json",
+          Authorization: `Bearer ${token}`,
+        },
+      });
+
+      return res.data.employers;
+    },
+  });
+
+  if (isLoading) {
+    return <Loading />;
+  }
+
   return (
     <div className="grid grid-cols-2 gap-4">
       <span className="col-span-2 font-medium text-md">Employer Section</span>
@@ -15,16 +42,26 @@ const EmployerSection: FC<EmployerSectionProps> = ({ Field }) => {
       <span className="col-span-2 font-light text-md">Details</span>
       <Field name="occupation">
         {(field: any) => (
-          <TextField label="Occupation" size="md" field={field} />
+          <TextField label="Occupation" size="sm" field={field} />
         )}
       </Field>
 
       <Field name="title">
-        {(field: any) => <TextField label="Title" size="md" field={field} />}
+        {(field: any) => <TextField label="Title" size="sm" field={field} />}
       </Field>
 
       <Field name="employer">
-        {(field: any) => <TextField label="Employer" size="md" field={field} />}
+        {(field: any) => (
+          <SelectField
+            label="Employer Name"
+            placeholder="Select Employer Name"
+            size="sm"
+            field={field}
+            isRequired
+            isDisabled={isLoading}
+            array={employers}
+          />
+        )}
       </Field>
 
       {/* Employer Address */}

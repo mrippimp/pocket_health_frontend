@@ -4,8 +4,8 @@ import { FC } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { SignedIn, SignedOut, useAuth, useUser } from "@clerk/nextjs";
 import { redirect } from "next/navigation";
-
 import axiosInstance from "@/config/axiosConfig";
+
 import DashboardPage from "./dashboard/DashboardPage";
 import LandingPage from "./landing-page/page";
 import NavBar from "../components/layouts/NavBar";

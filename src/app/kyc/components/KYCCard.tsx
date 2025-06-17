@@ -7,13 +7,13 @@ import { useForm } from "@tanstack/react-form";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import toast from "react-hot-toast";
 import { useAuth } from "@clerk/nextjs";
+import axiosInstance from "@/config/axiosConfig";
 
 import SubmitButton from "@/components/ui/buttons/SubmitButton";
 import PersonalInfo from "./PersonalInfo";
 import AddressSection from "./AddressSection";
 import EmployerSection from "./EmployerSection";
 import BeneficiarySection from "./BeneficiarySection";
-import axiosInstance from "@/config/axiosConfig";
 import TermsAndConditions from "./TermsAndConditions";
 import ESignature from "./ESignature";
 
@@ -157,6 +157,7 @@ const KYCCard: FC<KYCCardProps> = ({ email, firstName, lastName }) => {
             alt="inlife"
             width={200}
             height={200}
+            priority
           />
         </CardHeader>
         <Divider />
