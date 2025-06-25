@@ -90,6 +90,7 @@ const UpdateModal: FC<UpdateModalProps> = ({
       queryClient.invalidateQueries({ queryKey: ["domains"] });
 
       reset();
+      onOpenChange(false);
     },
   });
 
@@ -129,11 +130,7 @@ const UpdateModal: FC<UpdateModalProps> = ({
                 </Field>
               </ModalBody>
               <ModalFooter>
-                <SubmitButton
-                  label="Update"
-                  isPending={isPending}
-                  onClose={onClose}
-                />
+                <SubmitButton label="Update" isPending={isPending} />
                 <Button
                   color="danger"
                   onPress={() => {
