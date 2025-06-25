@@ -6,7 +6,6 @@ interface SubmitButtonProps {
   label: string;
   isPending?: boolean;
   size?: "sm" | "md" | "lg";
-  onClose?: () => void;
 }
 
 const SubmitButton: FC<SubmitButtonProps> = ({
@@ -14,7 +13,6 @@ const SubmitButton: FC<SubmitButtonProps> = ({
   label,
   isPending,
   size = "md",
-  onClose,
 }) => {
   return (
     <Button
@@ -23,7 +21,6 @@ const SubmitButton: FC<SubmitButtonProps> = ({
       className={className}
       isDisabled={isPending}
       size={size}
-      onPress={onClose}
     >
       {isPending && (
         <span>
