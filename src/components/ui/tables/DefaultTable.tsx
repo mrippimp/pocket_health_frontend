@@ -58,19 +58,49 @@ const DefaultTable: FC<DefaultTableProps> = ({
     if (hasSearchFilter) {
       filteredDatas = filteredDatas.filter((data) => {
         const fieldToSearch = searchField || "name";
+
+        // Special handling for firstName + lastName search
+        if (fieldToSearch === "fullName") {
+          const fullName = `${data.firstName || ""} ${
+            data.lastName || ""
+          }`.trim();
+          return fullName.toLowerCase().includes(filterValue.toLowerCase());
+        }
+
         const fieldValue = data[fieldToSearch];
 
         // return data.name.toLowerCase().includes(filterValue.toLowerCase());
 
         // Handle when the field to search is an object
-        if (
-          fieldValue &&
-          typeof fieldValue === "object" &&
-          "name" in fieldValue
-        ) {
-          return fieldValue.name
-            .toLowerCase()
-            .includes(filterValue.toLowerCase());
+        // old way of handling object search
+        // if (
+        //   fieldValue &&
+        //   typeof fieldValue === "object" &&
+        //   "name" in fieldValue
+        // ) {
+        //   return fieldValue.name
+        //     .toLowerCase()
+        //     .includes(filterValue.toLowerCase());
+        // }
+
+        // Handle when the field to search is an object
+        if (fieldValue && typeof fieldValue === "object") {
+          // Check for common nested properties
+          if ("name" in fieldValue) {
+            return fieldValue.name
+              .toLowerCase()
+              .includes(filterValue.toLowerCase());
+          }
+          if ("title" in fieldValue) {
+            return fieldValue.title
+              .toLowerCase()
+              .includes(filterValue.toLowerCase());
+          }
+          if ("label" in fieldValue) {
+            return fieldValue.label
+              .toLowerCase()
+              .includes(filterValue.toLowerCase());
+          }
         }
 
         // Handle regular string fields

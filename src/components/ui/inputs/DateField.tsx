@@ -1,6 +1,6 @@
 import { FC } from "react";
-import { DateValue } from "@heroui/react";
-import { DateInput } from "@heroui/react";
+import { DateValue, DateInput } from "@heroui/react";
+import { parseDate } from "@internationalized/date";
 import { Updater } from "@tanstack/react-form";
 
 interface DateFieldProps {
@@ -19,7 +19,7 @@ interface Field {
 }
 
 interface State {
-  value: string | DateValue | null;
+  value: any;
   meta: Meta;
 }
 
@@ -34,11 +34,19 @@ const DateField: FC<DateFieldProps> = ({
   isRequired,
   isDisabled,
 }) => {
+  const { value } = field.state;
+
+  const dateValue = value
+    ? typeof value === "string"
+      ? parseDate(value)
+      : value
+    : null;
+
   return (
     <div className="w-full form-control">
       <DateInput
         label={label}
-        // value={field.state.value}
+        value={dateValue || null}
         onChange={(value: DateValue | null) =>
           field.handleChange(() => (value ? value.toString() : ""))
         }
