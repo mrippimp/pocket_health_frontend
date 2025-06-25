@@ -22,6 +22,7 @@ const Sidebar: FC = () => {
 
   const navItems: NavItem[] = [
     { name: "Dashboard", path: "/admin/dashboard" },
+    { name: "User", path: "/admin/user" },
     { name: "Employer", path: "/admin/employer" },
     {
       name: "Setting",
