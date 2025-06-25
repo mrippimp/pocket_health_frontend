@@ -177,6 +177,7 @@ const UpdateModal: FC<UpdateModalProps> = ({
         designation: user?.dependentBeneficiary2.designation,
       },
       eSignature: user?.eSignature?.eSignaturePath,
+      policy: user?.policy?.number || undefined,
     },
     onSubmit: async ({ value }) => {
       try {
@@ -284,6 +285,21 @@ const UpdateModal: FC<UpdateModalProps> = ({
               ) : (
                 <form onSubmit={submitHandler}>
                   <ModalBody>
+                    <span className="text-lg font-medium underline">
+                      Policy Information
+                    </span>
+                    <div className="grid grid-cols-2 gap-4">
+                      <Field name="policy">
+                        {(field: any) => (
+                          <TextField
+                            label="Policy Number"
+                            size="md"
+                            field={field}
+                          />
+                        )}
+                      </Field>
+                    </div>
+
                     <span className="text-lg font-medium underline">
                       Basic Information
                     </span>
