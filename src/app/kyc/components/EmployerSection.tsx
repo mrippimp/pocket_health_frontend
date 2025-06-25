@@ -54,7 +54,7 @@ const EmployerSection: FC<EmployerSectionProps> = ({ Field }) => {
         {(field: any) => (
           <SelectField
             label="Employer Name"
-            placeholder="Select Employer Name"
+            placeholder="Select your Employer"
             size="sm"
             field={field}
             isRequired
