@@ -58,7 +58,7 @@ const HomePage: FC = () => {
           <SignedIn>
             <NavBar menu={false} />
             {currentUser?.exists ? (
-              <DashboardPage />
+              <DashboardPage currentUser={currentUser} />
             ) : (
               <KYCPage
                 email={email}
