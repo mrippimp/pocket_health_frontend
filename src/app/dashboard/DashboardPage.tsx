@@ -65,12 +65,12 @@ const DashboardPage: FC<DashboardPageProps> = ({ currentUser }) => {
         label={modalProps.label}
         href={modalProps.href}
       />
-      <div className="flex flex-col items-center justify-center w-4/5 h-screen mx-auto mt-14">
+      <div className="flex flex-col items-center gap-36 w-4/5 h-screen mx-auto mt-16">
         {/* Dashboard Header */}
-        <div className="flex items-center justify-between w-full">
+        <div className="flex flex-col gap-8 sm:flex-row items-center sm:justify-between w-full">
           {/* Left Side */}
           <div className="flex flex-col items-start">
-            <div className="flex flex-col items-start gap-8">
+            <div className="flex flex-col items-center sm:items-start gap-8">
               <span className="text-4xl font-bold text-blue-700">
                 Dashboard
               </span>
@@ -89,13 +89,32 @@ const DashboardPage: FC<DashboardPageProps> = ({ currentUser }) => {
           </div>
         </div>
         {/* Dashboard Icons */}
-        <div className="flex flex-col lg:flex-row items-center justify-center h-screen gap-10">
+        <div className="grid grid-cols-1 sm:grid-cols-4 gap-10">
+          {/* HiDoc */}
+          <div className="flex flex-col justify-center items-center gap-4">
+            <span className="font-medium">Call My Doctor</span>
+            <Card className="w-full h-full p-3" radius="lg">
+              <div className="relative flex justify-center items-center">
+                <Image
+                  alt="novahealth"
+                  src="/logo/hi_doc.png"
+                  radius="none"
+                  className="object-contain h-32 lg:h-32"
+                  onClick={() =>
+                    openModalHandler("Novahealth", "https://hidoc.ph/app/")
+                  }
+                />
+              </div>
+            </Card>
+          </div>
+
+          {/* InLife */}
           <div className="flex flex-col justify-center items-center gap-4">
             <span className="font-medium">My Health Insurance</span>
             <Card className="w-full h-full p-3" radius="lg">
-              <div className="relative">
+              <div className="relative flex justify-center items-center">
                 <Image
-                  alt="novahealth"
+                  alt="inlife"
                   src="/logo/inlife_logo.png"
                   radius="none"
                   className="object-contain h-24 lg:h-32"
@@ -109,17 +128,22 @@ const DashboardPage: FC<DashboardPageProps> = ({ currentUser }) => {
               </div>
             </Card>
           </div>
+
+          {/* EDF */}
           <div className="flex flex-col justify-center items-center gap-4">
-            <span className="font-medium">Call My Doctor</span>
+            <span className="font-medium">My Electronic Data Form</span>
             <Card className="w-full h-full p-3" radius="lg">
-              <div className="relative">
+              <div className="relative flex justify-center items-center">
                 <Image
-                  alt="novahealth"
-                  src="/logo/hi_doc.png"
+                  alt="inlife edf"
+                  src="/logo/edf_logo.png"
                   radius="none"
-                  className="object-contain h-32 lg:h-32"
+                  className="object-contain h-24 lg:h-32"
                   onClick={() =>
-                    openModalHandler("Novahealth", "https://hidoc.ph/app/")
+                    openModalHandler(
+                      "Inlife",
+                      "https://www.insularlife.com.ph/"
+                    )
                   }
                 />
               </div>
