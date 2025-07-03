@@ -5,6 +5,7 @@ import { FC, useState } from "react";
 import { Card, Image, useDisclosure } from "@heroui/react";
 import DisclaimerModal from "./components/DisclaimerModal";
 import UserRoute from "../HOC/UserRoute";
+import EDFModal from "@/components/ui/modals/EDFModal";
 
 // NESTED INTERFACE
 // interface ProtectedDashboardProps {
@@ -47,34 +48,43 @@ interface Policy {
 
 const DashboardPage: FC<DashboardPageProps> = ({ currentUser }) => {
   const [modalProps, setModalProps] = useState({ label: "", href: "" });
-  const { isOpen, onOpen, onOpenChange } = useDisclosure();
-  console.log("currentUser:", currentUser);
+  const disclaimerModalDisclosure = useDisclosure();
+  const EDFModalDisclosure = useDisclosure();
 
   const { firstName, middleName, lastName, policy } = currentUser.user;
 
-  const openModalHandler = (label: string, href: string) => {
+  const openDisclaimerModalHandler = (label: string, href: string) => {
     setModalProps({ label, href });
-    onOpen();
+    disclaimerModalDisclosure.onOpen();
+  };
+
+  const openEDFModalHandler = () => {
+    EDFModalDisclosure.onOpen();
   };
 
   return (
     <>
       <DisclaimerModal
-        isOpen={isOpen}
-        onOpenChange={onOpenChange}
+        isOpen={disclaimerModalDisclosure.isOpen}
+        onOpenChange={disclaimerModalDisclosure.onOpenChange}
         label={modalProps.label}
         href={modalProps.href}
       />
-      <div className="flex flex-col items-center gap-36 w-4/5 h-screen mx-auto mt-16">
+      <EDFModal
+        isOpen={EDFModalDisclosure.isOpen}
+        onOpenChange={EDFModalDisclosure.onOpenChange}
+        currentUser={currentUser}
+      />
+      <div className="flex flex-col items-center w-4/5 h-screen mx-auto mt-16 gap-36">
         {/* Dashboard Header */}
-        <div className="flex flex-col gap-8 sm:flex-row items-center sm:justify-between w-full">
+        <div className="flex flex-col items-center w-full gap-8 sm:flex-row sm:justify-between">
           {/* Left Side */}
           <div className="flex flex-col items-start">
-            <div className="flex flex-col items-center sm:items-start gap-8">
+            <div className="flex flex-col items-center gap-8 sm:items-start">
               <span className="text-4xl font-bold text-blue-700">
                 Dashboard
               </span>
-              <span className="text-md font-mono">
+              <span className="font-mono text-md">
                 Hello!{" "}
                 {`${firstName} ${middleName ? middleName : null} ${lastName}`}
               </span>
@@ -84,24 +94,27 @@ const DashboardPage: FC<DashboardPageProps> = ({ currentUser }) => {
           <div className="flex flex-col items-end">
             <div className="flex gap-2">
               <span className="font-medium">Policy No. : </span>
-              <span className="font-bold font-sans">{policy.number}</span>
+              <span className="font-sans font-bold">{policy.number}</span>
             </div>
           </div>
         </div>
         {/* Dashboard Icons */}
-        <div className="grid grid-cols-1 sm:grid-cols-4 gap-10">
+        <div className="grid grid-cols-1 gap-10 sm:grid-cols-4">
           {/* HiDoc */}
-          <div className="flex flex-col justify-center items-center gap-4">
+          <div className="flex flex-col items-center justify-center gap-4">
             <span className="font-medium">Call My Doctor</span>
             <Card className="w-full h-full p-3" radius="lg">
-              <div className="relative flex justify-center items-center">
+              <div className="relative flex items-center justify-center">
                 <Image
                   alt="novahealth"
                   src="/logo/hi_doc.png"
                   radius="none"
                   className="object-contain h-32 lg:h-32"
                   onClick={() =>
-                    openModalHandler("Novahealth", "https://hidoc.ph/app/")
+                    openDisclaimerModalHandler(
+                      "Novahealth",
+                      "https://hidoc.ph/app/"
+                    )
                   }
                 />
               </div>
@@ -109,17 +122,17 @@ const DashboardPage: FC<DashboardPageProps> = ({ currentUser }) => {
           </div>
 
           {/* InLife */}
-          <div className="flex flex-col justify-center items-center gap-4">
+          <div className="flex flex-col items-center justify-center gap-4">
             <span className="font-medium">My Health Insurance</span>
             <Card className="w-full h-full p-3" radius="lg">
-              <div className="relative flex justify-center items-center">
+              <div className="relative flex items-center justify-center">
                 <Image
                   alt="inlife"
                   src="/logo/inlife_logo.png"
                   radius="none"
                   className="object-contain h-24 lg:h-32"
                   onClick={() =>
-                    openModalHandler(
+                    openDisclaimerModalHandler(
                       "Inlife",
                       "https://www.insularlife.com.ph/"
                     )
@@ -130,21 +143,16 @@ const DashboardPage: FC<DashboardPageProps> = ({ currentUser }) => {
           </div>
 
           {/* EDF */}
-          <div className="flex flex-col justify-center items-center gap-4">
+          <div className="flex flex-col items-center justify-center gap-4">
             <span className="font-medium">My Electronic Data Form</span>
             <Card className="w-full h-full p-3" radius="lg">
-              <div className="relative flex justify-center items-center">
+              <div className="relative flex items-center justify-center">
                 <Image
                   alt="inlife edf"
                   src="/logo/edf_logo.png"
                   radius="none"
                   className="object-contain h-24 lg:h-32"
-                  onClick={() =>
-                    openModalHandler(
-                      "Inlife",
-                      "https://www.insularlife.com.ph/"
-                    )
-                  }
+                  onClick={() => openEDFModalHandler()}
                 />
               </div>
             </Card>
