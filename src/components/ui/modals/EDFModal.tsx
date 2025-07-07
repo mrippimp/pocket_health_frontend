@@ -28,11 +28,10 @@ const EDFModal: FC<EDFModalProps> = ({ isOpen, onOpenChange, currentUser }) => {
   const calculateAge = (dateOfBirth: string) => {
     return dayjs().diff(dayjs(dateOfBirth), "year");
   };
-  console.log("user:", user);
+
   const userAge = user?.dateOfBirth ? calculateAge(user.dateOfBirth) : "";
   const path = user?.eSignature?.eSignaturePath;
-  console.log("path:", path);
-  console.log("process.env.BACKEND_URL:", process.env.BACKEND_URL);
+
   const printHandler = () => {
     readyToPrintFn();
   };
@@ -746,7 +745,7 @@ const EDFModal: FC<EDFModalProps> = ({ isOpen, onOpenChange, currentUser }) => {
                         alt="e-signature"
                         src={
                           process.env.NODE_ENV === "production"
-                            ? `${process.env.BACKEND_URL}/${path}`
+                            ? `${process.env.NEXT_PUBLIC_LIVE_BACKEND_URL}/${path}`
                             : `http://localhost:5000/${path}`
                         }
                         width={50}

@@ -54,7 +54,7 @@ const ESignatureModal: FC<ESignatureModalProps> = ({
                   alt="e-signature"
                   src={
                     process.env.NODE_ENV === "production"
-                      ? `${process.env.BACKEND_URL}/${path}`
+                      ? `${process.env.NEXT_PUBLIC_LIVE_BACKEND_URL}/${path}`
                       : `http://localhost:5000/${path}`
                   }
                   width={200}
