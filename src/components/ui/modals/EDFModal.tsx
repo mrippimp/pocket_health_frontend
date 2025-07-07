@@ -32,6 +32,7 @@ const EDFModal: FC<EDFModalProps> = ({ isOpen, onOpenChange, currentUser }) => {
   const userAge = user?.dateOfBirth ? calculateAge(user.dateOfBirth) : "";
   const path = user?.eSignature?.eSignaturePath;
   console.log("path:", path);
+  console.log("process.env.BACKEND_URL:", process.env.BACKEND_URL);
   const printHandler = () => {
     readyToPrintFn();
   };
