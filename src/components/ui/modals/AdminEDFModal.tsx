@@ -55,7 +55,7 @@ const AdminEDFModal: FC<AdminEDFModalProps> = ({
   };
 
   const userAge = user?.dateOfBirth ? calculateAge(user.dateOfBirth) : "";
-  const path = user?.eSignature.eSignaturePath;
+  const path = user?.eSignature?.eSignaturePath;
 
   const printHandler = () => {
     readyToPrintFn();

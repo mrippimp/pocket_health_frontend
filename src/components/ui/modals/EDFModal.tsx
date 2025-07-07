@@ -29,8 +29,8 @@ const EDFModal: FC<EDFModalProps> = ({ isOpen, onOpenChange, currentUser }) => {
     return dayjs().diff(dayjs(dateOfBirth), "year");
   };
 
-  const userAge = user.dateOfBirth ? calculateAge(user.dateOfBirth) : "";
-  const path = user.eSignature.eSignaturePath;
+  const userAge = user?.dateOfBirth ? calculateAge(user.dateOfBirth) : "";
+  const path = user?.eSignature?.eSignaturePath;
 
   const printHandler = () => {
     readyToPrintFn();
