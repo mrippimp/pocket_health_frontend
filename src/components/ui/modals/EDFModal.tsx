@@ -466,7 +466,9 @@ const EDFModal: FC<EDFModalProps> = ({ isOpen, onOpenChange, currentUser }) => {
                         <tr>
                           <td className="px-2 py-1 border border-black">
                             <EDFTextField
-                              value={user.dependentBeneficiary1.fullName || ""}
+                              value={
+                                user?.dependentBeneficiary1?.fullName || ""
+                              }
                             />
                           </td>
                           <td className="px-2 py-1 border border-black">
@@ -475,23 +477,23 @@ const EDFModal: FC<EDFModalProps> = ({ isOpen, onOpenChange, currentUser }) => {
                           <td className="px-2 py-1 border border-black">
                             <EDFTextField
                               value={
-                                user.dependentBeneficiary1.designation || ""
+                                user?.dependentBeneficiary1?.designation || ""
                               }
                             />
                           </td>
                           <td className="px-2 py-1 border border-black">
                             <EDFTextField
                               value={
-                                user.dependentBeneficiary1.relationship || ""
+                                user?.dependentBeneficiary1?.relationship || ""
                               }
                             />
                           </td>
                           <td className="px-2 py-1 border border-black">
                             <EDFTextField
                               value={
-                                user.dependentBeneficiary1.dateOfBirth
+                                user?.dependentBeneficiary1?.dateOfBirth
                                   ? dayjs(
-                                      user.dependentBeneficiary1.dateOfBirth
+                                      user?.dependentBeneficiary1?.dateOfBirth
                                     ).format("MMMM DD,YYYY")
                                   : ""
                               }
@@ -504,7 +506,9 @@ const EDFModal: FC<EDFModalProps> = ({ isOpen, onOpenChange, currentUser }) => {
                         <tr>
                           <td className="px-2 py-1 border border-black">
                             <EDFTextField
-                              value={user.dependentBeneficiary2.fullName || ""}
+                              value={
+                                user?.dependentBeneficiary2?.fullName || ""
+                              }
                             />
                           </td>
                           <td className="px-2 py-1 border border-black">
@@ -513,23 +517,23 @@ const EDFModal: FC<EDFModalProps> = ({ isOpen, onOpenChange, currentUser }) => {
                           <td className="px-2 py-1 border border-black">
                             <EDFTextField
                               value={
-                                user.dependentBeneficiary2.designation || ""
+                                user?.dependentBeneficiary2?.designation || ""
                               }
                             />
                           </td>
                           <td className="px-2 py-1 border border-black">
                             <EDFTextField
                               value={
-                                user.dependentBeneficiary2.relationship || ""
+                                user?.dependentBeneficiary2?.relationship || ""
                               }
                             />
                           </td>
                           <td className="px-2 py-1 border border-black">
                             <EDFTextField
                               value={
-                                user.dependentBeneficiary2.dateOfBirth
+                                user?.dependentBeneficiary2?.dateOfBirth
                                   ? dayjs(
-                                      user.dependentBeneficiary2.dateOfBirth
+                                      user?.dependentBeneficiary2?.dateOfBirth
                                     ).format("MMMM DD,YYYY")
                                   : ""
                               }

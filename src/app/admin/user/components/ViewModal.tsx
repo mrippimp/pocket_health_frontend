@@ -236,13 +236,17 @@ const ViewModal: FC<ViewModalProps> = ({
                   />
                   <ViewField
                     label="Date of Birth"
-                    value={new Date(
+                    value={
                       user.dependentBeneficiary1?.dateOfBirth
-                    ).toLocaleDateString("en-US", {
-                      year: "numeric",
-                      month: "long",
-                      day: "numeric",
-                    })}
+                        ? new Date(
+                            user.dependentBeneficiary1?.dateOfBirth
+                          ).toLocaleDateString("en-US", {
+                            year: "numeric",
+                            month: "long",
+                            day: "numeric",
+                          })
+                        : "-"
+                    }
                   />
                   <ViewField
                     label="Relationship"
@@ -264,13 +268,17 @@ const ViewModal: FC<ViewModalProps> = ({
                   />
                   <ViewField
                     label="Date of Birth"
-                    value={new Date(
+                    value={
                       user.dependentBeneficiary2?.dateOfBirth
-                    ).toLocaleDateString("en-US", {
-                      year: "numeric",
-                      month: "long",
-                      day: "numeric",
-                    })}
+                        ? new Date(
+                            user.dependentBeneficiary2?.dateOfBirth
+                          ).toLocaleDateString("en-US", {
+                            year: "numeric",
+                            month: "long",
+                            day: "numeric",
+                          })
+                        : "-"
+                    }
                   />
                   <ViewField
                     label="Relationship"

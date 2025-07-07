@@ -509,7 +509,7 @@ const AdminEDFModal: FC<AdminEDFModalProps> = ({
                             <td className="px-2 py-1 border border-black">
                               <EDFTextField
                                 value={
-                                  user?.dependentBeneficiary1.fullName || ""
+                                  user?.dependentBeneficiary1?.fullName || ""
                                 }
                               />
                             </td>
@@ -519,23 +519,24 @@ const AdminEDFModal: FC<AdminEDFModalProps> = ({
                             <td className="px-2 py-1 border border-black">
                               <EDFTextField
                                 value={
-                                  user?.dependentBeneficiary1.designation || ""
+                                  user?.dependentBeneficiary1?.designation || ""
                                 }
                               />
                             </td>
                             <td className="px-2 py-1 border border-black">
                               <EDFTextField
                                 value={
-                                  user?.dependentBeneficiary1.relationship || ""
+                                  user?.dependentBeneficiary1?.relationship ||
+                                  ""
                                 }
                               />
                             </td>
                             <td className="px-2 py-1 border border-black">
                               <EDFTextField
                                 value={
-                                  user?.dependentBeneficiary1.dateOfBirth
+                                  user?.dependentBeneficiary1?.dateOfBirth
                                     ? dayjs(
-                                        user?.dependentBeneficiary1.dateOfBirth
+                                        user?.dependentBeneficiary1?.dateOfBirth
                                       ).format("MMMM DD,YYYY")
                                     : ""
                                 }
@@ -549,7 +550,7 @@ const AdminEDFModal: FC<AdminEDFModalProps> = ({
                             <td className="px-2 py-1 border border-black">
                               <EDFTextField
                                 value={
-                                  user?.dependentBeneficiary2.fullName || ""
+                                  user?.dependentBeneficiary2?.fullName || ""
                                 }
                               />
                             </td>
@@ -559,23 +560,24 @@ const AdminEDFModal: FC<AdminEDFModalProps> = ({
                             <td className="px-2 py-1 border border-black">
                               <EDFTextField
                                 value={
-                                  user?.dependentBeneficiary2.designation || ""
+                                  user?.dependentBeneficiary2?.designation || ""
                                 }
                               />
                             </td>
                             <td className="px-2 py-1 border border-black">
                               <EDFTextField
                                 value={
-                                  user?.dependentBeneficiary2.relationship || ""
+                                  user?.dependentBeneficiary2?.relationship ||
+                                  ""
                                 }
                               />
                             </td>
                             <td className="px-2 py-1 border border-black">
                               <EDFTextField
                                 value={
-                                  user?.dependentBeneficiary2.dateOfBirth
+                                  user?.dependentBeneficiary2?.dateOfBirth
                                     ? dayjs(
-                                        user.dependentBeneficiary2.dateOfBirth
+                                        user.dependentBeneficiary2?.dateOfBirth
                                       ).format("MMMM DD,YYYY")
                                     : ""
                                 }

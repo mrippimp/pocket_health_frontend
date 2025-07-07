@@ -157,24 +157,24 @@ const UpdateModal: FC<UpdateModalProps> = ({
         country: user?.employerAddress.country,
       },
       dependentBeneficiary1: {
-        fullName: user?.dependentBeneficiary1.fullName,
+        fullName: user?.dependentBeneficiary1?.fullName,
         dateOfBirth:
-          user?.dependentBeneficiary1.dateOfBirth &&
-          new Date(user?.dependentBeneficiary1.dateOfBirth)
+          user?.dependentBeneficiary1?.dateOfBirth &&
+          new Date(user?.dependentBeneficiary1?.dateOfBirth)
             .toISOString()
             .split("T")[0],
-        relationship: user?.dependentBeneficiary1.relationship,
-        designation: user?.dependentBeneficiary1.designation,
+        relationship: user?.dependentBeneficiary1?.relationship,
+        designation: user?.dependentBeneficiary1?.designation,
       },
       dependentBeneficiary2: {
-        fullName: user?.dependentBeneficiary2.fullName,
+        fullName: user?.dependentBeneficiary2?.fullName,
         dateOfBirth:
-          user?.dependentBeneficiary2.dateOfBirth &&
-          new Date(user?.dependentBeneficiary2.dateOfBirth)
+          user?.dependentBeneficiary2?.dateOfBirth &&
+          new Date(user?.dependentBeneficiary2?.dateOfBirth)
             .toISOString()
             .split("T")[0],
-        relationship: user?.dependentBeneficiary2.relationship,
-        designation: user?.dependentBeneficiary2.designation,
+        relationship: user?.dependentBeneficiary2?.relationship,
+        designation: user?.dependentBeneficiary2?.designation,
       },
       eSignature: user?.eSignature?.eSignaturePath,
       policy: user?.policy?.number || undefined,
