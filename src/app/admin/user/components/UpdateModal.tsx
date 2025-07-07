@@ -676,7 +676,6 @@ const UpdateModal: FC<UpdateModalProps> = ({
                             label="Beneficiary Full Name"
                             size="md"
                             field={field}
-                            isRequired
                           />
                         )}
                       </Field>
@@ -686,7 +685,6 @@ const UpdateModal: FC<UpdateModalProps> = ({
                             label="Date of Birth"
                             size="md"
                             field={field}
-                            isRequired
                           />
                         )}
                       </Field>
@@ -696,7 +694,6 @@ const UpdateModal: FC<UpdateModalProps> = ({
                             label="Relationship"
                             size="md"
                             field={field}
-                            isRequired
                           />
                         )}
                       </Field>
@@ -707,7 +704,6 @@ const UpdateModal: FC<UpdateModalProps> = ({
                             placeholder="Select Designation"
                             size="md"
                             field={field}
-                            isRequired
                             array={designations}
                             selectedKey={[beneficiary1SelectedKey]}
                           />
@@ -725,7 +721,6 @@ const UpdateModal: FC<UpdateModalProps> = ({
                             label="Beneficiary Full Name"
                             size="md"
                             field={field}
-                            isRequired
                           />
                         )}
                       </Field>
@@ -735,7 +730,6 @@ const UpdateModal: FC<UpdateModalProps> = ({
                             label="Date of Birth"
                             size="md"
                             field={field}
-                            isRequired
                           />
                         )}
                       </Field>
@@ -745,7 +739,6 @@ const UpdateModal: FC<UpdateModalProps> = ({
                             label="Relationship"
                             size="md"
                             field={field}
-                            isRequired
                           />
                         )}
                       </Field>
@@ -756,7 +749,6 @@ const UpdateModal: FC<UpdateModalProps> = ({
                             placeholder="Select Designation"
                             size="md"
                             field={field}
-                            isRequired
                             array={designations}
                             selectedKey={[beneficiary2SelectedKey]}
                           />
