@@ -28,7 +28,7 @@ interface DefaultTableProps {
   onViewHandler: (id: string) => void;
   onEditHandler: (id: string) => void;
   onDeleteHandler: (id: string) => void;
-  onViewEDFHandler: (id: string) => void;
+  onViewEDFHandler?: (id: string) => void;
 }
 
 const DefaultTable: FC<DefaultTableProps> = ({
@@ -157,7 +157,9 @@ const DefaultTable: FC<DefaultTableProps> = ({
                 <DropdownMenu>
                   <DropdownItem
                     key="edf"
-                    onPress={() => onViewEDFHandler(data._id)}
+                    onPress={() =>
+                      onViewEDFHandler && onViewEDFHandler(data._id)
+                    }
                   >
                     View EDF
                   </DropdownItem>
