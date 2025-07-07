@@ -28,6 +28,7 @@ interface DefaultTableProps {
   onViewHandler: (id: string) => void;
   onEditHandler: (id: string) => void;
   onDeleteHandler: (id: string) => void;
+  onViewEDFHandler: (id: string) => void;
 }
 
 const DefaultTable: FC<DefaultTableProps> = ({
@@ -40,6 +41,7 @@ const DefaultTable: FC<DefaultTableProps> = ({
   onViewHandler,
   onEditHandler,
   onDeleteHandler,
+  onViewEDFHandler,
 }) => {
   const [filterValue, setFilterValue] = useState("");
   const [sortDescriptor, setSortDescriptor] = useState<SortDescriptor>({
@@ -154,6 +156,12 @@ const DefaultTable: FC<DefaultTableProps> = ({
                 </DropdownTrigger>
                 <DropdownMenu>
                   <DropdownItem
+                    key="edf"
+                    onPress={() => onViewEDFHandler(data._id)}
+                  >
+                    View EDF
+                  </DropdownItem>
+                  <DropdownItem
                     key="view"
                     onPress={() => onViewHandler(data._id)}
                   >
@@ -179,7 +187,13 @@ const DefaultTable: FC<DefaultTableProps> = ({
           return cellValue;
       }
     },
-    [onViewHandler, onEditHandler, onDeleteHandler, cellRenderer]
+    [
+      onViewHandler,
+      onEditHandler,
+      onDeleteHandler,
+      onViewEDFHandler,
+      cellRenderer,
+    ]
   );
 
   const onSearchChange = useCallback((value?: string) => {

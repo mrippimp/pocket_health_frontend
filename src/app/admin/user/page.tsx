@@ -14,6 +14,7 @@ import LeftArrowIcon from "@/components/icons/LeftArrowIcon";
 import ViewModal from "./components/ViewModal";
 import DeletionModal from "./components/DeletionModal";
 import UpdateModal from "./components/UpdateModal";
+import AdminEDFModal from "@/components/ui/modals/AdminEDFModal";
 
 type UserId = string;
 
@@ -25,6 +26,7 @@ const UserPage: FC = () => {
   const viewModalDisclosure = useDisclosure();
   const deleteModalDisclosure = useDisclosure();
   const updateModalDisclosure = useDisclosure();
+  const EDFModalDisclosure = useDisclosure();
   const { getToken } = useAuth();
 
   const { data: users, isLoading } = useQuery({
@@ -69,6 +71,12 @@ const UserPage: FC = () => {
     deleteModalDisclosure.onOpen();
   };
 
+  const onViewEDFHandler = (id: UserId) => {
+    setUserId(id);
+
+    EDFModalDisclosure.onOpen();
+  };
+
   return (
     <>
       <ViewModal
@@ -86,6 +94,11 @@ const UserPage: FC = () => {
         size="2xl"
         isOpen={updateModalDisclosure.isOpen}
         onOpenChange={updateModalDisclosure.onOpenChange}
+        userId={userId}
+      />
+      <AdminEDFModal
+        isOpen={EDFModalDisclosure.isOpen}
+        onOpenChange={EDFModalDisclosure.onOpenChange}
         userId={userId}
       />
       <div className="flex flex-col">
@@ -145,6 +158,7 @@ const UserPage: FC = () => {
               onViewHandler={onViewHandler}
               onEditHandler={onEditHandler}
               onDeleteHandler={onDeleteHandler}
+              onViewEDFHandler={onViewEDFHandler}
             />
           )}
         </div>

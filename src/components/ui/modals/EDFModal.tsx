@@ -315,7 +315,7 @@ const EDFModal: FC<EDFModalProps> = ({ isOpen, onOpenChange, currentUser }) => {
                         </div>
                       </div>
                     </div>
-                    <div className="flex flex-col justify-center w-5/12 border-black item-center border-r-1">
+                    <div className="flex flex-col justify-center w-5/12 border-black item-center">
                       <div className="flex flex-col">
                         <div className="flex flex-col">
                           <p className="font-bold text-[9px] px-1">
