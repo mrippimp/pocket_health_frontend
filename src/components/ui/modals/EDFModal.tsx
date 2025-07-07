@@ -815,7 +815,7 @@ const EDFModal: FC<EDFModalProps> = ({ isOpen, onOpenChange, currentUser }) => {
                 <div className="flex items-center justify-between gap-10 py-2 mx-auto">
                   <div className="flex">
                     <p className="w-full">Policy Number</p>
-                    <EDFTextField value={user.policy.number} />
+                    <EDFTextField value={user?.policy?.number} />
                   </div>
                   <div className="flex">
                     <p className="w-full">Certificate Number</p>
