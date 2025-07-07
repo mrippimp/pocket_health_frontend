@@ -32,7 +32,11 @@ const AdminEDFModal: FC<AdminEDFModalProps> = ({
   const contentRef = useRef<HTMLDivElement>(null);
   const readyToPrintFn = useReactToPrint({ contentRef });
   const { getToken } = useAuth();
-
+  console.log("process.env.NODE_ENV:", process.env.NODE_ENV);
+  console.log(
+    "process.env.NEXT_PUBLIC_LIVE_BACKEND_URL:",
+    process.env.NEXT_PUBLIC_LIVE_BACKEND_URL
+  );
   const { data: user, isLoading } = useQuery({
     queryKey: ["user", userId],
     queryFn: async () => {
