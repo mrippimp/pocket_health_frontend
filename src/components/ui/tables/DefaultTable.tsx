@@ -155,14 +155,16 @@ const DefaultTable: FC<DefaultTableProps> = ({
                   </Button>
                 </DropdownTrigger>
                 <DropdownMenu>
-                  <DropdownItem
-                    key="edf"
-                    onPress={() =>
-                      onViewEDFHandler && onViewEDFHandler(data._id)
-                    }
-                  >
-                    View EDF
-                  </DropdownItem>
+                  {onViewEDFHandler ? (
+                    <DropdownItem
+                      key="edf"
+                      onPress={() =>
+                        onViewEDFHandler && onViewEDFHandler(data._id)
+                      }
+                    >
+                      View EDF
+                    </DropdownItem>
+                  ) : null}
                   <DropdownItem
                     key="view"
                     onPress={() => onViewHandler(data._id)}
