@@ -43,7 +43,7 @@ interface User {
 }
 
 interface Policy {
-  number: string;
+  number?: string | null;
 }
 
 const DashboardPage: FC<DashboardPageProps> = ({ currentUser }) => {
@@ -94,7 +94,9 @@ const DashboardPage: FC<DashboardPageProps> = ({ currentUser }) => {
           <div className="flex flex-col items-end">
             <div className="flex gap-2">
               <span className="font-medium">Policy No. : </span>
-              <span className="font-sans font-bold">{policy.number}</span>
+              <span className="font-sans font-bold">
+                {policy?.number && ""}
+              </span>
             </div>
           </div>
         </div>
