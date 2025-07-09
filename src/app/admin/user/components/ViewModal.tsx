@@ -82,7 +82,7 @@ const ViewModal: FC<ViewModalProps> = ({
                   <ViewField
                     label="Policy Holder Name"
                     value={`${user?.firstName} ${
-                      user.middleName ? user?.middleName : null
+                      user.middleName ? user?.middleName : ""
                     } ${user?.lastName}`}
                   />
                   <ViewField

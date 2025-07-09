@@ -138,7 +138,7 @@ const AdminEDFModal: FC<AdminEDFModalProps> = ({
                         </div>
                         <div className="flex flex-col items-center justify-center w-1/3">
                           <EDFTextField
-                            value={!user?.middleName ? null : user.middleName}
+                            value={!user?.middleName ? "" : user.middleName}
                           />
                           (Middle Name)
                         </div>

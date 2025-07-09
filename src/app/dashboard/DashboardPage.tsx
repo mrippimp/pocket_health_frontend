@@ -86,7 +86,7 @@ const DashboardPage: FC<DashboardPageProps> = ({ currentUser }) => {
               </span>
               <span className="font-mono text-md">
                 Hello!{" "}
-                {`${firstName} ${middleName ? middleName : null} ${lastName}`}
+                {`${firstName} ${middleName ? middleName : ""} ${lastName}`}
               </span>
             </div>
           </div>
