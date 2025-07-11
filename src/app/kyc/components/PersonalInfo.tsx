@@ -19,6 +19,29 @@ const gender: any = [
   },
 ];
 
+const civilStatus: any = [
+  {
+    _id: "single",
+    name: "Single",
+  },
+  {
+    _id: "married",
+    name: "Married",
+  },
+  {
+    _id: "widowed",
+    name: "Widowed",
+  },
+  {
+    _id: "annulled",
+    name: "Annulled",
+  },
+  {
+    _id: "legally-separated",
+    name: "Legally Separated",
+  },
+];
+
 const PersonalInfo: FC<PersonalInfoProps> = ({ Field }) => {
   return (
     <div className="grid grid-cols-2 gap-4">
@@ -70,6 +93,30 @@ const PersonalInfo: FC<PersonalInfoProps> = ({ Field }) => {
             field={field}
             isRequired
             array={gender}
+          />
+        )}
+      </Field>
+
+      <Field name="civilStatus">
+        {(field: any) => (
+          <SelectField
+            label="Civil Status"
+            placeholder="Select your Civil Status"
+            size="md"
+            field={field}
+            isRequired
+            array={civilStatus}
+          />
+        )}
+      </Field>
+
+      <Field name="governmentID">
+        {(field: any) => (
+          <TextField
+            label="TIN / SSS / GSIS"
+            size="md"
+            field={field}
+            isRequired
           />
         )}
       </Field>

@@ -196,52 +196,69 @@ const AdminEDFModal: FC<AdminEDFModalProps> = ({
                       <div className="flex items-center justify-center w-9/12 gap-2 px-2 border-black border-r-1">
                         <p className="font-bold">Civil Status</p>
                         <div className="flex gap-3">
-                          <label className="flex items-center gap-1 cursor-pointer">
+                          <label className="flex items-center gap-1 pointer-events-none">
                             <input
                               type="radio"
                               name="civilStatus"
                               value="single"
-                              className="w-3 h-3 cursor-pointer accent-blue-600"
+                              className="w-3 h-3 pointer-events-none accent-blue-600"
+                              defaultChecked={
+                                user?.civilStatus === "single" ? true : false
+                              }
                             />
                             <span className="text-[10px]">Single</span>
                           </label>
 
-                          <label className="flex items-center gap-1 cursor-pointer">
+                          <label className="flex items-center gap-1 pointer-events-none">
                             <input
                               type="radio"
                               name="civilStatus"
                               value="married"
-                              className="w-3 h-3 cursor-pointer accent-blue-600"
+                              className="w-3 h-3 pointer-events-none accent-blue-600"
+                              defaultChecked={
+                                user?.civilStatus === "married" ? true : false
+                              }
                             />
                             <span className="text-[10px]">Married</span>
                           </label>
 
-                          <label className="flex items-center gap-1 cursor-pointer">
+                          <label className="flex items-center gap-1 pointer-events-none">
                             <input
                               type="radio"
                               name="civilStatus"
                               value="widowed"
-                              className="w-3 h-3 cursor-pointer accent-blue-600"
+                              className="w-3 h-3 pointer-events-none accent-blue-600"
+                              defaultChecked={
+                                user?.civilStatus === "widowed" ? true : false
+                              }
                             />
                             <span className="text-[10px]">Widowed</span>
                           </label>
 
-                          <label className="flex items-center gap-1 cursor-pointer">
+                          <label className="flex items-center gap-1 pointer-events-none">
                             <input
                               type="radio"
                               name="civilStatus"
                               value="annulled"
-                              className="w-3 h-3 cursor-pointer accent-blue-600"
+                              className="w-3 h-3 pointer-events-none accent-blue-600"
+                              defaultChecked={
+                                user?.civilStatus === "annulled" ? true : false
+                              }
                             />
                             <span className="text-[10px]">Annulled</span>
                           </label>
 
-                          <label className="flex items-center gap-1 cursor-pointer">
+                          <label className="flex items-center gap-1 pointer-events-none">
                             <input
                               type="radio"
                               name="civilStatus"
                               value="legallySeparated"
-                              className="w-3 h-3 cursor-pointer accent-blue-600"
+                              className="w-3 h-3 pointer-events-none accent-blue-600"
+                              defaultChecked={
+                                user?.civilStatus === "legally-separated"
+                                  ? true
+                                  : false
+                              }
                             />
                             <span className="text-[10px]">
                               Legally Separated
@@ -780,7 +797,7 @@ const AdminEDFModal: FC<AdminEDFModalProps> = ({
                   <div className="flex justify-between gap-20 mx-auto mb-5">
                     <div className="flex flex-col">
                       <div className="border-black border-b-1">
-                        <EDFTextField value={""} />
+                        <EDFTextField value={user?.governmentID} />
                       </div>
                       <div className="flex flex-col items-center justify-center font-bold">
                         <p>Tax Identification Number or</p>
@@ -805,7 +822,9 @@ const AdminEDFModal: FC<AdminEDFModalProps> = ({
                     </div>
                     <div className="flex flex-col items-center justify-center">
                       <div className="border-black border-b-1">
-                        <EDFTextField value={""} />
+                        <EDFTextField
+                          value={dayjs(user?.createdAt).format("MM/DD/YY")}
+                        />
                       </div>
                       <p>Date Signed</p>
                     </div>
