@@ -55,6 +55,23 @@ const ViewModal: FC<ViewModalProps> = ({
     enabled: !!userId && isOpen,
   });
 
+  const getCivilStatus = (civilStatus: string) => {
+    switch (civilStatus) {
+      case "single":
+        return "Single";
+      case "married":
+        return "Married";
+      case "widowed":
+        return "Widowed";
+      case "annulled":
+        return "Annulled";
+      case "legally-separated":
+        return "Legally Separated";
+      default:
+        return civilStatus;
+    }
+  };
+
   return (
     <Modal
       size={size}
@@ -97,6 +114,14 @@ const ViewModal: FC<ViewModalProps> = ({
                     )}
                   />
                   <ViewField label="Gender" value={user?.gender} />
+                  <ViewField
+                    label="Civil Status"
+                    value={getCivilStatus(user?.civilStatus)}
+                  />
+                  <ViewField
+                    label="TIN / SSS / GSIS"
+                    value={user?.governmentID}
+                  />
                   <ViewField label="Email Address" value={user?.email} />
                   <ViewField
                     label="Contact Number"

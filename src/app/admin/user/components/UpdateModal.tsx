@@ -69,6 +69,29 @@ const designations: any = [
   },
 ];
 
+const civilStatus: any = [
+  {
+    _id: "single",
+    name: "Single",
+  },
+  {
+    _id: "married",
+    name: "Married",
+  },
+  {
+    _id: "widowed",
+    name: "Widowed",
+  },
+  {
+    _id: "annulled",
+    name: "Annulled",
+  },
+  {
+    _id: "legally-separated",
+    name: "Legally Separated",
+  },
+];
+
 const UpdateModal: FC<UpdateModalProps> = ({
   size,
   isOpen,
@@ -122,6 +145,8 @@ const UpdateModal: FC<UpdateModalProps> = ({
         user?.dateOfBirth &&
         new Date(user?.dateOfBirth).toISOString().split("T")[0],
       gender: user?.gender,
+      civilStatus: user?.civilStatus,
+      governmentID: user?.governmentID,
       email: user?.email,
       contactNumber: user?.contactNumber,
       presentAddress: {
@@ -252,6 +277,7 @@ const UpdateModal: FC<UpdateModalProps> = ({
   };
 
   const genderSelectedKey = user?.gender || "";
+  const civilStatusSelectedKey = user?.civilStatus || "";
   const employerSelectedKey = user?.employer?._id || "";
   const beneficiary1SelectedKey =
     user?.dependentBeneficiary1?.designation || "";
@@ -320,7 +346,6 @@ const UpdateModal: FC<UpdateModalProps> = ({
                             label="Middle Name"
                             size="md"
                             field={field}
-                            isRequired
                           />
                         )}
                       </Field>
@@ -357,6 +382,29 @@ const UpdateModal: FC<UpdateModalProps> = ({
                           />
                         )}
                       </Field>
+                      <Field name="civilStatus">
+                        {(field: any) => (
+                          <SelectField
+                            label="Civil Status"
+                            placeholder="Select your Civil Status"
+                            size="md"
+                            field={field}
+                            isRequired
+                            array={civilStatus}
+                            selectedKey={[civilStatusSelectedKey]}
+                          />
+                        )}
+                      </Field>
+                      <Field name="governmentID">
+                        {(field: any) => (
+                          <TextField
+                            label="TIN / SSS / GSIS"
+                            size="md"
+                            field={field}
+                            isRequired
+                          />
+                        )}
+                      </Field>
                       <Field name="email">
                         {(field: any) => (
                           <TextField
@@ -364,6 +412,7 @@ const UpdateModal: FC<UpdateModalProps> = ({
                             size="md"
                             field={field}
                             isRequired
+                            isDisabled
                           />
                         )}
                       </Field>
