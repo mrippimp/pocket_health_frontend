@@ -6,6 +6,7 @@ import { Card, Image, useDisclosure } from "@heroui/react";
 import DisclaimerModal from "./components/DisclaimerModal";
 import UserRoute from "../HOC/UserRoute";
 import EDFModal from "@/components/ui/modals/EDFModal";
+import UpdateModal from "./components/UpdateModal";
 
 // NESTED INTERFACE
 // interface ProtectedDashboardProps {
@@ -36,6 +37,7 @@ interface CurrentUser {
 }
 
 interface User {
+  _id: string;
   firstName: string;
   middleName?: string;
   lastName: string;
@@ -50,8 +52,9 @@ const DashboardPage: FC<DashboardPageProps> = ({ currentUser }) => {
   const [modalProps, setModalProps] = useState({ label: "", href: "" });
   const disclaimerModalDisclosure = useDisclosure();
   const EDFModalDisclosure = useDisclosure();
+  const ProfileModalDisclosure = useDisclosure();
 
-  const { firstName, middleName, lastName, policy } = currentUser.user;
+  const { firstName, middleName, lastName } = currentUser.user;
 
   const openDisclaimerModalHandler = (label: string, href: string) => {
     setModalProps({ label, href });
@@ -60,6 +63,10 @@ const DashboardPage: FC<DashboardPageProps> = ({ currentUser }) => {
 
   const openEDFModalHandler = () => {
     EDFModalDisclosure.onOpen();
+  };
+
+  const openProfileModalHandler = () => {
+    ProfileModalDisclosure.onOpen();
   };
 
   return (
@@ -74,6 +81,12 @@ const DashboardPage: FC<DashboardPageProps> = ({ currentUser }) => {
         isOpen={EDFModalDisclosure.isOpen}
         onOpenChange={EDFModalDisclosure.onOpenChange}
         currentUser={currentUser}
+      />
+      <UpdateModal
+        isOpen={ProfileModalDisclosure.isOpen}
+        onOpenChange={ProfileModalDisclosure.onOpenChange}
+        userId={currentUser.user._id}
+        size="4xl"
       />
       <div className="flex flex-col items-center w-4/5 h-screen mx-auto mt-16 gap-36">
         {/* Dashboard Header */}
@@ -91,21 +104,21 @@ const DashboardPage: FC<DashboardPageProps> = ({ currentUser }) => {
             </div>
           </div>
           {/* Right Side */}
-          <div className="flex flex-col items-end">
+          {/* <div className="flex flex-col items-end">
             <div className="flex gap-2">
               <span className="font-medium">Policy No. : </span>
               <span className="font-sans font-bold">
                 {policy?.number && ""}
               </span>
             </div>
-          </div>
+          </div> */}
         </div>
         {/* Dashboard Icons */}
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-4">
           {/* HiDoc */}
           <div className="flex flex-col items-center justify-center gap-4">
             <span className="font-medium">Call My Doctor</span>
-            <Card className="w-full h-full p-3" radius="lg">
+            <Card className="w-full h-full p-3 cursor-pointer" radius="lg">
               <div className="relative flex items-center justify-center">
                 <Image
                   alt="novahealth"
@@ -121,12 +134,41 @@ const DashboardPage: FC<DashboardPageProps> = ({ currentUser }) => {
                 />
               </div>
             </Card>
+            <div className="flex items-center justify-center gap-2">
+              <Image
+                alt="google play"
+                src="/logo/google_play.png"
+                width={300}
+                className="cursor-pointer"
+                onClick={() =>
+                  window.open(
+                    "https://expo.dev/accounts/hidoc/projects/hidoc/builds/5c32423a-6924-4d98-a21c-4c3b4afc5cab",
+                    "_blank"
+                  )
+                }
+              />
+              <Image
+                alt="google play"
+                src="/logo/app_store.png"
+                width={300}
+                className="cursor-pointer"
+                onClick={() =>
+                  window.open(
+                    "https://testflight.apple.com/join/umdyAvdk",
+                    "_blank"
+                  )
+                }
+              />
+            </div>
           </div>
 
           {/* InLife */}
           <div className="flex flex-col items-center justify-center gap-4">
             <span className="font-medium">My Health Insurance</span>
-            <Card className="w-full h-full p-3" radius="lg">
+            <Card
+              className="flex items-center justify-center w-full h-full p-3 cursor-pointer"
+              radius="lg"
+            >
               <div className="relative flex items-center justify-center">
                 <Image
                   alt="inlife"
@@ -147,7 +189,10 @@ const DashboardPage: FC<DashboardPageProps> = ({ currentUser }) => {
           {/* EDF */}
           <div className="flex flex-col items-center justify-center gap-4">
             <span className="font-medium">My Electronic Data Form</span>
-            <Card className="w-full h-full p-3" radius="lg">
+            <Card
+              className="flex items-center justify-center w-full h-full p-3 cursor-pointer"
+              radius="lg"
+            >
               <div className="relative flex items-center justify-center">
                 <Image
                   alt="inlife edf"
@@ -155,6 +200,25 @@ const DashboardPage: FC<DashboardPageProps> = ({ currentUser }) => {
                   radius="none"
                   className="object-contain h-24 lg:h-32"
                   onClick={() => openEDFModalHandler()}
+                />
+              </div>
+            </Card>
+          </div>
+
+          {/* My Profile */}
+          <div className="flex flex-col items-center justify-center gap-4">
+            <span className="font-medium">My Profile</span>
+            <Card
+              className="flex items-center justify-center w-full h-full p-3 cursor-pointer"
+              radius="lg"
+            >
+              <div className="relative flex items-center justify-center">
+                <Image
+                  alt="inlife edf"
+                  src="/logo/profile_icon.jpg"
+                  radius="none"
+                  className="object-contain h-24 lg:h-32"
+                  onClick={() => openProfileModalHandler()}
                 />
               </div>
             </Card>
