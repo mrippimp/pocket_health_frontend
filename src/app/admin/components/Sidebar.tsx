@@ -4,36 +4,52 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { FC } from "react";
 import { Accordion, AccordionItem } from "@heroui/react";
+import { useUser } from "@clerk/nextjs";
 
 type RegularNavItem = {
   name: string;
   path: string;
+  disallowedOrgs?: string[];
 };
 
 type SubmenuNavItem = {
   name: string;
   submenu: RegularNavItem[];
+  disallowedOrgs?: string[];
 };
 
 type NavItem = RegularNavItem | SubmenuNavItem;
 
 const Sidebar: FC = () => {
+  const { user } = useUser();
+
   const pathName = usePathname();
+  const adminOrg = user?.organizationMemberships[0]?.organization?.name || "";
 
   const navItems: NavItem[] = [
     { name: "Dashboard", path: "/admin/dashboard" },
     { name: "User", path: "/admin/user" },
-    { name: "Employer", path: "/admin/employer" },
+    { name: "Employer", path: "/admin/employer", disallowedOrgs: ["Inlife"] },
     {
       name: "Setting",
       submenu: [
         { name: "Domain", path: "/admin/domain" },
-        { name: "Featured Video", path: "/admin/featured-video" },
+        {
+          name: "Featured Video",
+          path: "/admin/featured-video",
+        },
       ],
+      disallowedOrgs: ["Inlife"],
     },
   ];
 
+  const isAllowed = (item: { disallowedOrgs?: string[] }) => {
+    return !item.disallowedOrgs?.includes(adminOrg ?? "");
+  };
+
   const renderRegularItem = (item: RegularNavItem) => {
+    if (!isAllowed(item)) return null;
+
     const isActive = pathName === item.path;
 
     return (
@@ -51,6 +67,8 @@ const Sidebar: FC = () => {
   };
 
   const renderSubmenuItem = (item: SubmenuNavItem) => {
+    if (!isAllowed(item)) return null;
+
     const isAnySubItemActive = item.submenu.some(
       (subItem) => pathName === subItem.path
     );

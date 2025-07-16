@@ -12,9 +12,7 @@ interface AdminLayoutProps {
 }
 
 const AdminLayout: FC<AdminLayoutProps> = ({ children }) => {
-  const { user, isLoaded } = useUser();
-
-  const adminOrg = user?.organizationMemberships[0]?.organization?.name;
+  const { isLoaded } = useUser();
 
   return (
     <>
@@ -25,7 +23,6 @@ const AdminLayout: FC<AdminLayoutProps> = ({ children }) => {
           <NavBar menu={false} />
           <div className="flex flex-1">
             <Sidebar />
-            {adminOrg}
             <div className="flex-1 p-6">{children}</div>
           </div>
         </div>

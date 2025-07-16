@@ -14,6 +14,7 @@ import LeftArrowIcon from "@/components/icons/LeftArrowIcon";
 import ViewModal from "./components/ViewModal";
 import DeletionModal from "./components/DeletionModal";
 import UpdateModal from "./components/UpdateModal";
+import AdminRoute from "@/app/HOC/AdminRoute";
 
 type DomainId = string;
 
@@ -70,7 +71,7 @@ const DomainPage: FC = () => {
   };
 
   return (
-    <>
+    <AdminRoute disallowedOrg={["Inlife"]}>
       <ViewModal
         isOpen={viewModalDisclosure.isOpen}
         onOpenChange={viewModalDisclosure.onOpenChange}
@@ -120,7 +121,7 @@ const DomainPage: FC = () => {
           )}
         </div>
       </div>
-    </>
+    </AdminRoute>
   );
 };
 
