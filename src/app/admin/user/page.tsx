@@ -3,7 +3,7 @@
 import { FC, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Button, useDisclosure } from "@heroui/react";
-import { useAuth } from "@clerk/nextjs";
+import { useAuth, useUser } from "@clerk/nextjs";
 
 import Loading from "@/components/loadings/Loading";
 import axiosInstance from "@/config/axiosConfig";
@@ -19,8 +19,11 @@ import AdminEDFModal from "@/components/ui/modals/AdminEDFModal";
 type UserId = string;
 
 const UserPage: FC = () => {
+  const { user } = useUser();
   const [addUserForm, setAddUserForm] = useState(false);
   const [userId, setUserId] = useState<UserId | null>(null);
+
+  const adminOrg = user?.organizationMemberships[0]?.organization?.name || "";
 
   // Modal disclosures
   const viewModalDisclosure = useDisclosure();
@@ -159,6 +162,7 @@ const UserPage: FC = () => {
               onEditHandler={onEditHandler}
               onDeleteHandler={onDeleteHandler}
               onViewEDFHandler={onViewEDFHandler}
+              adminOrg={adminOrg}
             />
           )}
         </div>

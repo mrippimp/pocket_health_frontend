@@ -29,6 +29,7 @@ interface DefaultTableProps {
   onEditHandler: (id: string) => void;
   onDeleteHandler: (id: string) => void;
   onViewEDFHandler?: (id: string) => void;
+  adminOrg?: string;
 }
 
 const DefaultTable: FC<DefaultTableProps> = ({
@@ -42,6 +43,7 @@ const DefaultTable: FC<DefaultTableProps> = ({
   onEditHandler,
   onDeleteHandler,
   onViewEDFHandler,
+  adminOrg,
 }) => {
   const [filterValue, setFilterValue] = useState("");
   const [sortDescriptor, setSortDescriptor] = useState<SortDescriptor>({
@@ -171,18 +173,22 @@ const DefaultTable: FC<DefaultTableProps> = ({
                   >
                     View
                   </DropdownItem>
-                  <DropdownItem
-                    key="edit"
-                    onPress={() => onEditHandler(data._id)}
-                  >
-                    Edit
-                  </DropdownItem>
-                  <DropdownItem
-                    key="delete"
-                    onPress={() => onDeleteHandler(data._id)}
-                  >
-                    Delete
-                  </DropdownItem>
+                  {adminOrg !== "Inlife" ? (
+                    <>
+                      <DropdownItem
+                        key="edit"
+                        onPress={() => onEditHandler(data._id)}
+                      >
+                        Edit
+                      </DropdownItem>
+                      <DropdownItem
+                        key="delete"
+                        onPress={() => onDeleteHandler(data._id)}
+                      >
+                        Delete
+                      </DropdownItem>
+                    </>
+                  ) : null}
                 </DropdownMenu>
               </Dropdown>
             </div>
