@@ -14,7 +14,8 @@ const ESignature: FC<ESignatureProps> = ({ Field, isRequired }) => {
         {(field: any) => {
           return (
             <FileField
-              label="Upload E-Signature"
+              label="Upload E-Signature. You may use this link to convert your image:"
+              labelLink="https://jpg2png.com"
               size="md"
               fileType="image/png"
               errorFilter="PNG"

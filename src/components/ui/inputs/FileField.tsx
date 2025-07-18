@@ -1,8 +1,10 @@
-import { FC, useState } from "react";
-import { Input } from "@heroui/react";
+import { FC, useEffect, useState } from "react";
+import { Input, useDisclosure } from "@heroui/react";
+import ErrorModal from "../modals/ErrorModal";
 
 interface FileFieldProps {
   label: string;
+  labelLink?: string;
   size: "sm" | "md" | "lg";
   fileType?: string;
   errorFilter?: string;
@@ -29,6 +31,7 @@ interface Meta {
 const FileField: FC<FileFieldProps> = ({
   field,
   label,
+  labelLink,
   size,
   fileType,
   errorFilter,
@@ -36,43 +39,70 @@ const FileField: FC<FileFieldProps> = ({
   isDisabled,
 }) => {
   const [error, setError] = useState<string | null>(null);
+  const errorModalDisclosure = useDisclosure();
+
+  useEffect(() => {
+    if (error) {
+      errorModalDisclosure.onOpen();
+    }
+  }, [error, errorModalDisclosure]);
 
   return (
-    <div className="w-full form-control flex flex-col gap-2">
-      <span className="text-md font-medium col-span-2">
-        {label}
-        <span className="text-red-600 font-light">
-          {isRequired ? " *" : ""}
-        </span>
-      </span>
-      <Input
-        type="file"
-        className="w-2/4"
-        onChange={(e: any) => {
-          const file = e.target.files[0];
-
-          if (file && file.type !== fileType) {
-            setError(`Only ${errorFilter} files are allowed.`);
-
-            e.target.value = null; // Reset the input
-
-            return;
-          }
-
-          setError(null);
-
-          field.handleChange(file);
-        }}
-        size={size}
-        isDisabled={isDisabled}
-        isRequired={isRequired}
+    <>
+      <ErrorModal
+        isOpen={errorModalDisclosure.isOpen}
+        onOpenChange={errorModalDisclosure.onOpenChange}
+        errorHeader="Error in Uploading E-Signature"
+        errorBody="Please convert your image to PNG format before uploading... You may use this link:"
+        errorLink={labelLink}
+        setError={setError}
       />
-      {field.state.meta.errors && (
-        <span className="mt-2 text-xs italic font-light text-red-500">
-          {error}
+      <div className="flex flex-col w-full gap-2 form-control">
+        <span className="col-span-2 font-medium text-md">
+          {label}{" "}
+          {labelLink && (
+            <a
+              className="text-blue-500 underline"
+              href={labelLink}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Converter Link
+            </a>
+          )}
+          <span className="font-light text-red-600">
+            {isRequired ? " *" : ""}
+          </span>
         </span>
-      )}
-    </div>
+        <Input
+          type="file"
+          className="w-2/4"
+          onChange={(e: any) => {
+            const file = e.target.files[0];
+
+            if (file && file.type !== fileType) {
+              setError(`Only ${errorFilter} files are allowed.`);
+
+              e.target.value = null; // Reset the input
+
+              return;
+            }
+
+            setError(null);
+
+            field.handleChange(file);
+          }}
+          size={size}
+          isDisabled={isDisabled}
+          isRequired={isRequired}
+        />
+        {field.state.meta.errors && (
+          <span className="mt-2 text-xs italic font-light text-red-500">
+            {error}
+          </span>
+        )}
+      </div>
+    </>
   );
 };
 
