@@ -180,7 +180,7 @@ const KYCCard: FC<KYCCardProps> = ({ email, firstName, lastName }) => {
             <BeneficiarySection Field={Field} />
 
             {/* E-Signature */}
-            <ESignature Field={Field} />
+            <ESignature Field={Field} isRequired />
 
             {/* Terms and Conditions */}
             <div className="flex gap-1">
