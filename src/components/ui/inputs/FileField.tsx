@@ -59,6 +59,9 @@ const FileField: FC<FileFieldProps> = ({
       />
       <div className="flex flex-col w-full gap-2 form-control">
         <span className="col-span-2 font-medium text-md">
+          <span className="font-light text-red-600">
+            {isRequired ? " *" : ""}
+          </span>
           {label}{" "}
           {labelLink && (
             <a
@@ -70,9 +73,6 @@ const FileField: FC<FileFieldProps> = ({
               Converter Link
             </a>
           )}
-          <span className="font-light text-red-600">
-            {isRequired ? " *" : ""}
-          </span>
         </span>
         <Input
           type="file"
