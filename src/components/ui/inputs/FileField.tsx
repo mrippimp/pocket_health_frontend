@@ -53,7 +53,7 @@ const FileField: FC<FileFieldProps> = ({
         isOpen={errorModalDisclosure.isOpen}
         onOpenChange={errorModalDisclosure.onOpenChange}
         errorHeader="Error in Uploading E-Signature"
-        errorBody="Please convert your image to PNG format before uploading... You may use this link:"
+        errorBody="Upload e-signature for your inLife onboarding form.  Use this converter link to convert your jpeg,jpg image to PNG."
         errorLink={labelLink}
         setError={setError}
       />
