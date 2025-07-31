@@ -8,4 +8,7 @@ export const FeaturedVideoData = {
   dpwhcoop: {
     youtubeLink: "https://youtube.com/watch?v=rGJcUjtUstg&si=Q_HEg4iooksjBlm_",
   },
+  pnp: {
+    youtubeLink: "https://www.youtube.com/watch?v=MXieIvaywrk",
+  },
 };
