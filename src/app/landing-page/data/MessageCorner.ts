@@ -45,7 +45,7 @@ export const MessageCornerData = {
     title2: "Message Corner",
     image2: "/img/mayors/mayor_torre.png",
     alt2: "mayor torre",
-    label2: "Message from the Chief Executive",
+    label2: "Message from the Chief PNP",
     link2: "https://www.facebook.com/guinayangan.aevents/",
   },
 };

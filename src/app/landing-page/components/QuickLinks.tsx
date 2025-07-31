@@ -44,7 +44,57 @@ const quickLinkDatas = [
   },
 ];
 
+const pnpDatas = [
+  {
+    header: "Stay Connected",
+    links: [
+      {
+        link: "https://pnp.gov.ph/",
+        href: "https://pnp.gov.ph/",
+      },
+      { link: "https://pnpclearance.ph/", href: "https://pnpclearance.ph/" },
+      {
+        link: "https://feo.csg.pnp.gov.ph/",
+        href: "https://feo.csg.pnp.gov.ph/",
+      },
+      { link: "https://napolcom.gov.ph/", href: "https://napolcom.gov.ph/" },
+    ],
+  },
+  {
+    header: "Health Institutions",
+    links: [
+      {
+        link: "https://phc.gov.ph/",
+        href: "https://phc.gov.ph/",
+      },
+      {
+        link: "https://lcp.gov.ph/",
+        href: "https://lcp.gov.ph/",
+      },
+      {
+        link: "https://nkti.gov.ph/",
+        href: "https://nkti.gov.ph/",
+      },
+    ],
+  },
+  // {
+  //   header: "Quick Links",
+  //   links: [
+  //     {
+  //       link: "Philippine Red Cross",
+  //       href: "https://redcross.com.ph/health-service/",
+  //     },
+  //     { link: "Philhealth", href: "https://www.philhealth.gov.ph/" },
+  //     { link: "GSIS", href: "https://www.gsis.gov.ph/" },
+  //   ],
+  // },
+];
+
 const QuickLinks: FC = () => {
+  const url = new URL(window.location.href);
+  const hostname = url.hostname;
+  const subdomain = hostname.split(".")[0];
+
   return (
     <>
       <SignedIn>
@@ -54,7 +104,9 @@ const QuickLinks: FC = () => {
       </SignedIn>
       <SignedOut>
         <div className="flex flex-col lg:flex-row lg:items-center justify-center text-sm font-bold text-white bg-sky-800 gap-10 lg:gap-40 py-10 pl-5">
-          <QuickLink quickLinkDatas={quickLinkDatas} />
+          <QuickLink
+            quickLinkDatas={subdomain === "pnp" ? pnpDatas : quickLinkDatas}
+          />
         </div>
       </SignedOut>
     </>
