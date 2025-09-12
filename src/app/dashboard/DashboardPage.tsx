@@ -142,7 +142,7 @@ const DashboardPage: FC<DashboardPageProps> = ({ currentUser }) => {
                 className="cursor-pointer"
                 onClick={() =>
                   window.open(
-                    "https://expo.dev/accounts/hidoc/projects/hidoc/builds/5c32423a-6924-4d98-a21c-4c3b4afc5cab",
+                    "https://play.google.com/store/apps/details?id=ph.hidoc.app",
                     "_blank"
                   )
                 }
