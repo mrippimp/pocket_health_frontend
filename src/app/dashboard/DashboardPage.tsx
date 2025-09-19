@@ -113,6 +113,7 @@ const DashboardPage: FC<DashboardPageProps> = ({ currentUser }) => {
             </div>
           </div> */}
         </div>
+
         {/* Dashboard Icons */}
         <div className="grid grid-cols-1 gap-10 sm:grid-cols-4">
           {/* HiDoc */}
@@ -166,7 +167,7 @@ const DashboardPage: FC<DashboardPageProps> = ({ currentUser }) => {
           <div className="flex flex-col items-center justify-center gap-4">
             <span className="font-medium">My Health Insurance</span>
             <Card
-              className="flex items-center justify-center w-full h-full p-3 cursor-pointer"
+              className="flex items-center justify-center w-full h-56 p-3 cursor-pointer"
               radius="lg"
             >
               <div className="relative flex items-center justify-center">
@@ -190,7 +191,7 @@ const DashboardPage: FC<DashboardPageProps> = ({ currentUser }) => {
           <div className="flex flex-col items-center justify-center gap-4">
             <span className="font-medium">My Electronic Data Form</span>
             <Card
-              className="flex items-center justify-center w-full h-full p-3 cursor-pointer"
+              className="flex items-center justify-center w-full h-56 p-3 cursor-pointer"
               radius="lg"
             >
               <div className="relative flex items-center justify-center">
@@ -209,7 +210,7 @@ const DashboardPage: FC<DashboardPageProps> = ({ currentUser }) => {
           <div className="flex flex-col items-center justify-center gap-4">
             <span className="font-medium">My Profile</span>
             <Card
-              className="flex items-center justify-center w-full h-full p-3 cursor-pointer"
+              className="flex items-center justify-center w-full h-56 p-3 cursor-pointer"
               radius="lg"
             >
               <div className="relative flex items-center justify-center">
@@ -219,6 +220,30 @@ const DashboardPage: FC<DashboardPageProps> = ({ currentUser }) => {
                   radius="none"
                   className="object-contain h-24 lg:h-32"
                   onClick={() => openProfileModalHandler()}
+                />
+              </div>
+            </Card>
+          </div>
+
+          {/* iCare */}
+          <div className="flex flex-col items-center justify-center gap-4">
+            <span className="font-medium">Accredited Hospitals</span>
+            <Card
+              className="flex items-center justify-center w-full h-56 p-3 cursor-pointer"
+              radius="lg"
+            >
+              <div className="relative flex items-center justify-center">
+                <Image
+                  alt="icare logo"
+                  src="/logo/icare_logo.png"
+                  radius="none"
+                  className="object-contain h-24 lg:h-32"
+                  onClick={() =>
+                    window.open(
+                      "https://icare.com.ph/accredited-hospitals-and-clinics/",
+                      "_blank"
+                    )
+                  }
                 />
               </div>
             </Card>
