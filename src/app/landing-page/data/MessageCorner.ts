@@ -58,7 +58,7 @@ export const MessageCornerData = {
     image2: "/img/mayors/mayor_yasi.png",
     alt2: "mayor yasi",
     label2: "Message from the President",
-    link2: "https://www.facebook.com/guinayangan.aevents/",
+    link2: "https://norsu.edu.ph/#",
   },
   nosuffa: {
     title1: "Community Health News",
@@ -70,6 +70,6 @@ export const MessageCornerData = {
     image2: "/img/mayors/mayor_yasi.png",
     alt2: "mayor yasi",
     label2: "Message from the President",
-    link2: "https://www.facebook.com/guinayangan.aevents/",
+    link2: "https://norsu.edu.ph/#",
   },
 };
