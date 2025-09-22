@@ -77,24 +77,59 @@ const pnpDatas = [
       },
     ],
   },
-  // {
-  //   header: "Quick Links",
-  //   links: [
-  //     {
-  //       link: "Philippine Red Cross",
-  //       href: "https://redcross.com.ph/health-service/",
-  //     },
-  //     { link: "Philhealth", href: "https://www.philhealth.gov.ph/" },
-  //     { link: "GSIS", href: "https://www.gsis.gov.ph/" },
-  //   ],
-  // },
 ];
+
+const nosuDatas = [
+  {
+    header: "Stay Connected",
+    links: [
+      {
+        link: "Hospital Network",
+        href: "https://icare.com.ph/accredited-hospitals-and-clinics/",
+      },
+      { link: "Department of Health", href: "https://doh.gov.ph/" },
+      { link: "NORSU", href: "https://norsu.edu.ph/#" },
+    ],
+  },
+  {
+    header: "Quick Links",
+    links: [
+      {
+        link: "Philippine Red Cross",
+        href: "https://redcross.com.ph/health-service/",
+      },
+      { link: "Philhealth", href: "https://www.philhealth.gov.ph/" },
+      { link: "GSIS", href: "https://www.gsis.gov.ph/" },
+    ],
+  },
+];
+
+type quickLinkDatasType = {
+  header: string;
+  links: { link: string; href: string }[];
+};
 
 const QuickLinks: FC = () => {
   const url = new URL(window.location.href);
   const hostname = url.hostname;
   const subdomain = hostname.split(".")[0];
 
+  let datas: quickLinkDatasType[] = [];
+
+  switch (subdomain) {
+    case "pnp":
+      datas = pnpDatas;
+      break;
+    case "nosu":
+      datas = nosuDatas;
+      break;
+    case "nosuffa":
+      datas = nosuDatas;
+      break;
+    default:
+      datas = quickLinkDatas;
+      break;
+  }
   return (
     <>
       <SignedIn>
@@ -104,9 +139,7 @@ const QuickLinks: FC = () => {
       </SignedIn>
       <SignedOut>
         <div className="flex flex-col lg:flex-row lg:items-center justify-center text-sm font-bold text-white bg-sky-800 gap-10 lg:gap-40 py-10 pl-5">
-          <QuickLink
-            quickLinkDatas={subdomain === "pnp" ? pnpDatas : quickLinkDatas}
-          />
+          <QuickLink quickLinkDatas={datas} />
         </div>
       </SignedOut>
     </>
