@@ -17,4 +17,7 @@ export const FeaturedVideoData = {
   nosuffa: {
     youtubeLink: "https://youtube.com/watch?v=rGJcUjtUstg&si=Q_HEg4iooksjBlm_",
   },
+  guagua: {
+    youtubeLink: "https://youtube.com/watch?v=rGJcUjtUstg&si=Q_HEg4iooksjBlm_",
+  },
 };

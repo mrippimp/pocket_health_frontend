@@ -72,4 +72,16 @@ export const MessageCornerData = {
     label2: "Message from the President",
     link2: "https://norsu.edu.ph/#",
   },
+  guagua: {
+    title1: "Community Health News",
+    image1: "/img/news/doh.png",
+    alt1: "community health news",
+    label1: "DOH warns of heat illness",
+    link1: "https://www.pna.gov.ph/articles/1245223",
+    title2: "Message Corner",
+    image2: "/img/mayors/mayor_torres.jpg",
+    alt2: "mayor torres",
+    label2: "Message from the Chief Executive",
+    link2: "https://www.guagua.gov.ph/municipal-mayor/",
+  },
 };
