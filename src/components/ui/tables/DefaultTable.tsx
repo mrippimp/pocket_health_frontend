@@ -62,6 +62,24 @@ const DefaultTable: FC<DefaultTableProps> = ({
     if (hasSearchFilter) {
       filteredDatas = filteredDatas.filter((data) => {
         const fieldToSearch = searchField || "name";
+        const search = filterValue.toLowerCase();
+
+        // If searching by employer, also search by full name
+        if (fieldToSearch === "employer") {
+          // Check employer name
+          const employerName =
+            data.employer &&
+            typeof data.employer === "object" &&
+            "name" in data.employer
+              ? data.employer.name.toLowerCase()
+              : "";
+          // Check full name
+          const fullName = `${data.firstName || ""} ${data.lastName || ""}`
+            .trim()
+            .toLowerCase();
+
+          return employerName.includes(search) || fullName.includes(search);
+        }
 
         // Special handling for firstName + lastName search
         if (fieldToSearch === "fullName") {

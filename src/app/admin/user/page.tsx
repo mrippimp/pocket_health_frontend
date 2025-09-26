@@ -127,8 +127,8 @@ const UserPage: FC = () => {
             <DefaultTable
               datas={users}
               totalLabel="Policy Holders"
-              searchLabel="Search by name..."
-              searchField="fullName"
+              searchLabel="Search by name & employer..."
+              searchField="employer"
               headerColumns={[
                 { id: "fullName", name: "Policy Holder Name", sortable: true },
                 { id: "dateOfBirth", name: "Date of Birth" },
