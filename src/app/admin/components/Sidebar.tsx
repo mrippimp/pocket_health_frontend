@@ -28,8 +28,16 @@ const Sidebar: FC = () => {
 
   const navItems: NavItem[] = [
     { name: "Dashboard", path: "/admin/dashboard" },
-    { name: "User", path: "/admin/user" },
-    { name: "Employer", path: "/admin/employer", disallowedOrgs: ["Inlife"] },
+    {
+      name: "User",
+      path: "/admin/user",
+      disallowedOrgs: ["NORSU-NAPU", "NOSUFFA"],
+    },
+    {
+      name: "Employer",
+      path: "/admin/employer",
+      disallowedOrgs: ["NORSU-NAPU", "NOSUFFA"],
+    },
     {
       name: "Setting",
       submenu: [
@@ -39,7 +47,7 @@ const Sidebar: FC = () => {
           path: "/admin/featured-video",
         },
       ],
-      disallowedOrgs: ["Inlife"],
+      disallowedOrgs: ["NORSU-NAPU", "NOSUFFA"],
     },
   ];
 

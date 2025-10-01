@@ -15,6 +15,7 @@ import ViewModal from "./components/ViewModal";
 import DeletionModal from "./components/DeletionModal";
 import UpdateModal from "./components/UpdateModal";
 import AdminRoute from "@/app/HOC/AdminRoute";
+import { disallowedOrgs } from "@/config/disallowedOrgs";
 
 type FeaturedVideoId = string;
 
@@ -72,7 +73,7 @@ const FeaturedVideoPage: FC = () => {
   };
 
   return (
-    <AdminRoute disallowedOrg={["Inlife"]}>
+    <AdminRoute disallowedOrg={disallowedOrgs.featuredVideo}>
       <ViewModal
         isOpen={viewModalDisclosure.isOpen}
         onOpenChange={viewModalDisclosure.onOpenChange}

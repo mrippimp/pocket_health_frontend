@@ -15,6 +15,8 @@ import ViewModal from "./components/ViewModal";
 import DeletionModal from "./components/DeletionModal";
 import UpdateModal from "./components/UpdateModal";
 import AdminEDFModal from "@/components/ui/modals/AdminEDFModal";
+import AdminRoute from "@/app/HOC/AdminRoute";
+import { disallowedOrgs } from "@/config/disallowedOrgs";
 
 type UserId = string;
 
@@ -81,7 +83,7 @@ const UserPage: FC = () => {
   };
 
   return (
-    <>
+    <AdminRoute disallowedOrg={disallowedOrgs.user}>
       <ViewModal
         size="2xl"
         isOpen={viewModalDisclosure.isOpen}
@@ -167,7 +169,7 @@ const UserPage: FC = () => {
           )}
         </div>
       </div>
-    </>
+    </AdminRoute>
   );
 };
 
