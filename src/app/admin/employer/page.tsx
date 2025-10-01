@@ -15,6 +15,7 @@ import ViewModal from "./components/ViewModal";
 import DeletionModal from "./components/DeletionModal";
 import UpdateModal from "./components/UpdateModal";
 import AdminRoute from "@/app/HOC/AdminRoute";
+import { disallowedOrgs } from "@/config/disallowedOrgs";
 
 type EmployerId = string;
 
@@ -71,7 +72,7 @@ const EmployerPage: FC = () => {
   };
 
   return (
-    <AdminRoute disallowedOrg={["Inlife"]}>
+    <AdminRoute disallowedOrg={disallowedOrgs.employer}>
       <ViewModal
         isOpen={viewModalDisclosure.isOpen}
         onOpenChange={viewModalDisclosure.onOpenChange}
