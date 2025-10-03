@@ -169,7 +169,7 @@ export const users = [
 
 const MembersTable: FC<MembersTableProps> = ({ members }) => {
   const [page, setPage] = useState(1);
-  const rowsPerPage = 10;
+  const rowsPerPage = 100;
 
   const pages = Math.ceil((members?.length ?? 0) / rowsPerPage);
 
