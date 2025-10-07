@@ -35,6 +35,11 @@ const DashboardPage: FC = () => {
     return <Loading />;
   }
 
+  // Sort members by last name without mutating the original array
+  const sortedMembersByLastName = members
+    ? [...members].sort((a, b) => a.lastName.localeCompare(b.lastName))
+    : undefined;
+
   return (
     <div className="flex flex-col">
       <h1 className="text-2xl font-bold mb-6">
@@ -55,7 +60,7 @@ const DashboardPage: FC = () => {
         {!members ? (
           <p className="mx-auto">No members found.</p>
         ) : (
-          <MembersTable members={members} />
+          <MembersTable members={sortedMembersByLastName} />
         )}
       </div>
     </div>
