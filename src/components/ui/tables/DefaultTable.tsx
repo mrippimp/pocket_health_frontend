@@ -221,6 +221,7 @@ const DefaultTable: FC<DefaultTableProps> = ({
       onDeleteHandler,
       onViewEDFHandler,
       cellRenderer,
+      adminOrg,
     ]
   );
 
@@ -254,12 +255,18 @@ const DefaultTable: FC<DefaultTableProps> = ({
         </div>
         <div className="flex items-center justify-between">
           <span className="text-default-400 text-small">
-            Total {datas.length} {totalLabel}
+            Total {sortedItems.length} {totalLabel}
           </span>
         </div>
       </div>
     );
-  }, [filterValue, onSearchChange, datas.length, totalLabel, searchLabel]);
+  }, [
+    filterValue,
+    onSearchChange,
+    sortedItems.length,
+    totalLabel,
+    searchLabel,
+  ]);
 
   const bottomContent = useMemo(() => {
     return (
