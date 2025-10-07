@@ -13,6 +13,7 @@ interface AdminRouteProps {
 
 const AdminRoute: FC<AdminRouteProps> = ({ children, disallowedOrg }) => {
   const { user, isLoaded } = useUser();
+
   const userType = user?.emailAddresses[0]?.verification?.strategy;
   const adminOrg = user?.organizationMemberships[0]?.organization?.name || null;
 
@@ -24,7 +25,7 @@ const AdminRoute: FC<AdminRouteProps> = ({ children, disallowedOrg }) => {
     return <ForbiddenAccess403 />;
   }
 
-  if (userType !== "admin") {
+  if (userType !== "admin" && !adminOrg) {
     redirect("/");
   }
 

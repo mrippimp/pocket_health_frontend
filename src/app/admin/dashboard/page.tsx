@@ -6,6 +6,8 @@ import { useAuth, useUser } from "@clerk/nextjs";
 import { useQuery } from "@tanstack/react-query";
 import { FC } from "react";
 import MembersTable from "./components/MembersTable";
+import { Button } from "@heroui/react";
+import Link from "next/link";
 
 const DashboardPage: FC = () => {
   const { user } = useUser();
@@ -40,6 +42,16 @@ const DashboardPage: FC = () => {
       </h1>
 
       <div className="flex flex-col w-10/12 mx-auto mt-10">
+        {orgName && (
+          <Button
+            color="primary"
+            className="mb-5 ml-auto"
+            onPress={() => {}}
+            size="sm"
+          >
+            <Link href="/">Member&apos;s Dashboard</Link>
+          </Button>
+        )}
         {!members ? (
           <p className="mx-auto">No members found.</p>
         ) : (
