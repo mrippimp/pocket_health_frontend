@@ -2,11 +2,14 @@
 
 import { FC, useState } from "react";
 
-import { Card, Image, useDisclosure } from "@heroui/react";
+import { Button, Card, Image, useDisclosure } from "@heroui/react";
 import DisclaimerModal from "./components/DisclaimerModal";
 import UserRoute from "../HOC/UserRoute";
 import EDFModal from "@/components/ui/modals/EDFModal";
 import UpdateModal from "./components/UpdateModal";
+import { useUser } from "@clerk/nextjs";
+import Loading from "@/components/loadings/Loading";
+import Link from "next/link";
 
 // NESTED INTERFACE
 // interface ProtectedDashboardProps {
@@ -49,10 +52,13 @@ interface Policy {
 }
 
 const DashboardPage: FC<DashboardPageProps> = ({ currentUser }) => {
+  const { user, isLoaded } = useUser();
   const [modalProps, setModalProps] = useState({ label: "", href: "" });
   const disclaimerModalDisclosure = useDisclosure();
   const EDFModalDisclosure = useDisclosure();
   const ProfileModalDisclosure = useDisclosure();
+
+  const orgName = user?.organizationMemberships[0]?.organization?.name;
 
   const { firstName, middleName, lastName } = currentUser.user;
 
@@ -68,6 +74,10 @@ const DashboardPage: FC<DashboardPageProps> = ({ currentUser }) => {
   const openProfileModalHandler = () => {
     ProfileModalDisclosure.onOpen();
   };
+
+  if (!isLoaded) {
+    return <Loading />;
+  }
 
   return (
     <>
@@ -101,6 +111,18 @@ const DashboardPage: FC<DashboardPageProps> = ({ currentUser }) => {
                 Hello!{" "}
                 {`${firstName} ${middleName ? middleName : ""} ${lastName}`}
               </span>
+              {orgName && (
+                <span className="font-mono text-md">
+                  <Button
+                    color="primary"
+                    className="mb-5 ml-auto"
+                    onPress={() => {}}
+                    size="sm"
+                  >
+                    <Link href="/admin/dashboard">Go to Admin Dashboard</Link>
+                  </Button>
+                </span>
+              )}
             </div>
           </div>
           {/* Right Side */}

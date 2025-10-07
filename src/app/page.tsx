@@ -15,6 +15,8 @@ import KYCPage from "./kyc/KYCPage";
 const HomePage: FC = () => {
   const { user, isLoaded } = useUser();
   const { getToken } = useAuth();
+
+  const orgName = user?.organizationMemberships[0]?.organization?.name;
   const userType = user?.emailAddresses[0]?.verification?.strategy;
   const email = user?.emailAddresses[0]?.emailAddress || "";
   const firstName = user?.firstName || "";
@@ -46,7 +48,9 @@ const HomePage: FC = () => {
   }
 
   if (userType === "admin") {
-    redirect("/admin/dashboard");
+    if (!orgName) {
+      redirect("/admin/dashboard");
+    }
   }
 
   return (
