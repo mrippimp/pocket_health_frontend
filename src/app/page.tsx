@@ -48,7 +48,7 @@ const HomePage: FC = () => {
   }
 
   if (userType === "admin") {
-    if (!orgName) {
+    if (!orgName || orgName === "Pocketlabs") {
       redirect("/admin/dashboard");
     }
   }
