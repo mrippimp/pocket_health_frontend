@@ -36,7 +36,7 @@ const Sidebar: FC = () => {
     {
       name: "Employer",
       path: "/admin/employer",
-      disallowedOrgs: ["NORSU-NAPU", "NOSUFFA"],
+      disallowedOrgs: ["NORSU-NAPU", "NOSUFFA", "Pocketlabs"],
     },
     {
       name: "Setting",
@@ -47,7 +47,7 @@ const Sidebar: FC = () => {
           path: "/admin/featured-video",
         },
       ],
-      disallowedOrgs: ["NORSU-NAPU", "NOSUFFA"],
+      disallowedOrgs: ["NORSU-NAPU", "NOSUFFA", "Pocketlabs"],
     },
   ];
 

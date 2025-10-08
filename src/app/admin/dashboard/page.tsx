@@ -47,7 +47,7 @@ const DashboardPage: FC = () => {
       </h1>
 
       <div className="flex flex-col w-10/12 mx-auto mt-10">
-        {orgName && (
+        {orgName && orgName !== "Pocketlabs" && (
           <Button
             color="primary"
             className="mb-5 ml-auto"

@@ -29,7 +29,7 @@ interface DefaultTableProps {
   onEditHandler: (id: string) => void;
   onDeleteHandler: (id: string) => void;
   onViewEDFHandler?: (id: string) => void;
-  adminOrg?: string;
+  showDelete?: boolean;
 }
 
 const DefaultTable: FC<DefaultTableProps> = ({
@@ -43,7 +43,7 @@ const DefaultTable: FC<DefaultTableProps> = ({
   onEditHandler,
   onDeleteHandler,
   onViewEDFHandler,
-  adminOrg,
+  showDelete,
 }) => {
   const [filterValue, setFilterValue] = useState("");
   const [sortDescriptor, setSortDescriptor] = useState<SortDescriptor>({
@@ -191,21 +191,19 @@ const DefaultTable: FC<DefaultTableProps> = ({
                   >
                     View
                   </DropdownItem>
-                  {adminOrg !== "Inlife" ? (
-                    <>
-                      <DropdownItem
-                        key="edit"
-                        onPress={() => onEditHandler(data._id)}
-                      >
-                        Edit
-                      </DropdownItem>
-                      <DropdownItem
-                        key="delete"
-                        onPress={() => onDeleteHandler(data._id)}
-                      >
-                        Delete
-                      </DropdownItem>
-                    </>
+                  <DropdownItem
+                    key="edit"
+                    onPress={() => onEditHandler(data._id)}
+                  >
+                    Edit
+                  </DropdownItem>
+                  {showDelete ? (
+                    <DropdownItem
+                      key="delete"
+                      onPress={() => onDeleteHandler(data._id)}
+                    >
+                      Delete
+                    </DropdownItem>
                   ) : null}
                 </DropdownMenu>
               </Dropdown>
@@ -221,7 +219,7 @@ const DefaultTable: FC<DefaultTableProps> = ({
       onDeleteHandler,
       onViewEDFHandler,
       cellRenderer,
-      adminOrg,
+      showDelete,
     ]
   );
 

@@ -164,7 +164,7 @@ const UserPage: FC = () => {
               onEditHandler={onEditHandler}
               onDeleteHandler={onDeleteHandler}
               onViewEDFHandler={onViewEDFHandler}
-              adminOrg={adminOrg}
+              showDelete={!adminOrg ? true : false}
             />
           )}
         </div>
