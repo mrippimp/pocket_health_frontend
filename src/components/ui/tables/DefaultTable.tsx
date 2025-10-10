@@ -51,7 +51,7 @@ const DefaultTable: FC<DefaultTableProps> = ({
     direction: "ascending",
   });
   const [page, setPage] = useState(1);
-  const [rowsPerPage, setRowsPerPage] = useState(1);
+  const [rowsPerPage] = useState(1);
 
   const pages = Math.ceil(datas.length / rowsPerPage) || 1;
 
