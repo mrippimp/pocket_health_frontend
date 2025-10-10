@@ -51,8 +51,9 @@ const DefaultTable: FC<DefaultTableProps> = ({
     direction: "ascending",
   });
   const [page, setPage] = useState(1);
+  const [rowsPerPage, setRowsPerPage] = useState(1);
 
-  const pages = Math.ceil(datas.length / 10);
+  const pages = Math.ceil(datas.length / rowsPerPage) || 1;
 
   const hasSearchFilter = Boolean(filterValue);
 
@@ -137,11 +138,11 @@ const DefaultTable: FC<DefaultTableProps> = ({
   }, [filterValue, hasSearchFilter, datas, searchField]);
 
   const items = useMemo(() => {
-    const start = (page - 1) * 10;
-    const end = start + 10;
+    const start = (page - 1) * rowsPerPage;
+    const end = start + rowsPerPage;
 
     return filteredItems.slice(start, end);
-  }, [page, filteredItems]);
+  }, [page, filteredItems, rowsPerPage]);
 
   const sortedItems = useMemo(() => {
     return [...items].sort((a, b) => {
@@ -253,7 +254,7 @@ const DefaultTable: FC<DefaultTableProps> = ({
         </div>
         <div className="flex items-center justify-between">
           <span className="text-default-400 text-small">
-            Total {sortedItems.length} {totalLabel}
+            Total {filteredItems.length} {totalLabel}
           </span>
         </div>
       </div>
@@ -261,7 +262,7 @@ const DefaultTable: FC<DefaultTableProps> = ({
   }, [
     filterValue,
     onSearchChange,
-    sortedItems.length,
+    filteredItems.length,
     totalLabel,
     searchLabel,
   ]);
