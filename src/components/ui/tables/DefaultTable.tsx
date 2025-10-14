@@ -288,7 +288,7 @@ const DefaultTable: FC<DefaultTableProps> = ({
     totalLabel,
     showExportCSV,
   ]);
-  console.log("filteredItems:", filteredItems);
+
   const bottomContent = useMemo(() => {
     return (
       <div className="flex items-center justify-center px-2 py-2">
