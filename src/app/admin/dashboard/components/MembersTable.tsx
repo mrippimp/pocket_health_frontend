@@ -1,3 +1,4 @@
+import ExportCSVButton from "@/components/ui/buttons/ExportCSVButton";
 import {
   Table,
   TableHeader,
@@ -34,6 +35,21 @@ const MembersTable: FC<MembersTableProps> = ({ members }) => {
           <span className="text-default-400 text-small">
             Total of {members?.length ?? 0}{" "}
             {members?.length === 1 ? "member" : "members"}
+          </span>
+          <span className="text-default-400 text-small">
+            <ExportCSVButton
+              data={members}
+              headers={[
+                { label: "Last Name", key: "lastName" },
+                { label: "First Name", key: "firstName" },
+                { label: "Middle Name", key: "middleName" },
+              ]}
+              filename={`Members as of ${new Date()
+                .toISOString()
+                .slice(0, 10)}`}
+              color="primary"
+              size="sm"
+            />
           </span>
         </div>
       </div>

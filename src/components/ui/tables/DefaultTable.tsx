@@ -17,6 +17,7 @@ import {
 } from "@heroui/react";
 import SearchIcon from "@/components/icons/SearchIcon";
 import VerticalDotsIcon from "@/components/icons/VerticalDotsIcon";
+import ExportCSVButton from "../buttons/ExportCSVButton";
 
 interface DefaultTableProps {
   datas: any | undefined;
@@ -30,6 +31,7 @@ interface DefaultTableProps {
   onDeleteHandler: (id: string) => void;
   onViewEDFHandler?: (id: string) => void;
   showDelete?: boolean;
+  showExportCSV?: boolean;
 }
 
 const DefaultTable: FC<DefaultTableProps> = ({
@@ -44,6 +46,7 @@ const DefaultTable: FC<DefaultTableProps> = ({
   onDeleteHandler,
   onViewEDFHandler,
   showDelete,
+  showExportCSV,
 }) => {
   const [filterValue, setFilterValue] = useState("");
   const [sortDescriptor, setSortDescriptor] = useState<SortDescriptor>({
@@ -256,17 +259,36 @@ const DefaultTable: FC<DefaultTableProps> = ({
           <span className="text-default-400 text-small">
             Total {filteredItems.length} {totalLabel}
           </span>
+          {showExportCSV && (
+            <span className="text-default-400 text-small">
+              <ExportCSVButton
+                data={filteredItems}
+                headers={[
+                  { label: "Last Name", key: "lastName" },
+                  { label: "First Name", key: "firstName" },
+                  { label: "Middle Name", key: "middleName" },
+                  { label: "Employer", key: "employer.name" },
+                ]}
+                filename={`Members as of ${new Date()
+                  .toISOString()
+                  .slice(0, 10)}`}
+                color="primary"
+                size="sm"
+              />
+            </span>
+          )}
         </div>
       </div>
     );
   }, [
+    searchLabel,
     filterValue,
     onSearchChange,
-    filteredItems.length,
+    filteredItems,
     totalLabel,
-    searchLabel,
+    showExportCSV,
   ]);
-
+  console.log("filteredItems:", filteredItems);
   const bottomContent = useMemo(() => {
     return (
       <div className="flex items-center justify-center px-2 py-2">

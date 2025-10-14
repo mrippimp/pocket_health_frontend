@@ -165,6 +165,7 @@ const UserPage: FC = () => {
               onDeleteHandler={onDeleteHandler}
               onViewEDFHandler={onViewEDFHandler}
               showDelete={!adminOrg ? true : false}
+              showExportCSV={true}
             />
           )}
         </div>
