@@ -164,6 +164,7 @@ const UserPage: FC = () => {
               onEditHandler={onEditHandler}
               onDeleteHandler={onDeleteHandler}
               onViewEDFHandler={onViewEDFHandler}
+              showEdit={adminOrg === "Inlife" ? false : true}
               showDelete={!adminOrg ? true : false}
               showExportCSV={true}
             />
