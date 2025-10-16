@@ -30,6 +30,7 @@ interface DefaultTableProps {
   onEditHandler: (id: string) => void;
   onDeleteHandler: (id: string) => void;
   onViewEDFHandler?: (id: string) => void;
+  showEdit?: boolean;
   showDelete?: boolean;
   showExportCSV?: boolean;
 }
@@ -45,6 +46,7 @@ const DefaultTable: FC<DefaultTableProps> = ({
   onEditHandler,
   onDeleteHandler,
   onViewEDFHandler,
+  showEdit,
   showDelete,
   showExportCSV,
 }) => {
@@ -195,12 +197,14 @@ const DefaultTable: FC<DefaultTableProps> = ({
                   >
                     View
                   </DropdownItem>
-                  <DropdownItem
-                    key="edit"
-                    onPress={() => onEditHandler(data._id)}
-                  >
-                    Edit
-                  </DropdownItem>
+                  {showEdit ? (
+                    <DropdownItem
+                      key="edit"
+                      onPress={() => onEditHandler(data._id)}
+                    >
+                      Edit
+                    </DropdownItem>
+                  ) : null}
                   {showDelete ? (
                     <DropdownItem
                       key="delete"

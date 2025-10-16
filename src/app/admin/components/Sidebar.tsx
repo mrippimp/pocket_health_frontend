@@ -27,7 +27,11 @@ const Sidebar: FC = () => {
   const adminOrg = user?.organizationMemberships[0]?.organization?.name || "";
 
   const navItems: NavItem[] = [
-    { name: "Dashboard", path: "/admin/dashboard" },
+    {
+      name: "Dashboard",
+      path: "/admin/dashboard",
+      disallowedOrgs: ["Inlife"],
+    },
     {
       name: "User",
       path: "/admin/user",
@@ -36,7 +40,7 @@ const Sidebar: FC = () => {
     {
       name: "Employer",
       path: "/admin/employer",
-      disallowedOrgs: ["NORSU-NAPU", "NOSUFFA", "Pocketlabs"],
+      disallowedOrgs: ["NORSU-NAPU", "NOSUFFA", "Pocketlabs", "Inlife"],
     },
     {
       name: "Setting",
@@ -47,7 +51,7 @@ const Sidebar: FC = () => {
           path: "/admin/featured-video",
         },
       ],
-      disallowedOrgs: ["NORSU-NAPU", "NOSUFFA", "Pocketlabs"],
+      disallowedOrgs: ["NORSU-NAPU", "NOSUFFA", "Pocketlabs", "Inlife"],
     },
   ];
 
