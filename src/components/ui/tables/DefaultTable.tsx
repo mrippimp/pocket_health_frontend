@@ -58,8 +58,6 @@ const DefaultTable: FC<DefaultTableProps> = ({
   const [page, setPage] = useState(1);
   const [rowsPerPage] = useState(10);
 
-  const pages = Math.ceil(datas.length / rowsPerPage) || 1;
-
   const hasSearchFilter = Boolean(filterValue);
 
   const filteredItems = useMemo(() => {
@@ -228,6 +226,7 @@ const DefaultTable: FC<DefaultTableProps> = ({
       onViewEDFHandler,
       cellRenderer,
       showDelete,
+      showEdit,
     ]
   );
 
@@ -293,6 +292,8 @@ const DefaultTable: FC<DefaultTableProps> = ({
     showExportCSV,
   ]);
 
+  const pages = Math.ceil(filteredItems.length / rowsPerPage) || 1;
+
   const bottomContent = useMemo(() => {
     return (
       <div className="flex items-center justify-center px-2 py-2">
@@ -302,7 +303,7 @@ const DefaultTable: FC<DefaultTableProps> = ({
             cursor: "bg-foreground text-background",
           }}
           color="primary"
-          isDisabled={hasSearchFilter}
+          // isDisabled={hasSearchFilter}
           page={page}
           total={pages}
           variant="light"
@@ -310,7 +311,7 @@ const DefaultTable: FC<DefaultTableProps> = ({
         />
       </div>
     );
-  }, [page, pages, hasSearchFilter]);
+  }, [page, pages]);
 
   return (
     <Table
