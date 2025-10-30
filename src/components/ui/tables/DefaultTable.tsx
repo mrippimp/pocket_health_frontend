@@ -271,6 +271,7 @@ const DefaultTable: FC<DefaultTableProps> = ({
                   { label: "First Name", key: "firstName" },
                   { label: "Middle Name", key: "middleName" },
                   { label: "Employer", key: "employer.name" },
+                  { label: "Email Address", key: "email" },
                 ]}
                 filename={`Members as of ${new Date()
                   .toISOString()
