@@ -38,7 +38,7 @@ const MembersTable: FC<MembersTableProps> = ({ members }) => {
           </span>
           <span className="text-default-400 text-small">
             <ExportCSVButton
-              data={members}
+              datas={members}
               headers={[
                 { label: "Last Name", key: "lastName" },
                 { label: "First Name", key: "firstName" },
