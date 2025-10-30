@@ -265,13 +265,15 @@ const DefaultTable: FC<DefaultTableProps> = ({
           {showExportCSV && (
             <span className="text-default-400 text-small">
               <ExportCSVButton
-                data={filteredItems}
+                datas={filteredItems}
                 headers={[
                   { label: "Last Name", key: "lastName" },
                   { label: "First Name", key: "firstName" },
                   { label: "Middle Name", key: "middleName" },
                   { label: "Employer", key: "employer.name" },
                   { label: "Email Address", key: "email" },
+                  { label: "Date of Birth", key: "dateOfBirth" },
+                  { label: "Contact Number", key: "contactNumber" },
                 ]}
                 filename={`Members as of ${new Date()
                   .toISOString()
