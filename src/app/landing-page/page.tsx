@@ -5,6 +5,7 @@ import { FC, useEffect, useState, lazy, Suspense, useRef } from "react";
 // import BuenavistaLandingPage from "./buenavista/page";
 // import GuinayanganLandingPage from "./guinayangan/page";
 import Loading from "@/components/loadings/Loading";
+import LGUList from "./components/LGUList";
 
 const Divider = lazy(() => import("./components/Divider"));
 const FAQ = lazy(() => import("./components/FAQ"));
@@ -53,9 +54,15 @@ const LandingPage: FC = () => {
 
   return (
     <>
-      {subdomain === "pocketlabs" || subdomain === "localhost" ? (
+      {subdomain === "pocketlabs" ||
+      subdomain === "pockethealth" ||
+      subdomain === "localhost" ? (
         <div className="flex items-center justify-center h-screen mx-16">
-          Munincipality of Quezon Province
+          {subdomain === "pockethealth" ? (
+            <LGUList />
+          ) : (
+            "Munincipality of Quezon Province"
+          )}
         </div>
       ) : (
         <div className="flex flex-col h-full">
