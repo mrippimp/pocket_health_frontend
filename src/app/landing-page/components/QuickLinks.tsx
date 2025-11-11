@@ -104,6 +104,55 @@ const nosuDatas = [
   },
 ];
 
+const guaguaDatas = [
+  {
+    header: "Stay Connected",
+    links: [
+      { link: "Department of Health", href: "https://doh.gov.ph/" },
+      {
+        link: "Municipality of Guagua Official",
+        href: "https://www.guagua.gov.ph/",
+      },
+    ],
+  },
+  {
+    header: "Health Institutions",
+    links: [
+      {
+        link: "Diosdado Macapagal Memorial Hospital",
+        href: "https://www.facebook.com/official.dpmmhguagua/",
+      },
+      {
+        link: "Pampanga Medical Specialist Hospital",
+        href: "https://pmsh.com.ph/",
+      },
+      {
+        link: "Rosario Medical Center of Guagua",
+        href: "https://www.facebook.com/RMCguagua/",
+      },
+      {
+        link: "JP2 Heart and Vascular Diagnostics",
+        href: "https://www.facebook.com/jp2hrvd/",
+      },
+      {
+        link: "Floridablanca Doctors Hospital",
+        href: "https://www.facebook.com/FDHIph/",
+      },
+    ],
+  },
+  {
+    header: "Quick Links",
+    links: [
+      {
+        link: "Philippine Red Cross",
+        href: "https://redcross.com.ph/health-service/",
+      },
+      { link: "Philhealth", href: "https://www.philhealth.gov.ph/" },
+      { link: "GSIS", href: "https://www.gsis.gov.ph/" },
+    ],
+  },
+];
+
 const antipoloDatas = [
   {
     header: "Stay Connected",
@@ -172,6 +221,9 @@ const QuickLinks: FC = () => {
     case "nosuffa":
       datas = nosuDatas;
       break;
+    case "guagua":
+      datas = guaguaDatas;
+      break;
     case "antipolo":
       datas = antipoloDatas;
       break;
@@ -187,7 +239,7 @@ const QuickLinks: FC = () => {
         </div>
       </SignedIn>
       <SignedOut>
-        <div className="flex flex-col lg:flex-row lg:items-center justify-center text-sm font-bold text-white bg-sky-800 gap-10 lg:gap-40 py-10 pl-5">
+        <div className="flex flex-col lg:flex-row lg:items-start justify-center text-sm font-bold text-white bg-sky-800 gap-10 lg:gap-40 py-10 pl-5">
           <QuickLink quickLinkDatas={datas} />
         </div>
       </SignedOut>
