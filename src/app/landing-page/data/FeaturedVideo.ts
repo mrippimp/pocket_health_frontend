@@ -20,4 +20,7 @@ export const FeaturedVideoData = {
   guagua: {
     youtubeLink: "https://youtube.com/watch?v=rGJcUjtUstg&si=Q_HEg4iooksjBlm_",
   },
+  antipolo: {
+    youtubeLink: "https://youtube.com/watch?v=rGJcUjtUstg&si=Q_HEg4iooksjBlm_",
+  },
 };

@@ -97,4 +97,18 @@ export const FeaturedContentData = {
     link2:
       "https://www.dbm.gov.ph/wp-content/uploads/Issuances/2024/Budget-Circular/BUDGET-CIRCULAR-NO-2024-6.pdf",
   },
+  antipolo: {
+    title1: "Health Tips",
+    image1: "/img/health_tips/health_tips.png",
+    alt1: "health tips",
+    label1: "Our Concern is your wellbeing",
+    link1:
+      "https://www.vantagefit.io/blog/benefits-of-employee-wellness-programs/",
+    title2: "Featured Content",
+    image2: "/img/featured_content/featured_content.png",
+    alt2: "featured content",
+    label2: "PBBM Announcement",
+    link2:
+      "https://www.dbm.gov.ph/wp-content/uploads/Issuances/2024/Budget-Circular/BUDGET-CIRCULAR-NO-2024-6.pdf",
+  },
 };
