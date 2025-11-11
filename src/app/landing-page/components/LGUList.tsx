@@ -74,6 +74,16 @@ const LGUList = () => {
           />
         </Link>
       </div>
+      <div className="flex justify-center items-center">
+        <Link href={"https://antipolo.pocketlabs.ph/"}>
+          <Image
+            alt="antipolo logo"
+            src={"/logo/antipolo_logo.png"}
+            width={100}
+            height={100}
+          />
+        </Link>
+      </div>
     </div>
   );
 };
