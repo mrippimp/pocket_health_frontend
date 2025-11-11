@@ -104,6 +104,52 @@ const nosuDatas = [
   },
 ];
 
+const antipoloDatas = [
+  {
+    header: "Stay Connected",
+    links: [
+      { link: "Department of Health", href: "https://doh.gov.ph/" },
+      { link: "Antipolo City Official", href: "https://antipolo.ph/" },
+    ],
+  },
+  {
+    header: "Health Institutions",
+    links: [
+      {
+        link: "Antipolo City Hospital System",
+        href: "https://antipolo.ph/index.php/antipolo-city-hospital-system-annex-iv/",
+      },
+      {
+        link: "Rizal Provincial Hospital System",
+        href: "https://antipolo.ph/index.php/rizal-provincial-hospital-system-antipolo-annex-ii/",
+      },
+      {
+        link: "TMC Clinic Antipolo",
+        href: "https://www.themedicalcityclinic.com/antipolo-triangle-mall/",
+      },
+      {
+        link: "Antipolo Doctors Hospital",
+        href: "https://adh.com.ph/",
+      },
+      {
+        link: "Metro Antipolo Hospital and Medical Center",
+        href: "https://www.metroantipolo.com/",
+      },
+    ],
+  },
+  {
+    header: "Quick Links",
+    links: [
+      {
+        link: "Philippine Red Cross",
+        href: "https://redcross.com.ph/health-service/",
+      },
+      { link: "Philhealth", href: "https://www.philhealth.gov.ph/" },
+      { link: "GSIS", href: "https://www.gsis.gov.ph/" },
+    ],
+  },
+];
+
 type quickLinkDatasType = {
   header: string;
   links: { link: string; href: string }[];
@@ -125,6 +171,9 @@ const QuickLinks: FC = () => {
       break;
     case "nosuffa":
       datas = nosuDatas;
+      break;
+    case "antipolo":
+      datas = antipoloDatas;
       break;
     default:
       datas = quickLinkDatas;

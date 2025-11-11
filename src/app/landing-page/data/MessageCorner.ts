@@ -84,4 +84,16 @@ export const MessageCornerData = {
     label2: "Message from the Chief Executive",
     link2: "https://www.guagua.gov.ph/municipal-mayor/",
   },
+  antipolo: {
+    title1: "Community Health News",
+    image1: "/img/news/doh.png",
+    alt1: "community health news",
+    label1: "DOH activates emergency operations center for typhoon response",
+    link1: "https://www.pna.gov.ph/articles/1262847",
+    title2: "Message Corner",
+    image2: "/img/mayors/mayor_ynares.png",
+    alt2: "mayor ynares",
+    label2: "Message from the Chief Executive",
+    link2: "https://www.facebook.com/junynaresofficial",
+  },
 };
