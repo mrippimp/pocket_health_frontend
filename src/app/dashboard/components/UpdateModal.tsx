@@ -21,6 +21,7 @@ import DateField from "@/components/ui/inputs/DateField";
 import ESignatureModal from "./ESignatureModal";
 import ViewESignatureButton from "@/components/ui/buttons/ViewESignatureButton";
 import ESignature from "@/app/kyc/components/ESignature";
+import { formatDate } from "@/utils/date";
 
 interface UpdateModalProps {
   size?:
@@ -141,9 +142,7 @@ const UpdateModal: FC<UpdateModalProps> = ({
       firstName: user?.firstName,
       middleName: user?.middleName,
       lastName: user?.lastName,
-      dateOfBirth:
-        user?.dateOfBirth &&
-        new Date(user?.dateOfBirth).toISOString().split("T")[0],
+      dateOfBirth: formatDate(user?.dateOfBirth),
       gender: user?.gender,
       civilStatus: user?.civilStatus,
       governmentID: user?.governmentID,
@@ -183,21 +182,13 @@ const UpdateModal: FC<UpdateModalProps> = ({
       },
       dependentBeneficiary1: {
         fullName: user?.dependentBeneficiary1?.fullName,
-        dateOfBirth:
-          user?.dependentBeneficiary1?.dateOfBirth &&
-          new Date(user?.dependentBeneficiary1?.dateOfBirth)
-            .toISOString()
-            .split("T")[0],
+        dateOfBirth: formatDate(user?.dependentBeneficiary1?.dateOfBirth),
         relationship: user?.dependentBeneficiary1?.relationship,
         designation: user?.dependentBeneficiary1?.designation,
       },
       dependentBeneficiary2: {
         fullName: user?.dependentBeneficiary2?.fullName,
-        dateOfBirth:
-          user?.dependentBeneficiary2?.dateOfBirth &&
-          new Date(user?.dependentBeneficiary2?.dateOfBirth)
-            .toISOString()
-            .split("T")[0],
+        dateOfBirth: formatDate(user?.dependentBeneficiary2?.dateOfBirth),
         relationship: user?.dependentBeneficiary2?.relationship,
         designation: user?.dependentBeneficiary2?.designation,
       },

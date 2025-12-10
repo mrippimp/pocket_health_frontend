@@ -1,5 +1,5 @@
 import { FC } from "react";
-import { Input } from "@heroui/react";
+import { NumberInput } from "@heroui/react";
 
 interface TextFieldProps {
   label: string;
@@ -7,6 +7,7 @@ interface TextFieldProps {
   isRequired?: boolean;
   isDisabled?: boolean;
   field: Field;
+  hideStepper?: boolean;
 }
 
 interface Field {
@@ -16,7 +17,7 @@ interface Field {
 }
 
 interface State {
-  value: string;
+  value: number;
   meta: Meta;
 }
 
@@ -30,14 +31,16 @@ const TextField: FC<TextFieldProps> = ({
   size,
   isRequired,
   isDisabled,
+  hideStepper,
 }) => {
   return (
     <div className="w-full mt-2 form-control">
-      <Input
+      <NumberInput
+        hideStepper={hideStepper}
         type="number"
         label={label}
         value={field.state.value}
-        onChange={(e) => field.handleChange(Number(e.target.value))}
+        onChange={(value) => field.handleChange(Number(value))}
         isRequired={isRequired}
         isDisabled={isDisabled}
         size={size}

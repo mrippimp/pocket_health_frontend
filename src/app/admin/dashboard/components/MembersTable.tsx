@@ -1,4 +1,5 @@
 import ExportCSVButton from "@/components/ui/buttons/ExportCSVButton";
+import { getDateToday } from "@/utils/date";
 import {
   Table,
   TableHeader,
@@ -44,9 +45,7 @@ const MembersTable: FC<MembersTableProps> = ({ members }) => {
                 { label: "First Name", key: "firstName" },
                 { label: "Middle Name", key: "middleName" },
               ]}
-              filename={`Members as of ${new Date()
-                .toISOString()
-                .slice(0, 10)}`}
+              filename={`Members as of ${getDateToday()}`}
               color="primary"
               size="sm"
             />
