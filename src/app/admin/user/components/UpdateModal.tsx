@@ -21,6 +21,12 @@ import DateField from "@/components/ui/inputs/DateField";
 import ESignatureModal from "./ESignatureModal";
 import ViewESignatureButton from "@/components/ui/buttons/ViewESignatureButton";
 import ESignature from "@/app/kyc/components/ESignature";
+import { formatDate } from "@/utils/date";
+import {
+  civilStatusOptions,
+  designationOptions,
+  genderOptions,
+} from "@/constant/options";
 
 interface UpdateModalProps {
   size?:
@@ -38,59 +44,6 @@ interface UpdateModalProps {
   onOpenChange: (isOpen: boolean) => void;
   userId?: string | null;
 }
-
-const gender: any = [
-  {
-    _id: "male",
-    name: "Male",
-  },
-  {
-    _id: "female",
-    name: "Female",
-  },
-];
-
-const designations: any = [
-  {
-    _id: "primary",
-    name: "Primary",
-  },
-  {
-    _id: "revocable",
-    name: "Revocable",
-  },
-  {
-    _id: "irrevocable",
-    name: "Irrevocable",
-  },
-  {
-    _id: "contingent",
-    name: "Contigent",
-  },
-];
-
-const civilStatus: any = [
-  {
-    _id: "single",
-    name: "Single",
-  },
-  {
-    _id: "married",
-    name: "Married",
-  },
-  {
-    _id: "widowed",
-    name: "Widowed",
-  },
-  {
-    _id: "annulled",
-    name: "Annulled",
-  },
-  {
-    _id: "legally-separated",
-    name: "Legally Separated",
-  },
-];
 
 const UpdateModal: FC<UpdateModalProps> = ({
   size,
@@ -141,63 +94,53 @@ const UpdateModal: FC<UpdateModalProps> = ({
       firstName: user?.firstName,
       middleName: user?.middleName,
       lastName: user?.lastName,
-      dateOfBirth:
-        user?.dateOfBirth &&
-        new Date(user?.dateOfBirth).toISOString().split("T")[0],
+      dateOfBirth: formatDate(user?.dateOfBirth),
       gender: user?.gender,
       civilStatus: user?.civilStatus,
       governmentID: user?.governmentID,
       email: user?.email,
       contactNumber: user?.contactNumber,
       presentAddress: {
-        houseNumber: user?.presentAddress.houseNumber,
-        street: user?.presentAddress.street,
-        village: user?.presentAddress.village,
-        barangay: user?.presentAddress.barangay,
-        cityOrTown: user?.presentAddress.cityOrTown,
-        province: user?.presentAddress.province,
-        zipCode: user?.presentAddress.zipCode,
-        country: user?.presentAddress.country,
+        houseNumber: user?.presentAddress?.houseNumber,
+        street: user?.presentAddress?.street,
+        village: user?.presentAddress?.village,
+        barangay: user?.presentAddress?.barangay,
+        cityOrTown: user?.presentAddress?.cityOrTown,
+        province: user?.presentAddress?.province,
+        zipCode: user?.presentAddress?.zipCode,
+        country: user?.presentAddress?.country,
       },
       permanentAddress: {
-        houseNumber: user?.permanentAddress.houseNumber,
-        street: user?.permanentAddress.street,
-        village: user?.permanentAddress.village,
-        barangay: user?.permanentAddress.barangay,
-        cityOrTown: user?.permanentAddress.cityOrTown,
-        province: user?.permanentAddress.province,
-        zipCode: user?.permanentAddress.zipCode,
-        country: user?.permanentAddress.country,
+        houseNumber: user?.permanentAddress?.houseNumber,
+        street: user?.permanentAddress?.street,
+        village: user?.permanentAddress?.village,
+        barangay: user?.permanentAddress?.barangay,
+        cityOrTown: user?.permanentAddress?.cityOrTown,
+        province: user?.permanentAddress?.province,
+        zipCode: user?.permanentAddress?.zipCode,
+        country: user?.permanentAddress?.country,
       },
       employer: user?.employer._id,
       occupation: user?.occupation,
       title: user?.title,
       employerAddress: {
-        unitOrBldg: user?.employerAddress.unitOrBldg,
-        street: user?.employerAddress.street,
-        barangay: user?.employerAddress.barangay,
-        cityOrTown: user?.employerAddress.cityOrTown,
-        province: user?.employerAddress.province,
-        zipCode: user?.employerAddress.zipCode,
-        country: user?.employerAddress.country,
+        unitOrBldg: user?.employerAddress?.unitOrBldg,
+        street: user?.employerAddress?.street,
+        barangay: user?.employerAddress?.barangay,
+        cityOrTown: user?.employerAddress?.cityOrTown,
+        province: user?.employerAddress?.province,
+        zipCode: user?.employerAddress?.zipCode,
+        country: user?.employerAddress?.country,
       },
       dependentBeneficiary1: {
         fullName: user?.dependentBeneficiary1?.fullName,
-        dateOfBirth:
-          user?.dependentBeneficiary1?.dateOfBirth &&
-          new Date(user?.dependentBeneficiary1?.dateOfBirth)
-            .toISOString()
-            .split("T")[0],
+        dateOfBirth: formatDate(user?.dependentBeneficiary1?.dateOfBirth),
         relationship: user?.dependentBeneficiary1?.relationship,
         designation: user?.dependentBeneficiary1?.designation,
       },
       dependentBeneficiary2: {
         fullName: user?.dependentBeneficiary2?.fullName,
-        dateOfBirth:
-          user?.dependentBeneficiary2?.dateOfBirth &&
-          new Date(user?.dependentBeneficiary2?.dateOfBirth)
-            .toISOString()
-            .split("T")[0],
+        dateOfBirth: formatDate(user?.dependentBeneficiary2?.dateOfBirth),
         relationship: user?.dependentBeneficiary2?.relationship,
         designation: user?.dependentBeneficiary2?.designation,
       },
@@ -377,7 +320,7 @@ const UpdateModal: FC<UpdateModalProps> = ({
                             size="md"
                             field={field}
                             isRequired
-                            array={gender}
+                            array={genderOptions}
                             selectedKey={[genderSelectedKey]}
                           />
                         )}
@@ -390,7 +333,7 @@ const UpdateModal: FC<UpdateModalProps> = ({
                             size="md"
                             field={field}
                             isRequired
-                            array={civilStatus}
+                            array={civilStatusOptions}
                             selectedKey={[civilStatusSelectedKey]}
                           />
                         )}
@@ -753,7 +696,7 @@ const UpdateModal: FC<UpdateModalProps> = ({
                             placeholder="Select Designation"
                             size="md"
                             field={field}
-                            array={designations}
+                            array={designationOptions}
                             selectedKey={[beneficiary1SelectedKey]}
                           />
                         )}
@@ -798,7 +741,7 @@ const UpdateModal: FC<UpdateModalProps> = ({
                             placeholder="Select Designation"
                             size="md"
                             field={field}
-                            array={designations}
+                            array={designationOptions}
                             selectedKey={[beneficiary2SelectedKey]}
                           />
                         )}

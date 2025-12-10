@@ -18,6 +18,7 @@ import {
 import SearchIcon from "@/components/icons/SearchIcon";
 import VerticalDotsIcon from "@/components/icons/VerticalDotsIcon";
 import ExportCSVButton from "../buttons/ExportCSVButton";
+import { getDateToday } from "@/utils/date";
 
 interface DefaultTableProps {
   datas: any | undefined;
@@ -275,9 +276,7 @@ const DefaultTable: FC<DefaultTableProps> = ({
                   { label: "Date of Birth", key: "dateOfBirth" },
                   { label: "Contact Number", key: "contactNumber" },
                 ]}
-                filename={`Members as of ${new Date()
-                  .toISOString()
-                  .slice(0, 10)}`}
+                filename={`Members as of ${getDateToday()}`}
                 color="primary"
                 size="sm"
               />

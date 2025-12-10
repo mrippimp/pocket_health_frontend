@@ -14,6 +14,7 @@ import { useForm } from "@tanstack/react-form";
 import toast from "react-hot-toast";
 import SubmitButton from "@/components/ui/buttons/SubmitButton";
 import TextField from "@/components/ui/inputs/TextField";
+import NumberField from "@/components/ui/inputs/NumberField";
 import ModalLoading from "@/components/loadings/ModalLoading";
 
 interface UpdateModalProps {
@@ -50,6 +51,7 @@ const UpdateModal: FC<UpdateModalProps> = ({
   const { handleSubmit, Field, reset } = useForm({
     defaultValues: {
       name: employer?.name || "",
+      userLimit: employer?.userLimit || "",
     },
     onSubmit: async ({ value }) => {
       try {
@@ -130,6 +132,17 @@ const UpdateModal: FC<UpdateModalProps> = ({
                         size="md"
                         field={field}
                         isRequired
+                      />
+                    )}
+                  </Field>
+                  <Field name="userLimit">
+                    {(field: any) => (
+                      <NumberField
+                        label="User Limit"
+                        size="md"
+                        field={field}
+                        isRequired
+                        hideStepper
                       />
                     )}
                   </Field>

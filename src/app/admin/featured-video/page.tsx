@@ -3,7 +3,7 @@
 import { FC, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Button, useDisclosure } from "@heroui/react";
-import { useAuth } from "@clerk/nextjs";
+import { useAuth, useUser } from "@clerk/nextjs";
 
 import Loading from "@/components/loadings/Loading";
 import axiosInstance from "@/config/axiosConfig";
@@ -20,9 +20,12 @@ import { disallowedOrgs } from "@/config/disallowedOrgs";
 type FeaturedVideoId = string;
 
 const FeaturedVideoPage: FC = () => {
+  const { user } = useUser();
   const [addFeaturedVideoForm, setAddFeaturedVideoForm] = useState(false);
   const [featuredVideoId, setfeaturedVideoId] =
     useState<FeaturedVideoId | null>(null);
+
+  const adminOrg = user?.organizationMemberships[0]?.organization?.name || "";
 
   // Modal disclosures
   const viewModalDisclosure = useDisclosure();
@@ -133,6 +136,8 @@ const FeaturedVideoPage: FC = () => {
               onViewHandler={onViewHandler}
               onEditHandler={onEditHandler}
               onDeleteHandler={onDeleteHandler}
+              showEdit={!adminOrg ? true : false}
+              showDelete={!adminOrg ? true : false}
             />
           )}
         </div>
