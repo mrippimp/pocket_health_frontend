@@ -1,3 +1,5 @@
+"use client";
+
 import { CircularProgress } from "@heroui/react";
 import { FC } from "react";
 
