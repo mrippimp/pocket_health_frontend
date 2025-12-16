@@ -4,43 +4,11 @@ import TextField from "@/components/ui/inputs/TextField";
 import DateField from "@/components/ui/inputs/DateField";
 import SelectField from "@/components/ui/inputs/SelectField";
 
+import { genderOptions, civilStatusOptions } from "@/constant/options";
+
 interface PersonalInfoProps {
   Field: any;
 }
-
-const gender: any = [
-  {
-    _id: "male",
-    name: "Male",
-  },
-  {
-    _id: "female",
-    name: "Female",
-  },
-];
-
-const civilStatus: any = [
-  {
-    _id: "single",
-    name: "Single",
-  },
-  {
-    _id: "married",
-    name: "Married",
-  },
-  {
-    _id: "widowed",
-    name: "Widowed",
-  },
-  {
-    _id: "annulled",
-    name: "Annulled",
-  },
-  {
-    _id: "legally-separated",
-    name: "Legally Separated",
-  },
-];
 
 const PersonalInfo: FC<PersonalInfoProps> = ({ Field }) => {
   return (
@@ -92,7 +60,7 @@ const PersonalInfo: FC<PersonalInfoProps> = ({ Field }) => {
             size="md"
             field={field}
             isRequired
-            array={gender}
+            array={genderOptions}
           />
         )}
       </Field>
@@ -105,7 +73,7 @@ const PersonalInfo: FC<PersonalInfoProps> = ({ Field }) => {
             size="md"
             field={field}
             isRequired
-            array={civilStatus}
+            array={civilStatusOptions}
           />
         )}
       </Field>
