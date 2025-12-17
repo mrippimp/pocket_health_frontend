@@ -239,7 +239,12 @@ const UpdateModal: FC<UpdateModalProps> = ({
         isDismissable={false}
         isKeyboardDismissDisabled={true}
         isOpen={isOpen}
-        onOpenChange={onOpenChange}
+        onOpenChange={(open) => {
+          if (!open) {
+            reset();
+          }
+          onOpenChange(open);
+        }}
         scrollBehavior="outside"
       >
         <ModalContent>
@@ -765,6 +770,7 @@ const UpdateModal: FC<UpdateModalProps> = ({
                       color="danger"
                       onPress={() => {
                         onClose();
+                        reset();
                       }}
                     >
                       Cancel
