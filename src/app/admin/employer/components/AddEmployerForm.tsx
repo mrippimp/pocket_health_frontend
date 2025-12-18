@@ -20,6 +20,7 @@ const AddEmployerForm: FC<AddEmployerFormProps> = ({ addEmployerHandler }) => {
   const { handleSubmit, Field } = useForm({
     defaultValues: {
       name: "",
+      userLimit: "",
     },
     onSubmit: async ({ value }) => {
       try {
@@ -85,6 +86,16 @@ const AddEmployerForm: FC<AddEmployerFormProps> = ({ addEmployerHandler }) => {
               {(field: any) => (
                 <TextField
                   label="Employer Name"
+                  size="md"
+                  field={field}
+                  isRequired
+                />
+              )}
+            </Field>
+            <Field name="userLimit">
+              {(field: any) => (
+                <TextField
+                  label="User Limit"
                   size="md"
                   field={field}
                   isRequired
