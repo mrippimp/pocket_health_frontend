@@ -26,4 +26,7 @@ export const FeaturedVideoData = {
   pasig: {
     youtubeLink: "https://youtube.com/watch?v=rGJcUjtUstg&si=Q_HEg4iooksjBlm_",
   },
+  malabon: {
+    youtubeLink: "https://youtube.com/watch?v=rGJcUjtUstg&si=Q_HEg4iooksjBlm_",
+  },
 };
