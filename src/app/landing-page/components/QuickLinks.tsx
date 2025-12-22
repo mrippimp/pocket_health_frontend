@@ -8,6 +8,7 @@ import {
   guaguaDatas,
   antipoloDatas,
   pasigDatas,
+  malabonDatas,
   quickLinkDatas,
 } from "../data/QuickLinks";
 
@@ -41,6 +42,9 @@ const QuickLinks: FC = () => {
       break;
     case "pasig":
       datas = pasigDatas;
+      break;
+    case "malabon":
+      datas = malabonDatas;
       break;
     default:
       datas = quickLinkDatas;
