@@ -264,3 +264,36 @@ export const malabonDatas = [
     ],
   },
 ];
+
+export const dictDatas = [
+  {
+    header: "Stay Connected",
+    links: [
+      { link: "Department of Health", href: "https://doh.gov.ph/" },
+      {
+        link: "Malabon City Official",
+        href: "https://malabon.gov.ph/",
+      },
+    ],
+  },
+  {
+    header: "Health Institutions",
+    links: [
+      {
+        link: "Private Hospital",
+        href: "https://icare.com.ph/accredited-hospitals-and-clinics/",
+      },
+    ],
+  },
+  {
+    header: "Quick Links",
+    links: [
+      {
+        link: "Philippine Red Cross",
+        href: "https://redcross.com.ph/health-service/",
+      },
+      { link: "Philhealth", href: "https://www.philhealth.gov.ph/" },
+      { link: "GSIS", href: "https://www.gsis.gov.ph/" },
+    ],
+  },
+];

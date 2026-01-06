@@ -29,4 +29,7 @@ export const FeaturedVideoData = {
   malabon: {
     youtubeLink: "https://youtube.com/watch?v=rGJcUjtUstg&si=Q_HEg4iooksjBlm_",
   },
+  dict: {
+    youtubeLink: "https://youtube.com/watch?v=rGJcUjtUstg&si=Q_HEg4iooksjBlm_",
+  },
 };
