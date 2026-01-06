@@ -271,8 +271,8 @@ export const dictDatas = [
     links: [
       { link: "Department of Health", href: "https://doh.gov.ph/" },
       {
-        link: "Malabon City Official",
-        href: "https://malabon.gov.ph/",
+        link: "DICT Official",
+        href: "https://dict.gov.ph",
       },
     ],
   },
