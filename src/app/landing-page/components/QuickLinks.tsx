@@ -10,6 +10,7 @@ import {
   pasigDatas,
   malabonDatas,
   quickLinkDatas,
+  dictDatas,
 } from "../data/QuickLinks";
 
 type quickLinkDatasType = {
@@ -45,6 +46,9 @@ const QuickLinks: FC = () => {
       break;
     case "malabon":
       datas = malabonDatas;
+      break;
+    case "dict":
+      datas = dictDatas;
       break;
     default:
       datas = quickLinkDatas;
