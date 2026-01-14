@@ -165,19 +165,19 @@ const DashboardPage: FC<DashboardPageProps> = ({ currentUser }) => {
                 className="cursor-pointer"
                 onClick={() =>
                   window.open(
-                    "https://play.google.com/store/apps/details?id=ph.hidoc.app",
+                    "https://play.google.com/store/apps/details?id=com.houseofsupra.hidoc",
                     "_blank"
                   )
                 }
               />
               <Image
-                alt="google play"
+                alt="app store"
                 src="/logo/app_store.png"
                 width={300}
                 className="cursor-pointer"
                 onClick={() =>
                   window.open(
-                    "https://testflight.apple.com/join/umdyAvdk",
+                    "https://apps.apple.com/ph/app/hidoc-by-house-of-supra/id6752990884",
                     "_blank"
                   )
                 }
