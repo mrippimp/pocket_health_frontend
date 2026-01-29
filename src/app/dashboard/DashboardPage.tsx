@@ -1,6 +1,6 @@
 "use client";
 
-import { FC, useState } from "react";
+import { FC, useEffect, useState } from "react";
 
 import { Button, Card, Image, useDisclosure } from "@heroui/react";
 import DisclaimerModal from "./components/DisclaimerModal";
@@ -10,6 +10,7 @@ import UpdateModal from "./components/UpdateModal";
 import { useUser } from "@clerk/nextjs";
 import Loading from "@/components/loadings/Loading";
 import Link from "next/link";
+import NotifModal from "./components/NotifModal";
 
 // NESTED INTERFACE
 // interface ProtectedDashboardProps {
@@ -57,10 +58,15 @@ const DashboardPage: FC<DashboardPageProps> = ({ currentUser }) => {
   const disclaimerModalDisclosure = useDisclosure();
   const EDFModalDisclosure = useDisclosure();
   const ProfileModalDisclosure = useDisclosure();
+  const NotifModalDisclosure = useDisclosure();
 
   const orgName = user?.organizationMemberships[0]?.organization?.name;
 
   const { firstName, middleName, lastName } = currentUser.user;
+
+  useEffect(() => {
+    openNotifModalHandler();
+  }, []);
 
   const openDisclaimerModalHandler = (label: string, href: string) => {
     setModalProps({ label, href });
@@ -73,6 +79,10 @@ const DashboardPage: FC<DashboardPageProps> = ({ currentUser }) => {
 
   const openProfileModalHandler = () => {
     ProfileModalDisclosure.onOpen();
+  };
+
+  const openNotifModalHandler = () => {
+    NotifModalDisclosure.onOpen();
   };
 
   if (!isLoaded) {
@@ -97,6 +107,10 @@ const DashboardPage: FC<DashboardPageProps> = ({ currentUser }) => {
         onOpenChange={ProfileModalDisclosure.onOpenChange}
         userId={currentUser.user._id}
         size="4xl"
+      />
+      <NotifModal
+        isOpen={NotifModalDisclosure.isOpen}
+        onOpenChange={NotifModalDisclosure.onOpenChange}
       />
       <div className="flex flex-col items-center w-4/5 h-screen mx-auto mt-16 gap-36">
         {/* Dashboard Header */}
@@ -151,7 +165,7 @@ const DashboardPage: FC<DashboardPageProps> = ({ currentUser }) => {
                   onClick={() =>
                     openDisclaimerModalHandler(
                       "Novahealth",
-                      "https://hidoc.ph/app/"
+                      "https://hidoc.ph/app/",
                     )
                   }
                 />
@@ -166,7 +180,7 @@ const DashboardPage: FC<DashboardPageProps> = ({ currentUser }) => {
                 onClick={() =>
                   window.open(
                     "https://play.google.com/store/apps/details?id=com.houseofsupra.hidoc",
-                    "_blank"
+                    "_blank",
                   )
                 }
               />
@@ -178,7 +192,7 @@ const DashboardPage: FC<DashboardPageProps> = ({ currentUser }) => {
                 onClick={() =>
                   window.open(
                     "https://apps.apple.com/ph/app/hidoc-by-house-of-supra/id6752990884",
-                    "_blank"
+                    "_blank",
                   )
                 }
               />
@@ -201,7 +215,7 @@ const DashboardPage: FC<DashboardPageProps> = ({ currentUser }) => {
                   onClick={() =>
                     openDisclaimerModalHandler(
                       "Inlife",
-                      "https://www.insularlife.com.ph/"
+                      "https://www.insularlife.com.ph/",
                     )
                   }
                 />
@@ -263,7 +277,7 @@ const DashboardPage: FC<DashboardPageProps> = ({ currentUser }) => {
                   onClick={() =>
                     window.open(
                       "https://icare.com.ph/accredited-hospitals-and-clinics/",
-                      "_blank"
+                      "_blank",
                     )
                   }
                 />
