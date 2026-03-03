@@ -5,6 +5,7 @@ interface SubmitButtonProps {
   className?: string;
   label: string;
   isPending?: boolean;
+  isDisabled?: boolean;
   size?: "sm" | "md" | "lg";
 }
 
@@ -12,6 +13,7 @@ const SubmitButton: FC<SubmitButtonProps> = ({
   className,
   label,
   isPending,
+  isDisabled,
   size = "md",
 }) => {
   return (
@@ -19,7 +21,7 @@ const SubmitButton: FC<SubmitButtonProps> = ({
       type="submit"
       color="primary"
       className={className}
-      isDisabled={isPending}
+      isDisabled={isDisabled ? isDisabled : isPending}
       size={size}
     >
       {isPending && (

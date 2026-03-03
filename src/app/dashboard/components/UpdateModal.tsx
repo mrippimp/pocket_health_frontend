@@ -207,7 +207,7 @@ const UpdateModal: FC<UpdateModalProps> = ({
               error.response?.data?.error ||
               "Something went wrong. Please try again later.",
           },
-          { duration: 3000 }
+          { duration: 3000 },
         );
       } catch (error) {
         console.error(error);
@@ -323,6 +323,7 @@ const UpdateModal: FC<UpdateModalProps> = ({
                             label="Middle Name"
                             size="md"
                             field={field}
+                            isDisabled
                           />
                         )}
                       </Field>
@@ -356,6 +357,7 @@ const UpdateModal: FC<UpdateModalProps> = ({
                             size="md"
                             field={field}
                             isRequired
+                            isDisabled
                             array={gender}
                             selectedKey={[genderSelectedKey]}
                           />
@@ -369,6 +371,7 @@ const UpdateModal: FC<UpdateModalProps> = ({
                             size="md"
                             field={field}
                             isRequired
+                            isDisabled
                             array={civilStatus}
                             selectedKey={[civilStatusSelectedKey]}
                           />
@@ -403,6 +406,7 @@ const UpdateModal: FC<UpdateModalProps> = ({
                             size="md"
                             field={field}
                             isRequired
+                            isDisabled
                           />
                         )}
                       </Field>
@@ -418,12 +422,18 @@ const UpdateModal: FC<UpdateModalProps> = ({
                             label="House/Unit Number"
                             size="md"
                             field={field}
+                            isDisabled
                           />
                         )}
                       </Field>
                       <Field name="presentAddress.street">
                         {(field: any) => (
-                          <TextField label="Street" size="md" field={field} />
+                          <TextField
+                            label="Street"
+                            size="md"
+                            field={field}
+                            isDisabled
+                          />
                         )}
                       </Field>
                       <Field name="presentAddress.village">
@@ -432,12 +442,18 @@ const UpdateModal: FC<UpdateModalProps> = ({
                             label="Village/Subdivision"
                             size="md"
                             field={field}
+                            isDisabled
                           />
                         )}
                       </Field>
                       <Field name="presentAddress.barangay">
                         {(field: any) => (
-                          <TextField label="Barangay" size="md" field={field} />
+                          <TextField
+                            label="Barangay"
+                            size="md"
+                            field={field}
+                            isDisabled
+                          />
                         )}
                       </Field>
                       <Field name="presentAddress.cityOrTown">
@@ -446,22 +462,38 @@ const UpdateModal: FC<UpdateModalProps> = ({
                             label="City/Town"
                             size="md"
                             field={field}
+                            isDisabled
                           />
                         )}
                       </Field>
                       <Field name="presentAddress.province">
                         {(field: any) => (
-                          <TextField label="Province" size="md" field={field} />
+                          <TextField
+                            label="Province"
+                            size="md"
+                            field={field}
+                            isDisabled
+                          />
                         )}
                       </Field>
                       <Field name="presentAddress.zipCode">
                         {(field: any) => (
-                          <TextField label="Zip Code" size="md" field={field} />
+                          <TextField
+                            label="Zip Code"
+                            size="md"
+                            field={field}
+                            isDisabled
+                          />
                         )}
                       </Field>
                       <Field name="presentAddress.country">
                         {(field: any) => (
-                          <TextField label="Country" size="md" field={field} />
+                          <TextField
+                            label="Country"
+                            size="md"
+                            field={field}
+                            isDisabled
+                          />
                         )}
                       </Field>
                     </div>
@@ -476,12 +508,18 @@ const UpdateModal: FC<UpdateModalProps> = ({
                             label="House/Unit Number"
                             size="md"
                             field={field}
+                            isDisabled
                           />
                         )}
                       </Field>
                       <Field name="permanentAddress.street">
                         {(field: any) => (
-                          <TextField label="Street" size="md" field={field} />
+                          <TextField
+                            label="Street"
+                            size="md"
+                            field={field}
+                            isDisabled
+                          />
                         )}
                       </Field>
                       <Field name="permanentAddress.village">
@@ -490,12 +528,18 @@ const UpdateModal: FC<UpdateModalProps> = ({
                             label="Village/Subdivision"
                             size="md"
                             field={field}
+                            isDisabled
                           />
                         )}
                       </Field>
                       <Field name="permanentAddress.barangay">
                         {(field: any) => (
-                          <TextField label="Barangay" size="md" field={field} />
+                          <TextField
+                            label="Barangay"
+                            size="md"
+                            field={field}
+                            isDisabled
+                          />
                         )}
                       </Field>
                       <Field name="permanentAddress.cityOrTown">
@@ -504,22 +548,38 @@ const UpdateModal: FC<UpdateModalProps> = ({
                             label="City/Town"
                             size="md"
                             field={field}
+                            isDisabled
                           />
                         )}
                       </Field>
                       <Field name="permanentAddress.province">
                         {(field: any) => (
-                          <TextField label="Province" size="md" field={field} />
+                          <TextField
+                            label="Province"
+                            size="md"
+                            field={field}
+                            isDisabled
+                          />
                         )}
                       </Field>
                       <Field name="permanentAddress.zipCode">
                         {(field: any) => (
-                          <TextField label="Zip Code" size="md" field={field} />
+                          <TextField
+                            label="Zip Code"
+                            size="md"
+                            field={field}
+                            isDisabled
+                          />
                         )}
                       </Field>
                       <Field name="permanentAddress.country">
                         {(field: any) => (
-                          <TextField label="Country" size="md" field={field} />
+                          <TextField
+                            label="Country"
+                            size="md"
+                            field={field}
+                            isDisabled
+                          />
                         )}
                       </Field>
                     </div>
@@ -536,6 +596,7 @@ const UpdateModal: FC<UpdateModalProps> = ({
                             size="md"
                             field={field}
                             isRequired
+                            isDisabled
                             array={employers}
                             selectedKey={[employerSelectedKey]}
                           />
@@ -548,6 +609,7 @@ const UpdateModal: FC<UpdateModalProps> = ({
                             size="md"
                             field={field}
                             isRequired
+                            isDisabled
                           />
                         )}
                       </Field>
@@ -558,6 +620,7 @@ const UpdateModal: FC<UpdateModalProps> = ({
                             size="md"
                             field={field}
                             isRequired
+                            isDisabled
                           />
                         )}
                       </Field>
@@ -573,17 +636,28 @@ const UpdateModal: FC<UpdateModalProps> = ({
                             label="Unit or Bldg. Name"
                             size="md"
                             field={field}
+                            isDisabled
                           />
                         )}
                       </Field>
                       <Field name="employerAddress.street">
                         {(field: any) => (
-                          <TextField label="Street" size="md" field={field} />
+                          <TextField
+                            label="Street"
+                            size="md"
+                            field={field}
+                            isDisabled
+                          />
                         )}
                       </Field>
                       <Field name="employerAddress.barangay">
                         {(field: any) => (
-                          <TextField label="Barangay" size="md" field={field} />
+                          <TextField
+                            label="Barangay"
+                            size="md"
+                            field={field}
+                            isDisabled
+                          />
                         )}
                       </Field>
                       <Field name="employerAddress.cityOrTown">
@@ -592,22 +666,38 @@ const UpdateModal: FC<UpdateModalProps> = ({
                             label="City/Town"
                             size="md"
                             field={field}
+                            isDisabled
                           />
                         )}
                       </Field>
                       <Field name="employerAddress.province">
                         {(field: any) => (
-                          <TextField label="Province" size="md" field={field} />
+                          <TextField
+                            label="Province"
+                            size="md"
+                            field={field}
+                            isDisabled
+                          />
                         )}
                       </Field>
                       <Field name="employerAddress.zipCode">
                         {(field: any) => (
-                          <TextField label="Zip Code" size="md" field={field} />
+                          <TextField
+                            label="Zip Code"
+                            size="md"
+                            field={field}
+                            isDisabled
+                          />
                         )}
                       </Field>
                       <Field name="employerAddress.country">
                         {(field: any) => (
-                          <TextField label="Country" size="md" field={field} />
+                          <TextField
+                            label="Country"
+                            size="md"
+                            field={field}
+                            isDisabled
+                          />
                         )}
                       </Field>
                     </div>
@@ -622,6 +712,7 @@ const UpdateModal: FC<UpdateModalProps> = ({
                             label="Beneficiary Full Name"
                             size="md"
                             field={field}
+                            isDisabled
                           />
                         )}
                       </Field>
@@ -631,6 +722,7 @@ const UpdateModal: FC<UpdateModalProps> = ({
                             label="Date of Birth"
                             size="md"
                             field={field}
+                            isDisabled
                           />
                         )}
                       </Field>
@@ -640,6 +732,7 @@ const UpdateModal: FC<UpdateModalProps> = ({
                             label="Relationship"
                             size="md"
                             field={field}
+                            isDisabled
                           />
                         )}
                       </Field>
@@ -652,6 +745,7 @@ const UpdateModal: FC<UpdateModalProps> = ({
                             field={field}
                             array={designations}
                             selectedKey={[beneficiary1SelectedKey]}
+                            isDisabled
                           />
                         )}
                       </Field>
@@ -667,6 +761,7 @@ const UpdateModal: FC<UpdateModalProps> = ({
                             label="Beneficiary Full Name"
                             size="md"
                             field={field}
+                            isDisabled
                           />
                         )}
                       </Field>
@@ -676,6 +771,7 @@ const UpdateModal: FC<UpdateModalProps> = ({
                             label="Date of Birth"
                             size="md"
                             field={field}
+                            isDisabled
                           />
                         )}
                       </Field>
@@ -685,6 +781,7 @@ const UpdateModal: FC<UpdateModalProps> = ({
                             label="Relationship"
                             size="md"
                             field={field}
+                            isDisabled
                           />
                         )}
                       </Field>
@@ -706,7 +803,7 @@ const UpdateModal: FC<UpdateModalProps> = ({
                       Update E-Signature
                     </span>
                     <div className="flex flex-col gap-3">
-                      <ESignature Field={Field} isRequired={false} />
+                      <ESignature Field={Field} isRequired={false} isDisabled />
                       <ViewESignatureButton
                         label="View E-Signature"
                         onPress={() => onViewESignatureHandler()}
@@ -714,7 +811,11 @@ const UpdateModal: FC<UpdateModalProps> = ({
                     </div>
                   </ModalBody>
                   <ModalFooter>
-                    <SubmitButton label="Update" isPending={isPending} />
+                    <SubmitButton
+                      label="Update"
+                      isPending={isPending}
+                      isDisabled
+                    />
                     <Button
                       color="danger"
                       onPress={() => {
