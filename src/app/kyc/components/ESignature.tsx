@@ -5,9 +5,10 @@ import FileField from "@/components/ui/inputs/FileField";
 interface ESignatureProps {
   Field: any;
   isRequired?: boolean;
+  isDisabled?: boolean;
 }
 
-const ESignature: FC<ESignatureProps> = ({ Field, isRequired }) => {
+const ESignature: FC<ESignatureProps> = ({ Field, isRequired, isDisabled }) => {
   return (
     <div className="flex flex-col gap-3">
       <Field name="eSignature">
@@ -21,6 +22,7 @@ const ESignature: FC<ESignatureProps> = ({ Field, isRequired }) => {
               errorFilter="PNG"
               field={field}
               isRequired={isRequired}
+              isDisabled={isDisabled}
             />
           );
         }}
