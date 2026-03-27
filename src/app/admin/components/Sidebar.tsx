@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { FC } from "react";
 import { Accordion, AccordionItem } from "@heroui/react";
 import { useUser } from "@clerk/nextjs";
+import { disallowedOrgs } from "@/config/disallowedOrgs";
 
 type RegularNavItem = {
   name: string;
@@ -30,17 +31,20 @@ const Sidebar: FC = () => {
     {
       name: "Dashboard",
       path: "/admin/dashboard",
-      disallowedOrgs: ["Inlife"],
+      // disallowedOrgs: ["Inlife"],
+      disallowedOrgs: disallowedOrgs.dashboard,
     },
     {
       name: "User",
       path: "/admin/user",
-      disallowedOrgs: ["NORSU-NAPU", "NOSUFFA"],
+      // disallowedOrgs: ["NORSU-NAPU", "NOSUFFA"],
+      disallowedOrgs: disallowedOrgs.user,
     },
     {
       name: "Employer",
       path: "/admin/employer",
-      disallowedOrgs: ["NORSU-NAPU", "NOSUFFA", "Pocketlabs", "Inlife"],
+      // disallowedOrgs: ["NORSU-NAPU", "NOSUFFA", "Pocketlabs", "Inlife"],
+      disallowedOrgs: disallowedOrgs.employer,
     },
     {
       name: "Setting",
@@ -51,7 +55,8 @@ const Sidebar: FC = () => {
           path: "/admin/featured-video",
         },
       ],
-      disallowedOrgs: ["NORSU-NAPU", "NOSUFFA", "Pocketlabs", "Inlife"],
+      // disallowedOrgs: ["NORSU-NAPU", "NOSUFFA", "Pocketlabs", "Inlife"],
+      disallowedOrgs: disallowedOrgs.settings,
     },
   ];
 
@@ -82,7 +87,7 @@ const Sidebar: FC = () => {
     if (!isAllowed(item)) return null;
 
     const isAnySubItemActive = item.submenu.some(
-      (subItem) => pathName === subItem.path
+      (subItem) => pathName === subItem.path,
     );
 
     return (
@@ -127,7 +132,7 @@ const Sidebar: FC = () => {
       <h3 className="mb-4 font-semibold text-md">Admin Panel</h3>
       <ul className="">
         {navItems.map((item) =>
-          "submenu" in item ? renderSubmenuItem(item) : renderRegularItem(item)
+          "submenu" in item ? renderSubmenuItem(item) : renderRegularItem(item),
         )}
       </ul>
     </div>

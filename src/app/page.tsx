@@ -35,7 +35,7 @@ const HomePage: FC = () => {
             "Content-Type": "application/json",
             Authorization: `Bearer ${token}`,
           },
-        }
+        },
       );
 
       return res.data;
@@ -48,7 +48,7 @@ const HomePage: FC = () => {
   }
 
   if (userType === "admin") {
-    if (!orgName || orgName === "Pocketlabs") {
+    if (!orgName || orgName === "Pocketlabs" || orgName === "Haraya") {
       redirect("/admin/dashboard");
     } else if (orgName === "Inlife") {
       redirect("/admin/user");

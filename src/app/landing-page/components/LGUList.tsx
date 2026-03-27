@@ -6,7 +6,7 @@ const LGUList = () => {
   return (
     <div className="grid grid-cols-3 gap-20">
       {lguLists.map((lgu, key) => (
-        <div className="flex flex-col justify-center items-center" key={key}>
+        <div className="flex flex-col items-center justify-center" key={key}>
           <Link href={lgu.href}>
             <Image
               alt={lgu.alt}

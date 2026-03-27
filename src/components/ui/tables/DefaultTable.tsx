@@ -228,7 +228,7 @@ const DefaultTable: FC<DefaultTableProps> = ({
       cellRenderer,
       showDelete,
       showEdit,
-    ]
+    ],
   );
 
   const onSearchChange = useCallback((value?: string) => {

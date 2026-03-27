@@ -16,7 +16,7 @@ export const lguLists = [
     height: 100,
   },
   {
-    name: "DPWH COOP",
+    name: "DPWH",
     href: "https://dpwhcoop.pocketlabs.ph/",
     alt: "dpwhcoop logo",
     src: "/logo/dpwhcoop_logo.png",
@@ -32,7 +32,7 @@ export const lguLists = [
     height: 80,
   },
   {
-    name: "NOSU",
+    name: "NORSU-NAPU",
     href: "https://nosu.pocketlabs.ph/",
     alt: "nosu logo",
     src: "/logo/nosu_logo.png",
