@@ -79,4 +79,12 @@ export const lguLists = [
     width: 100,
     height: 100,
   },
+  {
+    name: "Malabon",
+    href: "https://malabon.pocketlabs.ph/",
+    alt: "malabon logo",
+    src: "/logo/malabon_logo.png",
+    width: 100,
+    height: 100,
+  },
 ];
